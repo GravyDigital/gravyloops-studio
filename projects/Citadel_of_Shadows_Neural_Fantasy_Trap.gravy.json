@@ -1,0 +1,7270 @@
+{
+  "id": "proj_mydbcp62_dv68h",
+  "name": "Citadel of Shadows (Neural Trap)",
+  "bpm": 140,
+  "timeSignature": [
+    4,
+    4
+  ],
+  "key": "D",
+  "scale": "harmonicMinor",
+  "swing": 0.05,
+  "channels": [
+    {
+      "id": "ch_mydbcp6c_jntvn",
+      "name": "Neural Harp (DDSP)",
+      "color": "#38bdf8",
+      "type": "modeler",
+      "mixerTrackId": 1,
+      "volume": 0.74,
+      "pan": -0.25,
+      "mute": false,
+      "solo": false,
+      "modeler": {
+        "modelId": "concert_harp",
+        "presetName": "Concert Harp (Neural CC0)",
+        "morphModelId": "",
+        "morphAmount": 0,
+        "brightness": 0.62,
+        "bodyResonance": 0.72,
+        "attackTransient": 0.65,
+        "vibratoScale": 1,
+        "releaseScale": 1,
+        "detuneSpread": 1
+      }
+    },
+    {
+      "id": "ch_mydbcp6e_yqe5n",
+      "name": "Haunted Piano x Harpsi",
+      "color": "#ffa23a",
+      "type": "modeler",
+      "mixerTrackId": 2,
+      "volume": 0.7,
+      "pan": 0.16,
+      "mute": false,
+      "solo": false,
+      "modeler": {
+        "modelId": "grand_piano",
+        "presetName": "Yamaha Grand Piano (Neural CC0)",
+        "morphModelId": "harpsichord",
+        "morphAmount": 0.25,
+        "brightness": 0.66,
+        "bodyResonance": 0.72,
+        "attackTransient": 0.8,
+        "vibratoScale": 1,
+        "releaseScale": 1,
+        "detuneSpread": 1
+      }
+    },
+    {
+      "id": "ch_mydbcp6h_5bvi2",
+      "name": "Citadel Choir x Strings",
+      "color": "#c084fc",
+      "type": "modeler",
+      "mixerTrackId": 3,
+      "volume": 0.62,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "modeler": {
+        "modelId": "choir_aahs",
+        "presetName": "Cathedral Choir (Neural)",
+        "morphModelId": "string_ensemble",
+        "morphAmount": 0.25,
+        "brightness": 0.56,
+        "bodyResonance": 0.72,
+        "attackTransient": 0.65,
+        "vibratoScale": 1,
+        "releaseScale": 1,
+        "detuneSpread": 1.3
+      }
+    },
+    {
+      "id": "ch_mydbcp6k_qeejq",
+      "name": "Shadow Solo Violin",
+      "color": "#2ee6a6",
+      "type": "modeler",
+      "mixerTrackId": 4,
+      "volume": 0.7,
+      "pan": 0.22,
+      "mute": false,
+      "solo": false,
+      "modeler": {
+        "modelId": "solo_violin",
+        "presetName": "Solo Expressive Violin (Neural)",
+        "morphModelId": "",
+        "morphAmount": 0,
+        "brightness": 0.68,
+        "bodyResonance": 0.72,
+        "attackTransient": 0.65,
+        "vibratoScale": 1.15,
+        "releaseScale": 1,
+        "detuneSpread": 1
+      }
+    },
+    {
+      "id": "ch_mydbcp6n_wdmsr",
+      "name": "War French Horns",
+      "color": "#fbbf24",
+      "type": "modeler",
+      "mixerTrackId": 5,
+      "volume": 0.74,
+      "pan": -0.18,
+      "mute": false,
+      "solo": false,
+      "modeler": {
+        "modelId": "french_horn",
+        "presetName": "Heroic French Horn (Neural)",
+        "morphModelId": "",
+        "morphAmount": 0,
+        "brightness": 0.62,
+        "bodyResonance": 0.72,
+        "attackTransient": 0.65,
+        "vibratoScale": 1,
+        "releaseScale": 1,
+        "detuneSpread": 1
+      }
+    },
+    {
+      "id": "ch_mydbcp6o_n7x0r",
+      "name": "Shadow Slide 808",
+      "color": "#ff4d4f",
+      "type": "synth",
+      "mixerTrackId": 6,
+      "volume": 0.86,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "synth": {
+        "presetName": "UK Drill Slide 808",
+        "osc1Wave": "sine",
+        "osc1Detune": 0,
+        "osc1Gain": 1,
+        "osc2Wave": "triangle",
+        "osc2Octave": 0,
+        "osc2Detune": 0,
+        "osc2Gain": 0.42,
+        "subOscGain": 0.45,
+        "noiseGain": 0,
+        "unisonVoices": 1,
+        "unisonSpread": 0,
+        "filterType": "lowpass",
+        "filterCutoff": 290,
+        "filterResonance": 2,
+        "filterEnvAmount": 1800,
+        "filterEnv": {
+          "attack": 0.002,
+          "decay": 0.11,
+          "sustain": 0.12,
+          "release": 0.18
+        },
+        "ampEnv": {
+          "attack": 0.002,
+          "decay": 1.1,
+          "sustain": 0.55,
+          "release": 0.25
+        },
+        "lfoRate": 1,
+        "lfoDepth": 0,
+        "lfoTarget": "none",
+        "drive": 0.74,
+        "glide": 0.09
+      }
+    },
+    {
+      "id": "ch_mydbcp6p_v1zyh",
+      "name": "Crystal Bell (GravyWave)",
+      "color": "#f472b6",
+      "type": "wavetable",
+      "mixerTrackId": 7,
+      "volume": 0.58,
+      "pan": 0.28,
+      "mute": false,
+      "solo": false,
+      "wavetable": {
+        "presetName": "Plucked Bell Arp",
+        "bank": "glass",
+        "position": 0.75,
+        "morphLfoRate": 1.2,
+        "morphLfoDepth": 0.2,
+        "fmAmount": 0.18,
+        "subGain": 0,
+        "unisonVoices": 3,
+        "unisonSpread": 12,
+        "filterType": "lowpass",
+        "filterCutoff": 800,
+        "filterResonance": 1.6,
+        "filterEnvAmount": 7200,
+        "filterEnv": {
+          "attack": 0.002,
+          "decay": 0.26,
+          "sustain": 0.06,
+          "release": 0.32
+        },
+        "ampEnv": {
+          "attack": 0.002,
+          "decay": 0.42,
+          "sustain": 0.04,
+          "release": 0.42
+        },
+        "drive": 0.08
+      }
+    },
+    {
+      "id": "ch_mydbcp6q_ttyqb",
+      "name": "Citadel Trap Drums",
+      "color": "#ff6b4a",
+      "type": "drums",
+      "mixerTrackId": 8,
+      "volume": 0.82,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "drums": {
+        "kit": "trap",
+        "tune": -1,
+        "punch": 0.95,
+        "decayScale": 1.35,
+        "tone": 0.72,
+        "drive": 0.38
+      }
+    }
+  ],
+  "patterns": [
+    {
+      "id": "pat_mydbcp62_bz86x",
+      "name": "Pattern 1",
+      "color": "#ff8c32",
+      "lengthBeats": 16,
+      "channelNotes": {}
+    },
+    {
+      "id": "pat_mydbcp6r_zk4e1",
+      "name": "01 Dark Citadel (Intro)",
+      "color": "#38bdf8",
+      "lengthBeats": 20,
+      "channelNotes": {
+        "ch_mydbcp6c_jntvn": [
+          {
+            "id": "n_mydbcp6w_vxgyh",
+            "midi": 62,
+            "beat": 0,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp6w_mwig9",
+            "midi": 69,
+            "beat": 0.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp6w_3bhgb",
+            "midi": 74,
+            "beat": 1,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp6w_fde09",
+            "midi": 77,
+            "beat": 1.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp6w_za4x3",
+            "midi": 81,
+            "beat": 2,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp6w_4jtqt",
+            "midi": 77,
+            "beat": 2.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp6w_24rqz",
+            "midi": 74,
+            "beat": 3,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp6w_hv5fk",
+            "midi": 69,
+            "beat": 3.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp6w_fv0rv",
+            "midi": 58,
+            "beat": 4,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp6w_pqiso",
+            "midi": 65,
+            "beat": 4.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp6w_8kylt",
+            "midi": 70,
+            "beat": 5,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp6w_y5utl",
+            "midi": 74,
+            "beat": 5.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp6w_t5zad",
+            "midi": 77,
+            "beat": 6,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp6w_r1tz9",
+            "midi": 74,
+            "beat": 6.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp6w_jekp1",
+            "midi": 70,
+            "beat": 7,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp6w_zitj1",
+            "midi": 65,
+            "beat": 7.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp6w_grhm5",
+            "midi": 55,
+            "beat": 8,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp6w_lm3ns",
+            "midi": 62,
+            "beat": 8.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp6w_czw2g",
+            "midi": 67,
+            "beat": 9,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp6w_f7vz7",
+            "midi": 70,
+            "beat": 9.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp6w_cz5kx",
+            "midi": 74,
+            "beat": 10,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp6w_900yx",
+            "midi": 70,
+            "beat": 10.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp6w_ej5g7",
+            "midi": 67,
+            "beat": 11,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp6w_3oclp",
+            "midi": 62,
+            "beat": 11.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp6w_7z6bf",
+            "midi": 57,
+            "beat": 12,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp6w_qge1g",
+            "midi": 64,
+            "beat": 12.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp6w_11lzh",
+            "midi": 69,
+            "beat": 13,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp6w_qo0oa",
+            "midi": 73,
+            "beat": 13.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp6w_a64id",
+            "midi": 76,
+            "beat": 14,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp6w_s6cdx",
+            "midi": 73,
+            "beat": 14.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp6w_972zw",
+            "midi": 69,
+            "beat": 15,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp6w_x6eqd",
+            "midi": 64,
+            "beat": 15.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          }
+        ],
+        "ch_mydbcp6e_yqe5n": [
+          {
+            "id": "ch_sgprg63",
+            "midi": 62,
+            "beat": 0,
+            "duration": 4,
+            "velocity": 0.62
+          },
+          {
+            "id": "ch_5s4e43h",
+            "midi": 65,
+            "beat": 0.06,
+            "duration": 3.94,
+            "velocity": 0.59
+          },
+          {
+            "id": "ch_3q7lrx9",
+            "midi": 69,
+            "beat": 0.12,
+            "duration": 3.88,
+            "velocity": 0.56
+          },
+          {
+            "id": "ch_u0qi4fn",
+            "midi": 70,
+            "beat": 4,
+            "duration": 4,
+            "velocity": 0.6
+          },
+          {
+            "id": "ch_16ntwzb",
+            "midi": 74,
+            "beat": 4.06,
+            "duration": 3.94,
+            "velocity": 0.57
+          },
+          {
+            "id": "ch_ckxprup",
+            "midi": 77,
+            "beat": 4.12,
+            "duration": 3.88,
+            "velocity": 0.54
+          },
+          {
+            "id": "ch_7ajv98q",
+            "midi": 67,
+            "beat": 8,
+            "duration": 4,
+            "velocity": 0.62
+          },
+          {
+            "id": "ch_zs2cpuh",
+            "midi": 70,
+            "beat": 8.06,
+            "duration": 3.94,
+            "velocity": 0.59
+          },
+          {
+            "id": "ch_lsefg61",
+            "midi": 74,
+            "beat": 8.12,
+            "duration": 3.88,
+            "velocity": 0.56
+          },
+          {
+            "id": "ch_bwie05b",
+            "midi": 69,
+            "beat": 12,
+            "duration": 4,
+            "velocity": 0.66
+          },
+          {
+            "id": "ch_b39zqhl",
+            "midi": 73,
+            "beat": 12.06,
+            "duration": 3.94,
+            "velocity": 0.63
+          },
+          {
+            "id": "ch_fbofaoh",
+            "midi": 76,
+            "beat": 12.12,
+            "duration": 3.88,
+            "velocity": 0.6
+          }
+        ],
+        "ch_mydbcp6h_5bvi2": [
+          {
+            "id": "ch_lnwtbig",
+            "midi": 62,
+            "beat": 0,
+            "duration": 8,
+            "velocity": 0.52
+          },
+          {
+            "id": "ch_qnd5du1",
+            "midi": 69,
+            "beat": 0,
+            "duration": 8,
+            "velocity": 0.52
+          },
+          {
+            "id": "ch_zshlsgl",
+            "midi": 77,
+            "beat": 0,
+            "duration": 8,
+            "velocity": 0.52
+          },
+          {
+            "id": "ch_lpc02et",
+            "midi": 67,
+            "beat": 8,
+            "duration": 4,
+            "velocity": 0.58
+          },
+          {
+            "id": "ch_wvh8u2c",
+            "midi": 74,
+            "beat": 8,
+            "duration": 4,
+            "velocity": 0.58
+          },
+          {
+            "id": "ch_dsys1k3",
+            "midi": 82,
+            "beat": 8,
+            "duration": 4,
+            "velocity": 0.58
+          },
+          {
+            "id": "ch_idu087n",
+            "midi": 69,
+            "beat": 12,
+            "duration": 4,
+            "velocity": 0.64
+          },
+          {
+            "id": "ch_o0d1x5z",
+            "midi": 76,
+            "beat": 12,
+            "duration": 4,
+            "velocity": 0.64
+          },
+          {
+            "id": "ch_kay2sf4",
+            "midi": 85,
+            "beat": 12,
+            "duration": 4,
+            "velocity": 0.64
+          }
+        ]
+      },
+      "channelCC": {
+        "ch_mydbcp6e_yqe5n": [
+          {
+            "id": "cc_mydbcp6z_0ckhk",
+            "cc": "sustain",
+            "beat": 0,
+            "value": 1
+          },
+          {
+            "id": "cc_mydbcp6z_awizs",
+            "cc": "sustain",
+            "beat": 3.9,
+            "value": 0
+          },
+          {
+            "id": "cc_mydbcp6z_qqmvi",
+            "cc": "sustain",
+            "beat": 4,
+            "value": 1
+          },
+          {
+            "id": "cc_mydbcp6z_qbp1b",
+            "cc": "sustain",
+            "beat": 7.9,
+            "value": 0
+          },
+          {
+            "id": "cc_mydbcp6z_vrl6l",
+            "cc": "sustain",
+            "beat": 8,
+            "value": 1
+          },
+          {
+            "id": "cc_mydbcp6z_lh55o",
+            "cc": "sustain",
+            "beat": 11.9,
+            "value": 0
+          },
+          {
+            "id": "cc_mydbcp6z_rkrwb",
+            "cc": "sustain",
+            "beat": 12,
+            "value": 1
+          },
+          {
+            "id": "cc_mydbcp6z_hwz3t",
+            "cc": "sustain",
+            "beat": 15.9,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "pat_mydbcp6s_ep2ks",
+      "name": "02 Shadow Walk (Verse)",
+      "color": "#2ee6a6",
+      "lengthBeats": 36,
+      "channelNotes": {
+        "ch_mydbcp6c_jntvn": [
+          {
+            "id": "n_mydbcp71_aks71",
+            "midi": 62,
+            "beat": 0,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp71_vk1u2",
+            "midi": 69,
+            "beat": 0.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_c63g6",
+            "midi": 74,
+            "beat": 1,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp71_7ex39",
+            "midi": 77,
+            "beat": 1.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_pq8av",
+            "midi": 81,
+            "beat": 2,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp71_ofhvt",
+            "midi": 77,
+            "beat": 2.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_9fxry",
+            "midi": 74,
+            "beat": 3,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp71_rz9n6",
+            "midi": 69,
+            "beat": 3.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_tpvd4",
+            "midi": 58,
+            "beat": 4,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp71_xada3",
+            "midi": 65,
+            "beat": 4.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_j9e73",
+            "midi": 70,
+            "beat": 5,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp71_1csgl",
+            "midi": 74,
+            "beat": 5.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_ogv10",
+            "midi": 77,
+            "beat": 6,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp71_zjsis",
+            "midi": 74,
+            "beat": 6.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_m5daw",
+            "midi": 70,
+            "beat": 7,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp71_ntit7",
+            "midi": 65,
+            "beat": 7.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_hbyfx",
+            "midi": 55,
+            "beat": 8,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp71_aukg1",
+            "midi": 62,
+            "beat": 8.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_lykhq",
+            "midi": 67,
+            "beat": 9,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp71_btr9u",
+            "midi": 70,
+            "beat": 9.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_5ibra",
+            "midi": 74,
+            "beat": 10,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp71_9vjlj",
+            "midi": 70,
+            "beat": 10.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_ao6fe",
+            "midi": 67,
+            "beat": 11,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp71_r64eb",
+            "midi": 62,
+            "beat": 11.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_exgyt",
+            "midi": 57,
+            "beat": 12,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp71_bo8x2",
+            "midi": 64,
+            "beat": 12.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_c8856",
+            "midi": 69,
+            "beat": 13,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp71_vy67m",
+            "midi": 73,
+            "beat": 13.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_k4kl6",
+            "midi": 76,
+            "beat": 14,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp71_bywti",
+            "midi": 73,
+            "beat": 14.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_0o1di",
+            "midi": 69,
+            "beat": 15,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp71_g8n08",
+            "midi": 64,
+            "beat": 15.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_efhfq",
+            "midi": 62,
+            "beat": 16,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp71_y5kro",
+            "midi": 69,
+            "beat": 16.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_qst6x",
+            "midi": 74,
+            "beat": 17,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp71_4kmt4",
+            "midi": 77,
+            "beat": 17.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_dik2e",
+            "midi": 81,
+            "beat": 18,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp71_q426i",
+            "midi": 77,
+            "beat": 18.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_60yeb",
+            "midi": 74,
+            "beat": 19,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp71_c0gui",
+            "midi": 69,
+            "beat": 19.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_co8q4",
+            "midi": 58,
+            "beat": 20,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp71_d0ydj",
+            "midi": 65,
+            "beat": 20.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_wled6",
+            "midi": 70,
+            "beat": 21,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp71_ke6je",
+            "midi": 74,
+            "beat": 21.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_qjkx5",
+            "midi": 77,
+            "beat": 22,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp71_eqcp3",
+            "midi": 74,
+            "beat": 22.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_nsy1x",
+            "midi": 70,
+            "beat": 23,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp71_tchca",
+            "midi": 65,
+            "beat": 23.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_36we8",
+            "midi": 55,
+            "beat": 24,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp71_vz7ws",
+            "midi": 62,
+            "beat": 24.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_yg6jt",
+            "midi": 67,
+            "beat": 25,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp71_4azzr",
+            "midi": 70,
+            "beat": 25.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_97y8y",
+            "midi": 74,
+            "beat": 26,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp71_zgdcu",
+            "midi": 70,
+            "beat": 26.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_9rolg",
+            "midi": 67,
+            "beat": 27,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp71_pil9q",
+            "midi": 62,
+            "beat": 27.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_4ucnt",
+            "midi": 57,
+            "beat": 28,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp71_l2pdt",
+            "midi": 64,
+            "beat": 28.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_v7aof",
+            "midi": 69,
+            "beat": 29,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp71_eaogr",
+            "midi": 73,
+            "beat": 29.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_vlrvs",
+            "midi": 76,
+            "beat": 30,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp71_0bbg1",
+            "midi": 73,
+            "beat": 30.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp71_sz2gb",
+            "midi": 69,
+            "beat": 31,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp71_1dl88",
+            "midi": 64,
+            "beat": 31.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          }
+        ],
+        "ch_mydbcp6o_n7x0r": [
+          {
+            "id": "n_mydbcp73_hdeu6",
+            "midi": 38,
+            "beat": 0,
+            "duration": 2.5,
+            "velocity": 0.94
+          },
+          {
+            "id": "n_mydbcp73_6098v",
+            "midi": 38,
+            "beat": 2.5,
+            "duration": 1.5,
+            "velocity": 0.88
+          },
+          {
+            "id": "n_mydbcp73_nyk8f",
+            "midi": 50,
+            "beat": 3.25,
+            "duration": 0.5,
+            "velocity": 0.9,
+            "slide": true
+          },
+          {
+            "id": "n_mydbcp73_0mlzc",
+            "midi": 34,
+            "beat": 4,
+            "duration": 3,
+            "velocity": 0.92
+          },
+          {
+            "id": "n_mydbcp73_37886",
+            "midi": 33,
+            "beat": 7,
+            "duration": 1,
+            "velocity": 0.86
+          },
+          {
+            "id": "n_mydbcp73_gcy6y",
+            "midi": 31,
+            "beat": 8,
+            "duration": 2.5,
+            "velocity": 0.92
+          },
+          {
+            "id": "n_mydbcp73_p23xl",
+            "midi": 43,
+            "beat": 10.5,
+            "duration": 1.5,
+            "velocity": 0.88
+          },
+          {
+            "id": "n_mydbcp73_otxrz",
+            "midi": 46,
+            "beat": 11.25,
+            "duration": 0.5,
+            "velocity": 0.9,
+            "slide": true
+          },
+          {
+            "id": "n_mydbcp73_zcwq1",
+            "midi": 33,
+            "beat": 12,
+            "duration": 3.5,
+            "velocity": 0.94
+          },
+          {
+            "id": "n_mydbcp73_jzvit",
+            "midi": 37,
+            "beat": 15,
+            "duration": 0.75,
+            "velocity": 0.88,
+            "slide": true
+          },
+          {
+            "id": "n_mydbcp73_ie0o3",
+            "midi": 38,
+            "beat": 16,
+            "duration": 2.5,
+            "velocity": 0.95
+          },
+          {
+            "id": "n_mydbcp73_xhxlx",
+            "midi": 41,
+            "beat": 18.5,
+            "duration": 1.5,
+            "velocity": 0.9
+          },
+          {
+            "id": "n_mydbcp73_ed42v",
+            "midi": 34,
+            "beat": 20,
+            "duration": 2.5,
+            "velocity": 0.92
+          },
+          {
+            "id": "n_mydbcp73_yse0c",
+            "midi": 46,
+            "beat": 22.5,
+            "duration": 1.5,
+            "velocity": 0.9
+          },
+          {
+            "id": "n_mydbcp73_ognux",
+            "midi": 50,
+            "beat": 23.25,
+            "duration": 0.5,
+            "velocity": 0.92,
+            "slide": true
+          },
+          {
+            "id": "n_mydbcp73_kyt2h",
+            "midi": 31,
+            "beat": 24,
+            "duration": 3,
+            "velocity": 0.92
+          },
+          {
+            "id": "n_mydbcp73_0iynk",
+            "midi": 33,
+            "beat": 27,
+            "duration": 1,
+            "velocity": 0.88
+          },
+          {
+            "id": "n_mydbcp73_4nhdk",
+            "midi": 33,
+            "beat": 28,
+            "duration": 2,
+            "velocity": 0.94
+          },
+          {
+            "id": "n_mydbcp73_fy08w",
+            "midi": 40,
+            "beat": 30,
+            "duration": 1.75,
+            "velocity": 0.92
+          },
+          {
+            "id": "n_mydbcp73_yqpci",
+            "midi": 45,
+            "beat": 31,
+            "duration": 0.75,
+            "velocity": 0.94,
+            "slide": true
+          }
+        ],
+        "ch_mydbcp6k_qeejq": [
+          {
+            "id": "n_mydbcp74_mzcqf",
+            "midi": 81,
+            "beat": 0,
+            "duration": 2.5,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp74_0s6wj",
+            "midi": 82,
+            "beat": 2.5,
+            "duration": 1.5,
+            "velocity": 0.82
+          },
+          {
+            "id": "n_mydbcp74_8mik0",
+            "midi": 81,
+            "beat": 4,
+            "duration": 1.5,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp74_alml4",
+            "midi": 77,
+            "beat": 5.5,
+            "duration": 2.5,
+            "velocity": 0.76
+          },
+          {
+            "id": "n_mydbcp74_4nxmx",
+            "midi": 79,
+            "beat": 8,
+            "duration": 2,
+            "velocity": 0.8
+          },
+          {
+            "id": "n_mydbcp74_7kzzx",
+            "midi": 77,
+            "beat": 10,
+            "duration": 1,
+            "velocity": 0.74
+          },
+          {
+            "id": "n_mydbcp74_we8qi",
+            "midi": 76,
+            "beat": 11,
+            "duration": 1,
+            "velocity": 0.72
+          },
+          {
+            "id": "n_mydbcp74_zhhks",
+            "midi": 76,
+            "beat": 12,
+            "duration": 2.5,
+            "velocity": 0.8
+          },
+          {
+            "id": "n_mydbcp74_n5b1t",
+            "midi": 73,
+            "beat": 14.5,
+            "duration": 1.5,
+            "velocity": 0.82
+          },
+          {
+            "id": "n_mydbcp74_8c3um",
+            "midi": 74,
+            "beat": 16,
+            "duration": 2,
+            "velocity": 0.8
+          },
+          {
+            "id": "n_mydbcp74_8cab0",
+            "midi": 77,
+            "beat": 18,
+            "duration": 2,
+            "velocity": 0.82
+          },
+          {
+            "id": "n_mydbcp74_sehkc",
+            "midi": 81,
+            "beat": 20,
+            "duration": 2.5,
+            "velocity": 0.86
+          },
+          {
+            "id": "n_mydbcp74_omz9e",
+            "midi": 79,
+            "beat": 22.5,
+            "duration": 1.5,
+            "velocity": 0.8
+          },
+          {
+            "id": "n_mydbcp74_vh4dg",
+            "midi": 82,
+            "beat": 24,
+            "duration": 2.5,
+            "velocity": 0.86
+          },
+          {
+            "id": "n_mydbcp74_xh05p",
+            "midi": 81,
+            "beat": 26.5,
+            "duration": 1.5,
+            "velocity": 0.82
+          },
+          {
+            "id": "n_mydbcp74_r5o2o",
+            "midi": 81,
+            "beat": 28,
+            "duration": 3.5,
+            "velocity": 0.84
+          }
+        ],
+        "ch_mydbcp6q_ttyqb": [
+          {
+            "id": "dr_mydbcp75_6iyux",
+            "midi": 36,
+            "beat": 0,
+            "duration": 0.25,
+            "velocity": 0.979
+          },
+          {
+            "id": "dr_mydbcp75_vr9ly",
+            "midi": 36,
+            "beat": 2.5,
+            "duration": 0.25,
+            "velocity": 0.885
+          },
+          {
+            "id": "dr_mydbcp76_hi07p",
+            "midi": 38,
+            "beat": 2,
+            "duration": 0.25,
+            "velocity": 0.995
+          },
+          {
+            "id": "dr_mydbcp76_lfb8n",
+            "midi": 39,
+            "beat": 2,
+            "duration": 0.25,
+            "velocity": 0.775
+          },
+          {
+            "id": "dr_mydbcp76_x84lm",
+            "midi": 42,
+            "beat": 0,
+            "duration": 0.25,
+            "velocity": 0.829
+          },
+          {
+            "id": "dr_mydbcp76_59zd8",
+            "midi": 42,
+            "beat": 0.5,
+            "duration": 0.25,
+            "velocity": 0.838
+          },
+          {
+            "id": "dr_mydbcp76_ustj4",
+            "midi": 42,
+            "beat": 1,
+            "duration": 0.25,
+            "velocity": 0.818
+          },
+          {
+            "id": "dr_mydbcp76_44odr",
+            "midi": 42,
+            "beat": 1.5,
+            "duration": 0.25,
+            "velocity": 0.912
+          },
+          {
+            "id": "dr_mydbcp76_0hv1h",
+            "midi": 42,
+            "beat": 1.75,
+            "duration": 0.25,
+            "velocity": 0.88
+          },
+          {
+            "id": "dr_mydbcp76_omw2d",
+            "midi": 42,
+            "beat": 2,
+            "duration": 0.25,
+            "velocity": 0.819
+          },
+          {
+            "id": "dr_mydbcp76_o6h3w",
+            "midi": 42,
+            "beat": 2.5,
+            "duration": 0.25,
+            "velocity": 0.845
+          },
+          {
+            "id": "dr_mydbcp76_8bobj",
+            "midi": 42,
+            "beat": 3,
+            "duration": 0.25,
+            "velocity": 0.777
+          },
+          {
+            "id": "dr_mydbcp76_3btz1",
+            "midi": 42,
+            "beat": 3.25,
+            "duration": 0.25,
+            "velocity": 0.805
+          },
+          {
+            "id": "dr_mydbcp76_mqhm9",
+            "midi": 42,
+            "beat": 3.5,
+            "duration": 0.25,
+            "velocity": 0.91
+          },
+          {
+            "id": "dr_mydbcp76_gadkd",
+            "midi": 42,
+            "beat": 3.75,
+            "duration": 0.25,
+            "velocity": 0.856
+          },
+          {
+            "id": "dr_mydbcp76_6vq6r",
+            "midi": 46,
+            "beat": 3.5,
+            "duration": 0.25,
+            "velocity": 0.439
+          },
+          {
+            "id": "dr_mydbcp76_adq2u",
+            "midi": 37,
+            "beat": 1.5,
+            "duration": 0.25,
+            "velocity": 0.479
+          },
+          {
+            "id": "dr_mydbcp76_cxp19",
+            "midi": 37,
+            "beat": 3.5,
+            "duration": 0.25,
+            "velocity": 0.468
+          },
+          {
+            "id": "dr_mydbcp76_indn1",
+            "midi": 36,
+            "beat": 4,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp76_rrat3",
+            "midi": 36,
+            "beat": 6.5,
+            "duration": 0.25,
+            "velocity": 0.861
+          },
+          {
+            "id": "dr_mydbcp76_2zuf9",
+            "midi": 38,
+            "beat": 6,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp76_br232",
+            "midi": 39,
+            "beat": 6,
+            "duration": 0.25,
+            "velocity": 0.778
+          },
+          {
+            "id": "dr_mydbcp76_aarr4",
+            "midi": 42,
+            "beat": 4,
+            "duration": 0.25,
+            "velocity": 0.864
+          },
+          {
+            "id": "dr_mydbcp76_08091",
+            "midi": 42,
+            "beat": 4.5,
+            "duration": 0.25,
+            "velocity": 0.905
+          },
+          {
+            "id": "dr_mydbcp76_xthji",
+            "midi": 42,
+            "beat": 5,
+            "duration": 0.25,
+            "velocity": 0.862
+          },
+          {
+            "id": "dr_mydbcp76_8spw5",
+            "midi": 42,
+            "beat": 5.5,
+            "duration": 0.25,
+            "velocity": 0.79
+          },
+          {
+            "id": "dr_mydbcp76_mt7p0",
+            "midi": 42,
+            "beat": 5.75,
+            "duration": 0.25,
+            "velocity": 0.876
+          },
+          {
+            "id": "dr_mydbcp76_2v6ix",
+            "midi": 42,
+            "beat": 6,
+            "duration": 0.25,
+            "velocity": 0.788
+          },
+          {
+            "id": "dr_mydbcp76_fojr6",
+            "midi": 42,
+            "beat": 6.5,
+            "duration": 0.25,
+            "velocity": 0.849
+          },
+          {
+            "id": "dr_mydbcp76_rsgip",
+            "midi": 42,
+            "beat": 7,
+            "duration": 0.25,
+            "velocity": 0.799
+          },
+          {
+            "id": "dr_mydbcp76_15uwv",
+            "midi": 42,
+            "beat": 7.25,
+            "duration": 0.25,
+            "velocity": 0.809
+          },
+          {
+            "id": "dr_mydbcp76_ouzzg",
+            "midi": 42,
+            "beat": 7.5,
+            "duration": 0.25,
+            "velocity": 0.864
+          },
+          {
+            "id": "dr_mydbcp76_b2qin",
+            "midi": 42,
+            "beat": 7.75,
+            "duration": 0.25,
+            "velocity": 0.915
+          },
+          {
+            "id": "dr_mydbcp76_8a3bo",
+            "midi": 46,
+            "beat": 7.5,
+            "duration": 0.25,
+            "velocity": 0.472
+          },
+          {
+            "id": "dr_mydbcp76_unaxh",
+            "midi": 37,
+            "beat": 5.5,
+            "duration": 0.25,
+            "velocity": 0.417
+          },
+          {
+            "id": "dr_mydbcp76_q90bo",
+            "midi": 37,
+            "beat": 7.5,
+            "duration": 0.25,
+            "velocity": 0.515
+          },
+          {
+            "id": "dr_mydbcp76_kjdlk",
+            "midi": 36,
+            "beat": 8,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp76_tow8q",
+            "midi": 36,
+            "beat": 10.5,
+            "duration": 0.25,
+            "velocity": 0.891
+          },
+          {
+            "id": "dr_mydbcp76_ynmud",
+            "midi": 38,
+            "beat": 10,
+            "duration": 0.25,
+            "velocity": 0.973
+          },
+          {
+            "id": "dr_mydbcp76_m4ypq",
+            "midi": 39,
+            "beat": 10,
+            "duration": 0.25,
+            "velocity": 0.856
+          },
+          {
+            "id": "dr_mydbcp76_axidn",
+            "midi": 42,
+            "beat": 8,
+            "duration": 0.25,
+            "velocity": 0.854
+          },
+          {
+            "id": "dr_mydbcp76_87kr1",
+            "midi": 42,
+            "beat": 8.5,
+            "duration": 0.25,
+            "velocity": 0.853
+          },
+          {
+            "id": "dr_mydbcp76_tlepn",
+            "midi": 42,
+            "beat": 9,
+            "duration": 0.25,
+            "velocity": 0.807
+          },
+          {
+            "id": "dr_mydbcp76_v4ly4",
+            "midi": 42,
+            "beat": 9.5,
+            "duration": 0.25,
+            "velocity": 0.822
+          },
+          {
+            "id": "dr_mydbcp76_x3ot8",
+            "midi": 42,
+            "beat": 9.75,
+            "duration": 0.25,
+            "velocity": 0.861
+          },
+          {
+            "id": "dr_mydbcp76_p9cfb",
+            "midi": 42,
+            "beat": 10,
+            "duration": 0.25,
+            "velocity": 0.898
+          },
+          {
+            "id": "dr_mydbcp76_gizh5",
+            "midi": 42,
+            "beat": 10.5,
+            "duration": 0.25,
+            "velocity": 0.848
+          },
+          {
+            "id": "dr_mydbcp76_ntsey",
+            "midi": 42,
+            "beat": 11,
+            "duration": 0.25,
+            "velocity": 0.815
+          },
+          {
+            "id": "dr_mydbcp76_1dfmb",
+            "midi": 42,
+            "beat": 11.25,
+            "duration": 0.25,
+            "velocity": 0.859
+          },
+          {
+            "id": "dr_mydbcp76_k674x",
+            "midi": 42,
+            "beat": 11.5,
+            "duration": 0.25,
+            "velocity": 0.868
+          },
+          {
+            "id": "dr_mydbcp76_qln31",
+            "midi": 42,
+            "beat": 11.75,
+            "duration": 0.25,
+            "velocity": 0.785
+          },
+          {
+            "id": "dr_mydbcp76_kco6k",
+            "midi": 46,
+            "beat": 11.5,
+            "duration": 0.25,
+            "velocity": 0.497
+          },
+          {
+            "id": "dr_mydbcp76_riglc",
+            "midi": 37,
+            "beat": 9.5,
+            "duration": 0.25,
+            "velocity": 0.453
+          },
+          {
+            "id": "dr_mydbcp76_q7bzw",
+            "midi": 37,
+            "beat": 11.5,
+            "duration": 0.25,
+            "velocity": 0.436
+          },
+          {
+            "id": "dr_mydbcp76_uf58t",
+            "midi": 36,
+            "beat": 12,
+            "duration": 0.25,
+            "velocity": 0.979
+          },
+          {
+            "id": "dr_mydbcp76_vnh77",
+            "midi": 36,
+            "beat": 14.5,
+            "duration": 0.25,
+            "velocity": 0.786
+          },
+          {
+            "id": "dr_mydbcp76_879yh",
+            "midi": 38,
+            "beat": 14,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp76_w7u53",
+            "midi": 39,
+            "beat": 14,
+            "duration": 0.25,
+            "velocity": 0.83
+          },
+          {
+            "id": "dr_mydbcp76_1znb6",
+            "midi": 42,
+            "beat": 12,
+            "duration": 0.25,
+            "velocity": 0.877
+          },
+          {
+            "id": "dr_mydbcp76_f81v2",
+            "midi": 42,
+            "beat": 12.5,
+            "duration": 0.25,
+            "velocity": 0.845
+          },
+          {
+            "id": "dr_mydbcp76_vh260",
+            "midi": 42,
+            "beat": 13,
+            "duration": 0.25,
+            "velocity": 0.9
+          },
+          {
+            "id": "dr_mydbcp76_vw8h0",
+            "midi": 42,
+            "beat": 13.5,
+            "duration": 0.25,
+            "velocity": 0.795
+          },
+          {
+            "id": "dr_mydbcp76_7qpl1",
+            "midi": 42,
+            "beat": 13.75,
+            "duration": 0.25,
+            "velocity": 0.902
+          },
+          {
+            "id": "dr_mydbcp76_jmfir",
+            "midi": 42,
+            "beat": 14,
+            "duration": 0.25,
+            "velocity": 0.762
+          },
+          {
+            "id": "dr_mydbcp76_uf5vl",
+            "midi": 42,
+            "beat": 14.5,
+            "duration": 0.25,
+            "velocity": 0.855
+          },
+          {
+            "id": "dr_mydbcp76_p79g3",
+            "midi": 42,
+            "beat": 15,
+            "duration": 0.25,
+            "velocity": 0.919
+          },
+          {
+            "id": "dr_mydbcp76_api95",
+            "midi": 42,
+            "beat": 15.25,
+            "duration": 0.25,
+            "velocity": 0.882
+          },
+          {
+            "id": "dr_mydbcp76_xl08j",
+            "midi": 42,
+            "beat": 15.5,
+            "duration": 0.25,
+            "velocity": 0.788
+          },
+          {
+            "id": "dr_mydbcp76_nnmfw",
+            "midi": 42,
+            "beat": 15.75,
+            "duration": 0.25,
+            "velocity": 0.837
+          },
+          {
+            "id": "dr_mydbcp76_vtjmz",
+            "midi": 46,
+            "beat": 15.5,
+            "duration": 0.25,
+            "velocity": 0.492
+          },
+          {
+            "id": "dr_mydbcp76_70h9h",
+            "midi": 37,
+            "beat": 13.5,
+            "duration": 0.25,
+            "velocity": 0.513
+          },
+          {
+            "id": "dr_mydbcp76_mpqty",
+            "midi": 37,
+            "beat": 15.5,
+            "duration": 0.25,
+            "velocity": 0.466
+          },
+          {
+            "id": "dr_mydbcp76_c7z7c",
+            "midi": 36,
+            "beat": 16,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp76_sliji",
+            "midi": 36,
+            "beat": 18.5,
+            "duration": 0.25,
+            "velocity": 0.862
+          },
+          {
+            "id": "dr_mydbcp76_2j3k3",
+            "midi": 38,
+            "beat": 18,
+            "duration": 0.25,
+            "velocity": 0.968
+          },
+          {
+            "id": "dr_mydbcp76_lzyd6",
+            "midi": 39,
+            "beat": 18,
+            "duration": 0.25,
+            "velocity": 0.794
+          },
+          {
+            "id": "dr_mydbcp76_c8gty",
+            "midi": 42,
+            "beat": 16,
+            "duration": 0.25,
+            "velocity": 0.817
+          },
+          {
+            "id": "dr_mydbcp76_ri0n9",
+            "midi": 42,
+            "beat": 16.5,
+            "duration": 0.25,
+            "velocity": 0.783
+          },
+          {
+            "id": "dr_mydbcp76_arjyv",
+            "midi": 42,
+            "beat": 17,
+            "duration": 0.25,
+            "velocity": 0.818
+          },
+          {
+            "id": "dr_mydbcp76_v1i6f",
+            "midi": 42,
+            "beat": 17.5,
+            "duration": 0.25,
+            "velocity": 0.799
+          },
+          {
+            "id": "dr_mydbcp76_uuhyq",
+            "midi": 42,
+            "beat": 17.75,
+            "duration": 0.25,
+            "velocity": 0.833
+          },
+          {
+            "id": "dr_mydbcp76_5qgt6",
+            "midi": 42,
+            "beat": 18,
+            "duration": 0.25,
+            "velocity": 0.761
+          },
+          {
+            "id": "dr_mydbcp76_d9kf3",
+            "midi": 42,
+            "beat": 18.5,
+            "duration": 0.25,
+            "velocity": 0.822
+          },
+          {
+            "id": "dr_mydbcp76_6zh6s",
+            "midi": 42,
+            "beat": 19,
+            "duration": 0.25,
+            "velocity": 0.857
+          },
+          {
+            "id": "dr_mydbcp76_54meo",
+            "midi": 42,
+            "beat": 19.25,
+            "duration": 0.25,
+            "velocity": 0.778
+          },
+          {
+            "id": "dr_mydbcp76_8q180",
+            "midi": 42,
+            "beat": 19.5,
+            "duration": 0.25,
+            "velocity": 0.92
+          },
+          {
+            "id": "dr_mydbcp76_o5van",
+            "midi": 42,
+            "beat": 19.75,
+            "duration": 0.25,
+            "velocity": 0.798
+          },
+          {
+            "id": "dr_mydbcp76_xrnxf",
+            "midi": 46,
+            "beat": 19.5,
+            "duration": 0.25,
+            "velocity": 0.365
+          },
+          {
+            "id": "dr_mydbcp76_aclep",
+            "midi": 37,
+            "beat": 17.5,
+            "duration": 0.25,
+            "velocity": 0.499
+          },
+          {
+            "id": "dr_mydbcp76_wsib6",
+            "midi": 37,
+            "beat": 19.5,
+            "duration": 0.25,
+            "velocity": 0.413
+          },
+          {
+            "id": "dr_mydbcp76_xuivh",
+            "midi": 36,
+            "beat": 20,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp76_7izcp",
+            "midi": 36,
+            "beat": 22.5,
+            "duration": 0.25,
+            "velocity": 0.797
+          },
+          {
+            "id": "dr_mydbcp76_kdz7a",
+            "midi": 38,
+            "beat": 22,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp76_5gadp",
+            "midi": 39,
+            "beat": 22,
+            "duration": 0.25,
+            "velocity": 0.804
+          },
+          {
+            "id": "dr_mydbcp76_pd9sf",
+            "midi": 42,
+            "beat": 20,
+            "duration": 0.25,
+            "velocity": 0.881
+          },
+          {
+            "id": "dr_mydbcp76_lsayq",
+            "midi": 42,
+            "beat": 20.5,
+            "duration": 0.25,
+            "velocity": 0.863
+          },
+          {
+            "id": "dr_mydbcp76_sdrs8",
+            "midi": 42,
+            "beat": 21,
+            "duration": 0.25,
+            "velocity": 0.793
+          },
+          {
+            "id": "dr_mydbcp76_7ya3x",
+            "midi": 42,
+            "beat": 21.5,
+            "duration": 0.25,
+            "velocity": 0.875
+          },
+          {
+            "id": "dr_mydbcp76_ekvtc",
+            "midi": 42,
+            "beat": 21.75,
+            "duration": 0.25,
+            "velocity": 0.888
+          },
+          {
+            "id": "dr_mydbcp76_1b08d",
+            "midi": 42,
+            "beat": 22,
+            "duration": 0.25,
+            "velocity": 0.785
+          },
+          {
+            "id": "dr_mydbcp76_phgk3",
+            "midi": 42,
+            "beat": 22.5,
+            "duration": 0.25,
+            "velocity": 0.859
+          },
+          {
+            "id": "dr_mydbcp76_yxgd5",
+            "midi": 42,
+            "beat": 23,
+            "duration": 0.25,
+            "velocity": 0.784
+          },
+          {
+            "id": "dr_mydbcp76_v29fi",
+            "midi": 42,
+            "beat": 23.25,
+            "duration": 0.25,
+            "velocity": 0.877
+          },
+          {
+            "id": "dr_mydbcp76_sm6ak",
+            "midi": 42,
+            "beat": 23.5,
+            "duration": 0.25,
+            "velocity": 0.848
+          },
+          {
+            "id": "dr_mydbcp76_fitj6",
+            "midi": 42,
+            "beat": 23.75,
+            "duration": 0.25,
+            "velocity": 0.767
+          },
+          {
+            "id": "dr_mydbcp76_vh6mx",
+            "midi": 46,
+            "beat": 23.5,
+            "duration": 0.25,
+            "velocity": 0.372
+          },
+          {
+            "id": "dr_mydbcp76_oi9ba",
+            "midi": 37,
+            "beat": 21.5,
+            "duration": 0.25,
+            "velocity": 0.383
+          },
+          {
+            "id": "dr_mydbcp76_kx77y",
+            "midi": 37,
+            "beat": 23.5,
+            "duration": 0.25,
+            "velocity": 0.503
+          },
+          {
+            "id": "dr_mydbcp76_xet8m",
+            "midi": 36,
+            "beat": 24,
+            "duration": 0.25,
+            "velocity": 0.938
+          },
+          {
+            "id": "dr_mydbcp76_5yggk",
+            "midi": 36,
+            "beat": 26.5,
+            "duration": 0.25,
+            "velocity": 0.88
+          },
+          {
+            "id": "dr_mydbcp76_oklr8",
+            "midi": 38,
+            "beat": 26,
+            "duration": 0.25,
+            "velocity": 0.967
+          },
+          {
+            "id": "dr_mydbcp76_eu621",
+            "midi": 39,
+            "beat": 26,
+            "duration": 0.25,
+            "velocity": 0.9
+          },
+          {
+            "id": "dr_mydbcp76_zwtlk",
+            "midi": 42,
+            "beat": 24,
+            "duration": 0.25,
+            "velocity": 0.855
+          },
+          {
+            "id": "dr_mydbcp76_amg9q",
+            "midi": 42,
+            "beat": 24.5,
+            "duration": 0.25,
+            "velocity": 0.884
+          },
+          {
+            "id": "dr_mydbcp76_m3aw7",
+            "midi": 42,
+            "beat": 25,
+            "duration": 0.25,
+            "velocity": 0.862
+          },
+          {
+            "id": "dr_mydbcp76_eobj8",
+            "midi": 42,
+            "beat": 25.5,
+            "duration": 0.25,
+            "velocity": 0.779
+          },
+          {
+            "id": "dr_mydbcp76_rrriw",
+            "midi": 42,
+            "beat": 25.75,
+            "duration": 0.25,
+            "velocity": 0.768
+          },
+          {
+            "id": "dr_mydbcp76_wxx21",
+            "midi": 42,
+            "beat": 26,
+            "duration": 0.25,
+            "velocity": 0.859
+          },
+          {
+            "id": "dr_mydbcp76_s02uv",
+            "midi": 42,
+            "beat": 26.5,
+            "duration": 0.25,
+            "velocity": 0.849
+          },
+          {
+            "id": "dr_mydbcp76_2d7nw",
+            "midi": 42,
+            "beat": 27,
+            "duration": 0.25,
+            "velocity": 0.772
+          },
+          {
+            "id": "dr_mydbcp76_0ikvf",
+            "midi": 42,
+            "beat": 27.25,
+            "duration": 0.25,
+            "velocity": 0.836
+          },
+          {
+            "id": "dr_mydbcp76_e4n6o",
+            "midi": 42,
+            "beat": 27.5,
+            "duration": 0.25,
+            "velocity": 0.843
+          },
+          {
+            "id": "dr_mydbcp76_bbda8",
+            "midi": 42,
+            "beat": 27.75,
+            "duration": 0.25,
+            "velocity": 0.904
+          },
+          {
+            "id": "dr_mydbcp76_scwmc",
+            "midi": 46,
+            "beat": 27.5,
+            "duration": 0.25,
+            "velocity": 0.482
+          },
+          {
+            "id": "dr_mydbcp76_mltrq",
+            "midi": 37,
+            "beat": 25.5,
+            "duration": 0.25,
+            "velocity": 0.429
+          },
+          {
+            "id": "dr_mydbcp76_7qdyo",
+            "midi": 37,
+            "beat": 27.5,
+            "duration": 0.25,
+            "velocity": 0.382
+          },
+          {
+            "id": "dr_mydbcp76_jozbo",
+            "midi": 36,
+            "beat": 28,
+            "duration": 0.25,
+            "velocity": 0.907
+          },
+          {
+            "id": "dr_mydbcp76_rb895",
+            "midi": 36,
+            "beat": 30.5,
+            "duration": 0.25,
+            "velocity": 0.911
+          },
+          {
+            "id": "dr_mydbcp76_sbw0j",
+            "midi": 38,
+            "beat": 30,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp76_8lmna",
+            "midi": 39,
+            "beat": 30,
+            "duration": 0.25,
+            "velocity": 0.85
+          },
+          {
+            "id": "dr_mydbcp76_a4g4b",
+            "midi": 42,
+            "beat": 28,
+            "duration": 0.25,
+            "velocity": 0.84
+          },
+          {
+            "id": "dr_mydbcp76_pqt4y",
+            "midi": 42,
+            "beat": 28.5,
+            "duration": 0.25,
+            "velocity": 0.904
+          },
+          {
+            "id": "dr_mydbcp76_emn6m",
+            "midi": 42,
+            "beat": 29,
+            "duration": 0.25,
+            "velocity": 0.919
+          },
+          {
+            "id": "dr_mydbcp76_3khk6",
+            "midi": 42,
+            "beat": 29.5,
+            "duration": 0.25,
+            "velocity": 0.88
+          },
+          {
+            "id": "dr_mydbcp76_k4sd2",
+            "midi": 42,
+            "beat": 29.75,
+            "duration": 0.25,
+            "velocity": 0.849
+          },
+          {
+            "id": "dr_mydbcp76_ymcj9",
+            "midi": 42,
+            "beat": 30,
+            "duration": 0.25,
+            "velocity": 0.797
+          },
+          {
+            "id": "dr_mydbcp76_lqhmi",
+            "midi": 42,
+            "beat": 30.5,
+            "duration": 0.25,
+            "velocity": 0.884
+          },
+          {
+            "id": "dr_mydbcp76_7dkkj",
+            "midi": 42,
+            "beat": 31,
+            "duration": 0.25,
+            "velocity": 0.823
+          },
+          {
+            "id": "dr_mydbcp76_9l7d2",
+            "midi": 42,
+            "beat": 31.25,
+            "duration": 0.25,
+            "velocity": 0.78
+          },
+          {
+            "id": "dr_mydbcp76_nu534",
+            "midi": 42,
+            "beat": 31.5,
+            "duration": 0.25,
+            "velocity": 0.788
+          },
+          {
+            "id": "dr_mydbcp76_z5fzi",
+            "midi": 42,
+            "beat": 31.75,
+            "duration": 0.25,
+            "velocity": 0.871
+          },
+          {
+            "id": "dr_mydbcp76_tfy8u",
+            "midi": 46,
+            "beat": 31.5,
+            "duration": 0.25,
+            "velocity": 0.403
+          },
+          {
+            "id": "dr_mydbcp76_zz4m5",
+            "midi": 37,
+            "beat": 29.5,
+            "duration": 0.25,
+            "velocity": 0.398
+          },
+          {
+            "id": "dr_mydbcp76_4vsij",
+            "midi": 37,
+            "beat": 31.5,
+            "duration": 0.25,
+            "velocity": 0.383
+          }
+        ]
+      }
+    },
+    {
+      "id": "pat_mydbcp6t_mjku2",
+      "name": "03 Summoning (Build)",
+      "color": "#c084fc",
+      "lengthBeats": 20,
+      "channelNotes": {
+        "ch_mydbcp6c_jntvn": [
+          {
+            "id": "n_mydbcp77_5w2lh",
+            "midi": 62,
+            "beat": 0,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp77_4l39e",
+            "midi": 69,
+            "beat": 0.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp77_k5yd9",
+            "midi": 74,
+            "beat": 1,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp77_hak7s",
+            "midi": 77,
+            "beat": 1.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp77_5cm94",
+            "midi": 81,
+            "beat": 2,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp77_7vl70",
+            "midi": 77,
+            "beat": 2.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp77_s57al",
+            "midi": 74,
+            "beat": 3,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp77_3i08r",
+            "midi": 69,
+            "beat": 3.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp77_bnhla",
+            "midi": 58,
+            "beat": 4,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp77_5eta8",
+            "midi": 65,
+            "beat": 4.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp77_k1ysb",
+            "midi": 70,
+            "beat": 5,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp77_67j38",
+            "midi": 74,
+            "beat": 5.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp77_atcvx",
+            "midi": 77,
+            "beat": 6,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp77_63o4y",
+            "midi": 74,
+            "beat": 6.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp77_mg572",
+            "midi": 70,
+            "beat": 7,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp77_ec95s",
+            "midi": 65,
+            "beat": 7.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp77_3hb4c",
+            "midi": 55,
+            "beat": 8,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp77_3104m",
+            "midi": 62,
+            "beat": 8.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp77_g6y87",
+            "midi": 67,
+            "beat": 9,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp77_6gj05",
+            "midi": 70,
+            "beat": 9.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp77_05hsp",
+            "midi": 74,
+            "beat": 10,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp77_v0d5t",
+            "midi": 70,
+            "beat": 10.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp77_5kmpg",
+            "midi": 67,
+            "beat": 11,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp77_nohji",
+            "midi": 62,
+            "beat": 11.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp77_d8c38",
+            "midi": 57,
+            "beat": 12,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp77_cuwf6",
+            "midi": 64,
+            "beat": 12.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp77_z8whe",
+            "midi": 69,
+            "beat": 13,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp77_0p8gm",
+            "midi": 73,
+            "beat": 13.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp77_7r7oo",
+            "midi": 76,
+            "beat": 14,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp77_y0g1c",
+            "midi": 73,
+            "beat": 14.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp77_xygu5",
+            "midi": 69,
+            "beat": 15,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp77_o8onr",
+            "midi": 64,
+            "beat": 15.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          }
+        ],
+        "ch_mydbcp6h_5bvi2": [
+          {
+            "id": "ch_axxhg3g",
+            "midi": 62,
+            "beat": 0,
+            "duration": 4,
+            "velocity": 0.68
+          },
+          {
+            "id": "ch_c83xhs9",
+            "midi": 65,
+            "beat": 0,
+            "duration": 4,
+            "velocity": 0.68
+          },
+          {
+            "id": "ch_khhpx6d",
+            "midi": 69,
+            "beat": 0,
+            "duration": 4,
+            "velocity": 0.68
+          },
+          {
+            "id": "ch_sh8r8kc",
+            "midi": 70,
+            "beat": 4,
+            "duration": 4,
+            "velocity": 0.74
+          },
+          {
+            "id": "ch_bsyte5v",
+            "midi": 74,
+            "beat": 4,
+            "duration": 4,
+            "velocity": 0.74
+          },
+          {
+            "id": "ch_o6sbw8x",
+            "midi": 77,
+            "beat": 4,
+            "duration": 4,
+            "velocity": 0.74
+          },
+          {
+            "id": "ch_zim9zux",
+            "midi": 67,
+            "beat": 8,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_mwl23wt",
+            "midi": 70,
+            "beat": 8,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_5thwbjz",
+            "midi": 74,
+            "beat": 8,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_9z97p0v",
+            "midi": 69,
+            "beat": 12,
+            "duration": 4,
+            "velocity": 0.88
+          },
+          {
+            "id": "ch_dfaeobk",
+            "midi": 73,
+            "beat": 12,
+            "duration": 4,
+            "velocity": 0.88
+          },
+          {
+            "id": "ch_hr5y60i",
+            "midi": 76,
+            "beat": 12,
+            "duration": 4,
+            "velocity": 0.88
+          }
+        ],
+        "ch_mydbcp6q_ttyqb": [
+          {
+            "id": "dr_mydbcp7c_vo6h5",
+            "midi": 38,
+            "beat": 0,
+            "duration": 0.25,
+            "velocity": 0.873
+          },
+          {
+            "id": "dr_mydbcp7c_nv8d1",
+            "midi": 38,
+            "beat": 1,
+            "duration": 0.25,
+            "velocity": 0.807
+          },
+          {
+            "id": "dr_mydbcp7c_82qzf",
+            "midi": 38,
+            "beat": 2,
+            "duration": 0.25,
+            "velocity": 0.859
+          },
+          {
+            "id": "dr_mydbcp7c_rih9x",
+            "midi": 38,
+            "beat": 2.5,
+            "duration": 0.25,
+            "velocity": 0.831
+          },
+          {
+            "id": "dr_mydbcp7c_kboiy",
+            "midi": 38,
+            "beat": 3,
+            "duration": 0.25,
+            "velocity": 0.831
+          },
+          {
+            "id": "dr_mydbcp7c_i1rr1",
+            "midi": 38,
+            "beat": 3.25,
+            "duration": 0.25,
+            "velocity": 0.827
+          },
+          {
+            "id": "dr_mydbcp7c_gwp2x",
+            "midi": 38,
+            "beat": 3.5,
+            "duration": 0.25,
+            "velocity": 0.812
+          },
+          {
+            "id": "dr_mydbcp7c_i1ap9",
+            "midi": 38,
+            "beat": 3.75,
+            "duration": 0.25,
+            "velocity": 0.809
+          },
+          {
+            "id": "dr_mydbcp7c_bbapt",
+            "midi": 42,
+            "beat": 0,
+            "duration": 0.25,
+            "velocity": 0.845
+          },
+          {
+            "id": "dr_mydbcp7c_b8z8j",
+            "midi": 42,
+            "beat": 0.25,
+            "duration": 0.25,
+            "velocity": 0.864
+          },
+          {
+            "id": "dr_mydbcp7c_90jos",
+            "midi": 42,
+            "beat": 0.5,
+            "duration": 0.25,
+            "velocity": 0.879
+          },
+          {
+            "id": "dr_mydbcp7c_e797w",
+            "midi": 42,
+            "beat": 0.75,
+            "duration": 0.25,
+            "velocity": 0.867
+          },
+          {
+            "id": "dr_mydbcp7c_pjqq7",
+            "midi": 42,
+            "beat": 1,
+            "duration": 0.25,
+            "velocity": 0.866
+          },
+          {
+            "id": "dr_mydbcp7c_mu6li",
+            "midi": 42,
+            "beat": 1.25,
+            "duration": 0.25,
+            "velocity": 0.849
+          },
+          {
+            "id": "dr_mydbcp7c_zushc",
+            "midi": 42,
+            "beat": 1.5,
+            "duration": 0.25,
+            "velocity": 0.843
+          },
+          {
+            "id": "dr_mydbcp7c_36ric",
+            "midi": 42,
+            "beat": 1.75,
+            "duration": 0.25,
+            "velocity": 0.808
+          },
+          {
+            "id": "dr_mydbcp7c_scj9s",
+            "midi": 42,
+            "beat": 2,
+            "duration": 0.25,
+            "velocity": 0.849
+          },
+          {
+            "id": "dr_mydbcp7c_ipd4l",
+            "midi": 42,
+            "beat": 2.25,
+            "duration": 0.25,
+            "velocity": 0.866
+          },
+          {
+            "id": "dr_mydbcp7c_sfik5",
+            "midi": 42,
+            "beat": 2.5,
+            "duration": 0.25,
+            "velocity": 0.839
+          },
+          {
+            "id": "dr_mydbcp7c_q948o",
+            "midi": 42,
+            "beat": 2.75,
+            "duration": 0.25,
+            "velocity": 0.847
+          },
+          {
+            "id": "dr_mydbcp7c_q6ciz",
+            "midi": 42,
+            "beat": 3,
+            "duration": 0.25,
+            "velocity": 0.852
+          },
+          {
+            "id": "dr_mydbcp7c_758at",
+            "midi": 42,
+            "beat": 3.25,
+            "duration": 0.25,
+            "velocity": 0.847
+          },
+          {
+            "id": "dr_mydbcp7c_ogwq2",
+            "midi": 42,
+            "beat": 3.5,
+            "duration": 0.25,
+            "velocity": 0.847
+          },
+          {
+            "id": "dr_mydbcp7c_llx0n",
+            "midi": 42,
+            "beat": 3.75,
+            "duration": 0.25,
+            "velocity": 0.877
+          },
+          {
+            "id": "dr_mydbcp7c_v67u8",
+            "midi": 38,
+            "beat": 4,
+            "duration": 0.25,
+            "velocity": 0.806
+          },
+          {
+            "id": "dr_mydbcp7c_zches",
+            "midi": 38,
+            "beat": 5,
+            "duration": 0.25,
+            "velocity": 0.874
+          },
+          {
+            "id": "dr_mydbcp7c_kjfso",
+            "midi": 38,
+            "beat": 6,
+            "duration": 0.25,
+            "velocity": 0.82
+          },
+          {
+            "id": "dr_mydbcp7c_ojk6q",
+            "midi": 38,
+            "beat": 6.5,
+            "duration": 0.25,
+            "velocity": 0.819
+          },
+          {
+            "id": "dr_mydbcp7c_erri8",
+            "midi": 38,
+            "beat": 7,
+            "duration": 0.25,
+            "velocity": 0.836
+          },
+          {
+            "id": "dr_mydbcp7c_utdlb",
+            "midi": 38,
+            "beat": 7.25,
+            "duration": 0.25,
+            "velocity": 0.816
+          },
+          {
+            "id": "dr_mydbcp7c_61tvj",
+            "midi": 38,
+            "beat": 7.5,
+            "duration": 0.25,
+            "velocity": 0.82
+          },
+          {
+            "id": "dr_mydbcp7c_kikpx",
+            "midi": 38,
+            "beat": 7.75,
+            "duration": 0.25,
+            "velocity": 0.804
+          },
+          {
+            "id": "dr_mydbcp7c_0ludp",
+            "midi": 42,
+            "beat": 4,
+            "duration": 0.25,
+            "velocity": 0.82
+          },
+          {
+            "id": "dr_mydbcp7c_swidi",
+            "midi": 42,
+            "beat": 4.25,
+            "duration": 0.25,
+            "velocity": 0.811
+          },
+          {
+            "id": "dr_mydbcp7c_swhne",
+            "midi": 42,
+            "beat": 4.5,
+            "duration": 0.25,
+            "velocity": 0.831
+          },
+          {
+            "id": "dr_mydbcp7c_ijxhd",
+            "midi": 42,
+            "beat": 4.75,
+            "duration": 0.25,
+            "velocity": 0.832
+          },
+          {
+            "id": "dr_mydbcp7c_lixc8",
+            "midi": 42,
+            "beat": 5,
+            "duration": 0.25,
+            "velocity": 0.834
+          },
+          {
+            "id": "dr_mydbcp7c_p9n4z",
+            "midi": 42,
+            "beat": 5.25,
+            "duration": 0.25,
+            "velocity": 0.847
+          },
+          {
+            "id": "dr_mydbcp7c_a8g4i",
+            "midi": 42,
+            "beat": 5.5,
+            "duration": 0.25,
+            "velocity": 0.826
+          },
+          {
+            "id": "dr_mydbcp7c_f8mvn",
+            "midi": 42,
+            "beat": 5.75,
+            "duration": 0.25,
+            "velocity": 0.852
+          },
+          {
+            "id": "dr_mydbcp7c_tdzt6",
+            "midi": 42,
+            "beat": 6,
+            "duration": 0.25,
+            "velocity": 0.872
+          },
+          {
+            "id": "dr_mydbcp7c_5jl0o",
+            "midi": 42,
+            "beat": 6.25,
+            "duration": 0.25,
+            "velocity": 0.822
+          },
+          {
+            "id": "dr_mydbcp7c_ws2ed",
+            "midi": 42,
+            "beat": 6.5,
+            "duration": 0.25,
+            "velocity": 0.876
+          },
+          {
+            "id": "dr_mydbcp7c_3u17z",
+            "midi": 42,
+            "beat": 6.75,
+            "duration": 0.25,
+            "velocity": 0.873
+          },
+          {
+            "id": "dr_mydbcp7c_jltwb",
+            "midi": 42,
+            "beat": 7,
+            "duration": 0.25,
+            "velocity": 0.834
+          },
+          {
+            "id": "dr_mydbcp7c_dblc8",
+            "midi": 42,
+            "beat": 7.25,
+            "duration": 0.25,
+            "velocity": 0.862
+          },
+          {
+            "id": "dr_mydbcp7c_mmu8s",
+            "midi": 42,
+            "beat": 7.5,
+            "duration": 0.25,
+            "velocity": 0.828
+          },
+          {
+            "id": "dr_mydbcp7c_es5so",
+            "midi": 42,
+            "beat": 7.75,
+            "duration": 0.25,
+            "velocity": 0.868
+          },
+          {
+            "id": "dr_mydbcp7c_js7pb",
+            "midi": 38,
+            "beat": 8,
+            "duration": 0.25,
+            "velocity": 0.856
+          },
+          {
+            "id": "dr_mydbcp7c_fnyvf",
+            "midi": 38,
+            "beat": 9,
+            "duration": 0.25,
+            "velocity": 0.857
+          },
+          {
+            "id": "dr_mydbcp7c_ilxx4",
+            "midi": 38,
+            "beat": 10,
+            "duration": 0.25,
+            "velocity": 0.818
+          },
+          {
+            "id": "dr_mydbcp7c_5r02t",
+            "midi": 38,
+            "beat": 10.5,
+            "duration": 0.25,
+            "velocity": 0.841
+          },
+          {
+            "id": "dr_mydbcp7c_9x4i0",
+            "midi": 38,
+            "beat": 11,
+            "duration": 0.25,
+            "velocity": 0.833
+          },
+          {
+            "id": "dr_mydbcp7c_grvl5",
+            "midi": 38,
+            "beat": 11.25,
+            "duration": 0.25,
+            "velocity": 0.84
+          },
+          {
+            "id": "dr_mydbcp7c_xx1yj",
+            "midi": 38,
+            "beat": 11.5,
+            "duration": 0.25,
+            "velocity": 0.871
+          },
+          {
+            "id": "dr_mydbcp7c_ta5j1",
+            "midi": 38,
+            "beat": 11.75,
+            "duration": 0.25,
+            "velocity": 0.848
+          },
+          {
+            "id": "dr_mydbcp7c_cyr8x",
+            "midi": 42,
+            "beat": 8,
+            "duration": 0.25,
+            "velocity": 0.856
+          },
+          {
+            "id": "dr_mydbcp7c_uq861",
+            "midi": 42,
+            "beat": 8.25,
+            "duration": 0.25,
+            "velocity": 0.853
+          },
+          {
+            "id": "dr_mydbcp7c_er3en",
+            "midi": 42,
+            "beat": 8.5,
+            "duration": 0.25,
+            "velocity": 0.806
+          },
+          {
+            "id": "dr_mydbcp7c_vtpd8",
+            "midi": 42,
+            "beat": 8.75,
+            "duration": 0.25,
+            "velocity": 0.81
+          },
+          {
+            "id": "dr_mydbcp7c_qsapo",
+            "midi": 42,
+            "beat": 9,
+            "duration": 0.25,
+            "velocity": 0.879
+          },
+          {
+            "id": "dr_mydbcp7c_ctdr7",
+            "midi": 42,
+            "beat": 9.25,
+            "duration": 0.25,
+            "velocity": 0.807
+          },
+          {
+            "id": "dr_mydbcp7c_83qxp",
+            "midi": 42,
+            "beat": 9.5,
+            "duration": 0.25,
+            "velocity": 0.829
+          },
+          {
+            "id": "dr_mydbcp7c_fb078",
+            "midi": 42,
+            "beat": 9.75,
+            "duration": 0.25,
+            "velocity": 0.829
+          },
+          {
+            "id": "dr_mydbcp7c_hy628",
+            "midi": 42,
+            "beat": 10,
+            "duration": 0.25,
+            "velocity": 0.856
+          },
+          {
+            "id": "dr_mydbcp7c_412lu",
+            "midi": 42,
+            "beat": 10.25,
+            "duration": 0.25,
+            "velocity": 0.84
+          },
+          {
+            "id": "dr_mydbcp7c_z7myu",
+            "midi": 42,
+            "beat": 10.5,
+            "duration": 0.25,
+            "velocity": 0.834
+          },
+          {
+            "id": "dr_mydbcp7c_5bba1",
+            "midi": 42,
+            "beat": 10.75,
+            "duration": 0.25,
+            "velocity": 0.812
+          },
+          {
+            "id": "dr_mydbcp7c_plubz",
+            "midi": 42,
+            "beat": 11,
+            "duration": 0.25,
+            "velocity": 0.808
+          },
+          {
+            "id": "dr_mydbcp7c_bvo2v",
+            "midi": 42,
+            "beat": 11.25,
+            "duration": 0.25,
+            "velocity": 0.828
+          },
+          {
+            "id": "dr_mydbcp7c_q0kml",
+            "midi": 42,
+            "beat": 11.5,
+            "duration": 0.25,
+            "velocity": 0.817
+          },
+          {
+            "id": "dr_mydbcp7c_x248u",
+            "midi": 42,
+            "beat": 11.75,
+            "duration": 0.25,
+            "velocity": 0.822
+          },
+          {
+            "id": "dr_mydbcp7c_7p2x0",
+            "midi": 38,
+            "beat": 12,
+            "duration": 0.25,
+            "velocity": 0.868
+          },
+          {
+            "id": "dr_mydbcp7c_d0nme",
+            "midi": 38,
+            "beat": 13,
+            "duration": 0.25,
+            "velocity": 0.854
+          },
+          {
+            "id": "dr_mydbcp7c_g8phi",
+            "midi": 38,
+            "beat": 14,
+            "duration": 0.25,
+            "velocity": 0.804
+          },
+          {
+            "id": "dr_mydbcp7c_768uq",
+            "midi": 38,
+            "beat": 14.5,
+            "duration": 0.25,
+            "velocity": 0.804
+          },
+          {
+            "id": "dr_mydbcp7c_h1xdx",
+            "midi": 38,
+            "beat": 15,
+            "duration": 0.25,
+            "velocity": 0.876
+          },
+          {
+            "id": "dr_mydbcp7c_g7jvv",
+            "midi": 38,
+            "beat": 15.25,
+            "duration": 0.25,
+            "velocity": 0.827
+          },
+          {
+            "id": "dr_mydbcp7c_6nh5g",
+            "midi": 38,
+            "beat": 15.5,
+            "duration": 0.25,
+            "velocity": 0.825
+          },
+          {
+            "id": "dr_mydbcp7c_2c8w9",
+            "midi": 38,
+            "beat": 15.75,
+            "duration": 0.25,
+            "velocity": 0.853
+          },
+          {
+            "id": "dr_mydbcp7c_ksdez",
+            "midi": 42,
+            "beat": 12,
+            "duration": 0.25,
+            "velocity": 0.865
+          },
+          {
+            "id": "dr_mydbcp7c_gaz79",
+            "midi": 42,
+            "beat": 12.25,
+            "duration": 0.25,
+            "velocity": 0.856
+          },
+          {
+            "id": "dr_mydbcp7c_gi574",
+            "midi": 42,
+            "beat": 12.5,
+            "duration": 0.25,
+            "velocity": 0.844
+          },
+          {
+            "id": "dr_mydbcp7c_pjgay",
+            "midi": 42,
+            "beat": 12.75,
+            "duration": 0.25,
+            "velocity": 0.802
+          },
+          {
+            "id": "dr_mydbcp7c_03e80",
+            "midi": 42,
+            "beat": 13,
+            "duration": 0.25,
+            "velocity": 0.879
+          },
+          {
+            "id": "dr_mydbcp7c_f2d0h",
+            "midi": 42,
+            "beat": 13.25,
+            "duration": 0.25,
+            "velocity": 0.872
+          },
+          {
+            "id": "dr_mydbcp7c_y5wz2",
+            "midi": 42,
+            "beat": 13.5,
+            "duration": 0.25,
+            "velocity": 0.869
+          },
+          {
+            "id": "dr_mydbcp7c_fgnld",
+            "midi": 42,
+            "beat": 13.75,
+            "duration": 0.25,
+            "velocity": 0.877
+          },
+          {
+            "id": "dr_mydbcp7c_vbk6h",
+            "midi": 42,
+            "beat": 14,
+            "duration": 0.25,
+            "velocity": 0.819
+          },
+          {
+            "id": "dr_mydbcp7c_utjpw",
+            "midi": 42,
+            "beat": 14.25,
+            "duration": 0.25,
+            "velocity": 0.821
+          },
+          {
+            "id": "dr_mydbcp7c_vs33x",
+            "midi": 42,
+            "beat": 14.5,
+            "duration": 0.25,
+            "velocity": 0.863
+          },
+          {
+            "id": "dr_mydbcp7c_1uyr8",
+            "midi": 42,
+            "beat": 14.75,
+            "duration": 0.25,
+            "velocity": 0.82
+          },
+          {
+            "id": "dr_mydbcp7c_mhemk",
+            "midi": 42,
+            "beat": 15,
+            "duration": 0.25,
+            "velocity": 0.844
+          },
+          {
+            "id": "dr_mydbcp7c_0k4by",
+            "midi": 42,
+            "beat": 15.25,
+            "duration": 0.25,
+            "velocity": 0.813
+          },
+          {
+            "id": "dr_mydbcp7c_l0vv4",
+            "midi": 42,
+            "beat": 15.5,
+            "duration": 0.25,
+            "velocity": 0.825
+          },
+          {
+            "id": "dr_mydbcp7c_lsdv6",
+            "midi": 42,
+            "beat": 15.75,
+            "duration": 0.25,
+            "velocity": 0.809
+          }
+        ]
+      },
+      "channelCC": {
+        "ch_mydbcp6h_5bvi2": [
+          {
+            "id": "cc_mydbcp7b_joei3",
+            "cc": "expression",
+            "beat": 0,
+            "value": 0.45
+          },
+          {
+            "id": "cc_mydbcp7b_nblcv",
+            "cc": "expression",
+            "beat": 8,
+            "value": 0.75
+          },
+          {
+            "id": "cc_mydbcp7b_hfpm0",
+            "cc": "expression",
+            "beat": 15,
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "pat_mydbcp6u_4yfga",
+      "name": "04 Throne of Ash (Drop)",
+      "color": "#ff4d4f",
+      "lengthBeats": 36,
+      "channelNotes": {
+        "ch_mydbcp6c_jntvn": [
+          {
+            "id": "n_mydbcp7e_bsfxg",
+            "midi": 62,
+            "beat": 0,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7e_lq4h3",
+            "midi": 69,
+            "beat": 0.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_k5wcp",
+            "midi": 74,
+            "beat": 1,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7e_73aez",
+            "midi": 77,
+            "beat": 1.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_luepq",
+            "midi": 81,
+            "beat": 2,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7e_e8rua",
+            "midi": 77,
+            "beat": 2.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_qs3np",
+            "midi": 74,
+            "beat": 3,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7e_tedig",
+            "midi": 69,
+            "beat": 3.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_c80nf",
+            "midi": 58,
+            "beat": 4,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7e_0h2bu",
+            "midi": 65,
+            "beat": 4.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_pnfvl",
+            "midi": 70,
+            "beat": 5,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7e_e2fo1",
+            "midi": 74,
+            "beat": 5.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_zj618",
+            "midi": 77,
+            "beat": 6,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7e_bvewx",
+            "midi": 74,
+            "beat": 6.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_umsb9",
+            "midi": 70,
+            "beat": 7,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7e_bthgw",
+            "midi": 65,
+            "beat": 7.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_tivsx",
+            "midi": 55,
+            "beat": 8,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7e_3nc33",
+            "midi": 62,
+            "beat": 8.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_wa6gm",
+            "midi": 67,
+            "beat": 9,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7e_5rcpg",
+            "midi": 70,
+            "beat": 9.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_rolr6",
+            "midi": 74,
+            "beat": 10,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7e_2alzy",
+            "midi": 70,
+            "beat": 10.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_r4p1o",
+            "midi": 67,
+            "beat": 11,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7e_h3mit",
+            "midi": 62,
+            "beat": 11.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_bwsxd",
+            "midi": 57,
+            "beat": 12,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7e_adnmn",
+            "midi": 64,
+            "beat": 12.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_4njwr",
+            "midi": 69,
+            "beat": 13,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7e_723nh",
+            "midi": 73,
+            "beat": 13.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_sbw1r",
+            "midi": 76,
+            "beat": 14,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7e_imrx6",
+            "midi": 73,
+            "beat": 14.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_ahn60",
+            "midi": 69,
+            "beat": 15,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7e_j8a1s",
+            "midi": 64,
+            "beat": 15.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_j48qo",
+            "midi": 62,
+            "beat": 16,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7e_7sza5",
+            "midi": 69,
+            "beat": 16.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_avxz4",
+            "midi": 74,
+            "beat": 17,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7e_ll4qj",
+            "midi": 77,
+            "beat": 17.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_l2n9s",
+            "midi": 81,
+            "beat": 18,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7e_j72ag",
+            "midi": 77,
+            "beat": 18.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_mdrsp",
+            "midi": 74,
+            "beat": 19,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7e_tq097",
+            "midi": 69,
+            "beat": 19.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_d75ry",
+            "midi": 58,
+            "beat": 20,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7e_q81xe",
+            "midi": 65,
+            "beat": 20.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_bgv78",
+            "midi": 70,
+            "beat": 21,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7e_4mfif",
+            "midi": 74,
+            "beat": 21.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_xi9uy",
+            "midi": 77,
+            "beat": 22,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7e_xi2s6",
+            "midi": 74,
+            "beat": 22.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_8xppi",
+            "midi": 70,
+            "beat": 23,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7e_ahd34",
+            "midi": 65,
+            "beat": 23.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_9fqi1",
+            "midi": 55,
+            "beat": 24,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7e_c88fd",
+            "midi": 62,
+            "beat": 24.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_64epf",
+            "midi": 67,
+            "beat": 25,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7e_n4a7c",
+            "midi": 70,
+            "beat": 25.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_gdj2x",
+            "midi": 74,
+            "beat": 26,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7e_1jbyn",
+            "midi": 70,
+            "beat": 26.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_qeods",
+            "midi": 67,
+            "beat": 27,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7e_31afh",
+            "midi": 62,
+            "beat": 27.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_1winh",
+            "midi": 57,
+            "beat": 28,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7e_xm9xo",
+            "midi": 64,
+            "beat": 28.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_nj3bo",
+            "midi": 69,
+            "beat": 29,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7e_wn3n7",
+            "midi": 73,
+            "beat": 29.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_ca0ei",
+            "midi": 76,
+            "beat": 30,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7e_17rxj",
+            "midi": 73,
+            "beat": 30.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7e_iygaq",
+            "midi": 69,
+            "beat": 31,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7e_74a8k",
+            "midi": 64,
+            "beat": 31.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          }
+        ],
+        "ch_mydbcp6o_n7x0r": [
+          {
+            "id": "n_mydbcp7g_q1fix",
+            "midi": 38,
+            "beat": 0,
+            "duration": 2.5,
+            "velocity": 0.94
+          },
+          {
+            "id": "n_mydbcp7g_clkv2",
+            "midi": 38,
+            "beat": 2.5,
+            "duration": 1.5,
+            "velocity": 0.88
+          },
+          {
+            "id": "n_mydbcp7g_xvtng",
+            "midi": 50,
+            "beat": 3.25,
+            "duration": 0.5,
+            "velocity": 0.9,
+            "slide": true
+          },
+          {
+            "id": "n_mydbcp7g_17bc8",
+            "midi": 34,
+            "beat": 4,
+            "duration": 3,
+            "velocity": 0.92
+          },
+          {
+            "id": "n_mydbcp7g_mja45",
+            "midi": 33,
+            "beat": 7,
+            "duration": 1,
+            "velocity": 0.86
+          },
+          {
+            "id": "n_mydbcp7g_qfs2n",
+            "midi": 31,
+            "beat": 8,
+            "duration": 2.5,
+            "velocity": 0.92
+          },
+          {
+            "id": "n_mydbcp7g_i31vs",
+            "midi": 43,
+            "beat": 10.5,
+            "duration": 1.5,
+            "velocity": 0.88
+          },
+          {
+            "id": "n_mydbcp7g_ox2rl",
+            "midi": 46,
+            "beat": 11.25,
+            "duration": 0.5,
+            "velocity": 0.9,
+            "slide": true
+          },
+          {
+            "id": "n_mydbcp7g_ar99d",
+            "midi": 33,
+            "beat": 12,
+            "duration": 3.5,
+            "velocity": 0.94
+          },
+          {
+            "id": "n_mydbcp7g_cdy6s",
+            "midi": 37,
+            "beat": 15,
+            "duration": 0.75,
+            "velocity": 0.88,
+            "slide": true
+          },
+          {
+            "id": "n_mydbcp7g_g1yz4",
+            "midi": 38,
+            "beat": 16,
+            "duration": 2.5,
+            "velocity": 0.95
+          },
+          {
+            "id": "n_mydbcp7g_pl5me",
+            "midi": 41,
+            "beat": 18.5,
+            "duration": 1.5,
+            "velocity": 0.9
+          },
+          {
+            "id": "n_mydbcp7g_gupad",
+            "midi": 34,
+            "beat": 20,
+            "duration": 2.5,
+            "velocity": 0.92
+          },
+          {
+            "id": "n_mydbcp7g_tuj73",
+            "midi": 46,
+            "beat": 22.5,
+            "duration": 1.5,
+            "velocity": 0.9
+          },
+          {
+            "id": "n_mydbcp7g_wd35a",
+            "midi": 50,
+            "beat": 23.25,
+            "duration": 0.5,
+            "velocity": 0.92,
+            "slide": true
+          },
+          {
+            "id": "n_mydbcp7g_n8yd4",
+            "midi": 31,
+            "beat": 24,
+            "duration": 3,
+            "velocity": 0.92
+          },
+          {
+            "id": "n_mydbcp7g_fkn8c",
+            "midi": 33,
+            "beat": 27,
+            "duration": 1,
+            "velocity": 0.88
+          },
+          {
+            "id": "n_mydbcp7g_dxqvc",
+            "midi": 33,
+            "beat": 28,
+            "duration": 2,
+            "velocity": 0.94
+          },
+          {
+            "id": "n_mydbcp7g_garsl",
+            "midi": 40,
+            "beat": 30,
+            "duration": 1.75,
+            "velocity": 0.92
+          },
+          {
+            "id": "n_mydbcp7g_aeku0",
+            "midi": 45,
+            "beat": 31,
+            "duration": 0.75,
+            "velocity": 0.94,
+            "slide": true
+          }
+        ],
+        "ch_mydbcp6e_yqe5n": [
+          {
+            "id": "ch_4d0v6zn",
+            "midi": 62,
+            "beat": 0,
+            "duration": 4,
+            "velocity": 0.76
+          },
+          {
+            "id": "ch_h2q6ue9",
+            "midi": 65,
+            "beat": 0,
+            "duration": 4,
+            "velocity": 0.76
+          },
+          {
+            "id": "ch_k990yiv",
+            "midi": 69,
+            "beat": 0,
+            "duration": 4,
+            "velocity": 0.76
+          },
+          {
+            "id": "ch_xnjykgm",
+            "midi": 70,
+            "beat": 4,
+            "duration": 4,
+            "velocity": 0.76
+          },
+          {
+            "id": "ch_6sjr4iq",
+            "midi": 74,
+            "beat": 4,
+            "duration": 4,
+            "velocity": 0.76
+          },
+          {
+            "id": "ch_rf0ed5o",
+            "midi": 77,
+            "beat": 4,
+            "duration": 4,
+            "velocity": 0.76
+          },
+          {
+            "id": "ch_k7j5jvc",
+            "midi": 67,
+            "beat": 8,
+            "duration": 4,
+            "velocity": 0.78
+          },
+          {
+            "id": "ch_9m0x032",
+            "midi": 70,
+            "beat": 8,
+            "duration": 4,
+            "velocity": 0.78
+          },
+          {
+            "id": "ch_m6dmohg",
+            "midi": 74,
+            "beat": 8,
+            "duration": 4,
+            "velocity": 0.78
+          },
+          {
+            "id": "ch_qy4n57w",
+            "midi": 69,
+            "beat": 12,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_ivjh165",
+            "midi": 73,
+            "beat": 12,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_mgatg1j",
+            "midi": 76,
+            "beat": 12,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_z4w23no",
+            "midi": 62,
+            "beat": 16,
+            "duration": 4,
+            "velocity": 0.78
+          },
+          {
+            "id": "ch_rxuezx2",
+            "midi": 65,
+            "beat": 16,
+            "duration": 4,
+            "velocity": 0.78
+          },
+          {
+            "id": "ch_u50pkwi",
+            "midi": 69,
+            "beat": 16,
+            "duration": 4,
+            "velocity": 0.78
+          },
+          {
+            "id": "ch_hlacjlc",
+            "midi": 70,
+            "beat": 20,
+            "duration": 4,
+            "velocity": 0.78
+          },
+          {
+            "id": "ch_ymot6z0",
+            "midi": 74,
+            "beat": 20,
+            "duration": 4,
+            "velocity": 0.78
+          },
+          {
+            "id": "ch_dmyhtxs",
+            "midi": 77,
+            "beat": 20,
+            "duration": 4,
+            "velocity": 0.78
+          },
+          {
+            "id": "ch_5c7cafv",
+            "midi": 67,
+            "beat": 24,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_vvxowgf",
+            "midi": 70,
+            "beat": 24,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_12diufh",
+            "midi": 74,
+            "beat": 24,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_xuyclhe",
+            "midi": 69,
+            "beat": 28,
+            "duration": 4,
+            "velocity": 0.82
+          },
+          {
+            "id": "ch_g816lmd",
+            "midi": 73,
+            "beat": 28,
+            "duration": 4,
+            "velocity": 0.82
+          },
+          {
+            "id": "ch_0rkbeai",
+            "midi": 76,
+            "beat": 28,
+            "duration": 4,
+            "velocity": 0.82
+          }
+        ],
+        "ch_mydbcp6h_5bvi2": [
+          {
+            "id": "ch_w92nxtc",
+            "midi": 62,
+            "beat": 0,
+            "duration": 4,
+            "velocity": 0.76
+          },
+          {
+            "id": "ch_itrcd58",
+            "midi": 65,
+            "beat": 0,
+            "duration": 4,
+            "velocity": 0.76
+          },
+          {
+            "id": "ch_izvgf2o",
+            "midi": 69,
+            "beat": 0,
+            "duration": 4,
+            "velocity": 0.76
+          },
+          {
+            "id": "ch_mt38jaq",
+            "midi": 70,
+            "beat": 4,
+            "duration": 4,
+            "velocity": 0.78
+          },
+          {
+            "id": "ch_sp2v9i9",
+            "midi": 74,
+            "beat": 4,
+            "duration": 4,
+            "velocity": 0.78
+          },
+          {
+            "id": "ch_cnk5qy7",
+            "midi": 77,
+            "beat": 4,
+            "duration": 4,
+            "velocity": 0.78
+          },
+          {
+            "id": "ch_y0y4f3d",
+            "midi": 67,
+            "beat": 8,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_ohxmybl",
+            "midi": 70,
+            "beat": 8,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_nnlym6q",
+            "midi": 74,
+            "beat": 8,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_ochkpyz",
+            "midi": 69,
+            "beat": 12,
+            "duration": 4,
+            "velocity": 0.84
+          },
+          {
+            "id": "ch_zx2hb7b",
+            "midi": 73,
+            "beat": 12,
+            "duration": 4,
+            "velocity": 0.84
+          },
+          {
+            "id": "ch_yx8ho4n",
+            "midi": 76,
+            "beat": 12,
+            "duration": 4,
+            "velocity": 0.84
+          },
+          {
+            "id": "ch_enn35kx",
+            "midi": 62,
+            "beat": 16,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_bophihg",
+            "midi": 65,
+            "beat": 16,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_1ai50jl",
+            "midi": 69,
+            "beat": 16,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_ilo01lt",
+            "midi": 70,
+            "beat": 20,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_c1znque",
+            "midi": 74,
+            "beat": 20,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_9bgph0r",
+            "midi": 77,
+            "beat": 20,
+            "duration": 4,
+            "velocity": 0.8
+          },
+          {
+            "id": "ch_62mi7up",
+            "midi": 67,
+            "beat": 24,
+            "duration": 4,
+            "velocity": 0.82
+          },
+          {
+            "id": "ch_2podvfo",
+            "midi": 70,
+            "beat": 24,
+            "duration": 4,
+            "velocity": 0.82
+          },
+          {
+            "id": "ch_e3bxnib",
+            "midi": 74,
+            "beat": 24,
+            "duration": 4,
+            "velocity": 0.82
+          },
+          {
+            "id": "ch_dup4s0t",
+            "midi": 69,
+            "beat": 28,
+            "duration": 4,
+            "velocity": 0.86
+          },
+          {
+            "id": "ch_uiiupt6",
+            "midi": 73,
+            "beat": 28,
+            "duration": 4,
+            "velocity": 0.86
+          },
+          {
+            "id": "ch_c80nkl7",
+            "midi": 76,
+            "beat": 28,
+            "duration": 4,
+            "velocity": 0.86
+          }
+        ],
+        "ch_mydbcp6n_wdmsr": [
+          {
+            "id": "n_mydbcp7k_dv0s4",
+            "midi": 62,
+            "beat": 0,
+            "duration": 2,
+            "velocity": 0.9
+          },
+          {
+            "id": "n_mydbcp7k_ewop5",
+            "midi": 69,
+            "beat": 0,
+            "duration": 2,
+            "velocity": 0.88
+          },
+          {
+            "id": "n_mydbcp7k_nc8cx",
+            "midi": 70,
+            "beat": 4,
+            "duration": 2,
+            "velocity": 0.88
+          },
+          {
+            "id": "n_mydbcp7k_qonfw",
+            "midi": 67,
+            "beat": 8,
+            "duration": 2,
+            "velocity": 0.88
+          },
+          {
+            "id": "n_mydbcp7k_bfw2b",
+            "midi": 69,
+            "beat": 12,
+            "duration": 2.5,
+            "velocity": 0.92
+          },
+          {
+            "id": "n_mydbcp7k_k0l4s",
+            "midi": 73,
+            "beat": 14.5,
+            "duration": 1.5,
+            "velocity": 0.9
+          },
+          {
+            "id": "n_mydbcp7k_r6rc3",
+            "midi": 74,
+            "beat": 16,
+            "duration": 2.5,
+            "velocity": 0.94
+          },
+          {
+            "id": "n_mydbcp7k_iekxo",
+            "midi": 77,
+            "beat": 18.5,
+            "duration": 1.5,
+            "velocity": 0.9
+          },
+          {
+            "id": "n_mydbcp7k_wqhx6",
+            "midi": 74,
+            "beat": 20,
+            "duration": 2,
+            "velocity": 0.9
+          },
+          {
+            "id": "n_mydbcp7k_pr580",
+            "midi": 70,
+            "beat": 22,
+            "duration": 2,
+            "velocity": 0.88
+          },
+          {
+            "id": "n_mydbcp7k_oq0vk",
+            "midi": 67,
+            "beat": 24,
+            "duration": 2,
+            "velocity": 0.88
+          },
+          {
+            "id": "n_mydbcp7k_4jma7",
+            "midi": 69,
+            "beat": 28,
+            "duration": 3.5,
+            "velocity": 0.94
+          }
+        ],
+        "ch_mydbcp6p_v1zyh": [
+          {
+            "id": "n_mydbcp7m_ce89m",
+            "midi": 86,
+            "beat": 0,
+            "duration": 1,
+            "velocity": 0.72
+          },
+          {
+            "id": "n_mydbcp7m_55ywd",
+            "midi": 81,
+            "beat": 1.5,
+            "duration": 1,
+            "velocity": 0.65
+          },
+          {
+            "id": "n_mydbcp7m_294k9",
+            "midi": 77,
+            "beat": 3,
+            "duration": 1,
+            "velocity": 0.62
+          },
+          {
+            "id": "n_mydbcp7m_dry3t",
+            "midi": 82,
+            "beat": 4,
+            "duration": 1,
+            "velocity": 0.72
+          },
+          {
+            "id": "n_mydbcp7m_z9a9g",
+            "midi": 77,
+            "beat": 5.5,
+            "duration": 1,
+            "velocity": 0.65
+          },
+          {
+            "id": "n_mydbcp7m_13u7k",
+            "midi": 79,
+            "beat": 8,
+            "duration": 1,
+            "velocity": 0.72
+          },
+          {
+            "id": "n_mydbcp7m_3w8q6",
+            "midi": 86,
+            "beat": 9.5,
+            "duration": 1,
+            "velocity": 0.68
+          },
+          {
+            "id": "n_mydbcp7m_znzz1",
+            "midi": 85,
+            "beat": 12,
+            "duration": 1.5,
+            "velocity": 0.76
+          },
+          {
+            "id": "n_mydbcp7m_27wnz",
+            "midi": 81,
+            "beat": 14,
+            "duration": 1.5,
+            "velocity": 0.7
+          },
+          {
+            "id": "n_mydbcp7m_k5rpz",
+            "midi": 86,
+            "beat": 16,
+            "duration": 1,
+            "velocity": 0.74
+          },
+          {
+            "id": "n_mydbcp7m_2a658",
+            "midi": 89,
+            "beat": 17.5,
+            "duration": 1,
+            "velocity": 0.7
+          },
+          {
+            "id": "n_mydbcp7m_vdxja",
+            "midi": 86,
+            "beat": 20,
+            "duration": 1,
+            "velocity": 0.74
+          },
+          {
+            "id": "n_mydbcp7m_mcr3l",
+            "midi": 82,
+            "beat": 22,
+            "duration": 1,
+            "velocity": 0.68
+          },
+          {
+            "id": "n_mydbcp7m_a3ou7",
+            "midi": 79,
+            "beat": 24,
+            "duration": 1,
+            "velocity": 0.72
+          },
+          {
+            "id": "n_mydbcp7m_lol3n",
+            "midi": 81,
+            "beat": 28,
+            "duration": 2,
+            "velocity": 0.76
+          }
+        ],
+        "ch_mydbcp6q_ttyqb": [
+          {
+            "id": "dr_mydbcp7o_l0msa",
+            "midi": 36,
+            "beat": 0,
+            "duration": 0.25,
+            "velocity": 0.949
+          },
+          {
+            "id": "dr_mydbcp7o_hm664",
+            "midi": 36,
+            "beat": 0.75,
+            "duration": 0.25,
+            "velocity": 0.407
+          },
+          {
+            "id": "dr_mydbcp7o_8s84l",
+            "midi": 36,
+            "beat": 1.5,
+            "duration": 0.25,
+            "velocity": 0.854
+          },
+          {
+            "id": "dr_mydbcp7o_pqguk",
+            "midi": 36,
+            "beat": 2.5,
+            "duration": 0.25,
+            "velocity": 0.771
+          },
+          {
+            "id": "dr_mydbcp7o_2o2wt",
+            "midi": 36,
+            "beat": 3.5,
+            "duration": 0.25,
+            "velocity": 0.434
+          },
+          {
+            "id": "dr_mydbcp7o_4co1w",
+            "midi": 38,
+            "beat": 2,
+            "duration": 0.25,
+            "velocity": 0.962
+          },
+          {
+            "id": "dr_mydbcp7o_h1zh2",
+            "midi": 38,
+            "beat": 3.75,
+            "duration": 0.25,
+            "velocity": 0.441
+          },
+          {
+            "id": "dr_mydbcp7o_48im2",
+            "midi": 39,
+            "beat": 2,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp7o_kioet",
+            "midi": 42,
+            "beat": 0,
+            "duration": 0.25,
+            "velocity": 0.893
+          },
+          {
+            "id": "dr_mydbcp7o_hon6t",
+            "midi": 42,
+            "beat": 0.25,
+            "duration": 0.25,
+            "velocity": 0.913
+          },
+          {
+            "id": "dr_mydbcp7o_tfz25",
+            "midi": 42,
+            "beat": 0.5,
+            "duration": 0.25,
+            "velocity": 0.834
+          },
+          {
+            "id": "dr_mydbcp7o_ovbqw",
+            "midi": 42,
+            "beat": 0.75,
+            "duration": 0.25,
+            "velocity": 0.879
+          },
+          {
+            "id": "dr_mydbcp7o_aulqp",
+            "midi": 42,
+            "beat": 1,
+            "duration": 0.25,
+            "velocity": 0.803
+          },
+          {
+            "id": "dr_mydbcp7o_fz46k",
+            "midi": 42,
+            "beat": 1.5,
+            "duration": 0.25,
+            "velocity": 0.802
+          },
+          {
+            "id": "dr_mydbcp7o_9al0h",
+            "midi": 42,
+            "beat": 1.75,
+            "duration": 0.25,
+            "velocity": 0.794
+          },
+          {
+            "id": "dr_mydbcp7o_p948y",
+            "midi": 42,
+            "beat": 2,
+            "duration": 0.25,
+            "velocity": 0.851
+          },
+          {
+            "id": "dr_mydbcp7o_jlwc2",
+            "midi": 42,
+            "beat": 2.25,
+            "duration": 0.25,
+            "velocity": 0.837
+          },
+          {
+            "id": "dr_mydbcp7o_mkbnv",
+            "midi": 42,
+            "beat": 2.5,
+            "duration": 0.25,
+            "velocity": 0.817
+          },
+          {
+            "id": "dr_mydbcp7o_25bnw",
+            "midi": 42,
+            "beat": 2.75,
+            "duration": 0.25,
+            "velocity": 0.882
+          },
+          {
+            "id": "dr_mydbcp7o_8k57o",
+            "midi": 42,
+            "beat": 3,
+            "duration": 0.25,
+            "velocity": 0.839
+          },
+          {
+            "id": "dr_mydbcp7o_bik33",
+            "midi": 42,
+            "beat": 3.5,
+            "duration": 0.25,
+            "velocity": 0.912
+          },
+          {
+            "id": "dr_mydbcp7o_cmbkv",
+            "midi": 42,
+            "beat": 3.75,
+            "duration": 0.25,
+            "velocity": 0.919
+          },
+          {
+            "id": "dr_mydbcp7o_akh92",
+            "midi": 46,
+            "beat": 1.5,
+            "duration": 0.25,
+            "velocity": 0.845
+          },
+          {
+            "id": "dr_mydbcp7o_y4rql",
+            "midi": 46,
+            "beat": 3.5,
+            "duration": 0.25,
+            "velocity": 0.907
+          },
+          {
+            "id": "dr_mydbcp7o_dknow",
+            "midi": 49,
+            "beat": 0,
+            "duration": 0.25,
+            "velocity": 0.983
+          },
+          {
+            "id": "dr_mydbcp7o_phr26",
+            "midi": 36,
+            "beat": 4,
+            "duration": 0.25,
+            "velocity": 0.989
+          },
+          {
+            "id": "dr_mydbcp7o_equ1v",
+            "midi": 36,
+            "beat": 4.75,
+            "duration": 0.25,
+            "velocity": 0.428
+          },
+          {
+            "id": "dr_mydbcp7o_1rrsj",
+            "midi": 36,
+            "beat": 5.5,
+            "duration": 0.25,
+            "velocity": 0.919
+          },
+          {
+            "id": "dr_mydbcp7o_vdjgy",
+            "midi": 36,
+            "beat": 6.5,
+            "duration": 0.25,
+            "velocity": 0.842
+          },
+          {
+            "id": "dr_mydbcp7o_p1tmx",
+            "midi": 36,
+            "beat": 7.5,
+            "duration": 0.25,
+            "velocity": 0.508
+          },
+          {
+            "id": "dr_mydbcp7o_mxbvc",
+            "midi": 38,
+            "beat": 6,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp7o_ge6ha",
+            "midi": 38,
+            "beat": 7.75,
+            "duration": 0.25,
+            "velocity": 0.453
+          },
+          {
+            "id": "dr_mydbcp7o_fdvp7",
+            "midi": 39,
+            "beat": 6,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp7o_j3lln",
+            "midi": 42,
+            "beat": 4,
+            "duration": 0.25,
+            "velocity": 0.767
+          },
+          {
+            "id": "dr_mydbcp7o_1gc8y",
+            "midi": 42,
+            "beat": 4.25,
+            "duration": 0.25,
+            "velocity": 0.898
+          },
+          {
+            "id": "dr_mydbcp7o_6w2ss",
+            "midi": 42,
+            "beat": 4.5,
+            "duration": 0.25,
+            "velocity": 0.911
+          },
+          {
+            "id": "dr_mydbcp7o_6x3v8",
+            "midi": 42,
+            "beat": 4.75,
+            "duration": 0.25,
+            "velocity": 0.849
+          },
+          {
+            "id": "dr_mydbcp7o_hw1cp",
+            "midi": 42,
+            "beat": 5,
+            "duration": 0.25,
+            "velocity": 0.799
+          },
+          {
+            "id": "dr_mydbcp7o_opi15",
+            "midi": 42,
+            "beat": 5.5,
+            "duration": 0.25,
+            "velocity": 0.825
+          },
+          {
+            "id": "dr_mydbcp7o_kd7gg",
+            "midi": 42,
+            "beat": 5.75,
+            "duration": 0.25,
+            "velocity": 0.877
+          },
+          {
+            "id": "dr_mydbcp7o_jk9ot",
+            "midi": 42,
+            "beat": 6,
+            "duration": 0.25,
+            "velocity": 0.886
+          },
+          {
+            "id": "dr_mydbcp7o_q3onj",
+            "midi": 42,
+            "beat": 6.25,
+            "duration": 0.25,
+            "velocity": 0.903
+          },
+          {
+            "id": "dr_mydbcp7o_a5dph",
+            "midi": 42,
+            "beat": 6.5,
+            "duration": 0.25,
+            "velocity": 0.915
+          },
+          {
+            "id": "dr_mydbcp7o_0tglt",
+            "midi": 42,
+            "beat": 6.75,
+            "duration": 0.25,
+            "velocity": 0.859
+          },
+          {
+            "id": "dr_mydbcp7o_3dnjl",
+            "midi": 42,
+            "beat": 7,
+            "duration": 0.25,
+            "velocity": 0.919
+          },
+          {
+            "id": "dr_mydbcp7o_ltppl",
+            "midi": 42,
+            "beat": 7.5,
+            "duration": 0.25,
+            "velocity": 0.915
+          },
+          {
+            "id": "dr_mydbcp7o_249nt",
+            "midi": 42,
+            "beat": 7.75,
+            "duration": 0.25,
+            "velocity": 0.79
+          },
+          {
+            "id": "dr_mydbcp7o_d426c",
+            "midi": 46,
+            "beat": 5.5,
+            "duration": 0.25,
+            "velocity": 0.883
+          },
+          {
+            "id": "dr_mydbcp7o_6nsv0",
+            "midi": 46,
+            "beat": 7.5,
+            "duration": 0.25,
+            "velocity": 0.771
+          },
+          {
+            "id": "dr_mydbcp7o_pm747",
+            "midi": 49,
+            "beat": 4,
+            "duration": 0.25,
+            "velocity": 0.997
+          },
+          {
+            "id": "dr_mydbcp7o_x4xpz",
+            "midi": 36,
+            "beat": 8,
+            "duration": 0.25,
+            "velocity": 0.962
+          },
+          {
+            "id": "dr_mydbcp7o_dak04",
+            "midi": 36,
+            "beat": 8.75,
+            "duration": 0.25,
+            "velocity": 0.464
+          },
+          {
+            "id": "dr_mydbcp7o_zik1g",
+            "midi": 36,
+            "beat": 9.5,
+            "duration": 0.25,
+            "velocity": 0.828
+          },
+          {
+            "id": "dr_mydbcp7o_41pbz",
+            "midi": 36,
+            "beat": 10.5,
+            "duration": 0.25,
+            "velocity": 0.908
+          },
+          {
+            "id": "dr_mydbcp7o_2664l",
+            "midi": 36,
+            "beat": 11.5,
+            "duration": 0.25,
+            "velocity": 0.447
+          },
+          {
+            "id": "dr_mydbcp7o_n289b",
+            "midi": 38,
+            "beat": 10,
+            "duration": 0.25,
+            "velocity": 0.963
+          },
+          {
+            "id": "dr_mydbcp7o_wqvcu",
+            "midi": 38,
+            "beat": 11.75,
+            "duration": 0.25,
+            "velocity": 0.371
+          },
+          {
+            "id": "dr_mydbcp7o_guewz",
+            "midi": 39,
+            "beat": 10,
+            "duration": 0.25,
+            "velocity": 0.948
+          },
+          {
+            "id": "dr_mydbcp7o_5a3yc",
+            "midi": 42,
+            "beat": 8,
+            "duration": 0.25,
+            "velocity": 0.765
+          },
+          {
+            "id": "dr_mydbcp7o_gv0c0",
+            "midi": 42,
+            "beat": 8.25,
+            "duration": 0.25,
+            "velocity": 0.901
+          },
+          {
+            "id": "dr_mydbcp7o_svtix",
+            "midi": 42,
+            "beat": 8.5,
+            "duration": 0.25,
+            "velocity": 0.809
+          },
+          {
+            "id": "dr_mydbcp7o_w9vts",
+            "midi": 42,
+            "beat": 8.75,
+            "duration": 0.25,
+            "velocity": 0.761
+          },
+          {
+            "id": "dr_mydbcp7o_bdfvx",
+            "midi": 42,
+            "beat": 9,
+            "duration": 0.25,
+            "velocity": 0.915
+          },
+          {
+            "id": "dr_mydbcp7o_yp43n",
+            "midi": 42,
+            "beat": 9.5,
+            "duration": 0.25,
+            "velocity": 0.857
+          },
+          {
+            "id": "dr_mydbcp7o_rh8ci",
+            "midi": 42,
+            "beat": 9.75,
+            "duration": 0.25,
+            "velocity": 0.85
+          },
+          {
+            "id": "dr_mydbcp7o_4uv2o",
+            "midi": 42,
+            "beat": 10,
+            "duration": 0.25,
+            "velocity": 0.845
+          },
+          {
+            "id": "dr_mydbcp7o_kl5u7",
+            "midi": 42,
+            "beat": 10.25,
+            "duration": 0.25,
+            "velocity": 0.852
+          },
+          {
+            "id": "dr_mydbcp7o_79qeq",
+            "midi": 42,
+            "beat": 10.5,
+            "duration": 0.25,
+            "velocity": 0.773
+          },
+          {
+            "id": "dr_mydbcp7o_78e9l",
+            "midi": 42,
+            "beat": 10.75,
+            "duration": 0.25,
+            "velocity": 0.902
+          },
+          {
+            "id": "dr_mydbcp7o_a5f4u",
+            "midi": 42,
+            "beat": 11,
+            "duration": 0.25,
+            "velocity": 0.915
+          },
+          {
+            "id": "dr_mydbcp7o_4y7zv",
+            "midi": 42,
+            "beat": 11.5,
+            "duration": 0.25,
+            "velocity": 0.878
+          },
+          {
+            "id": "dr_mydbcp7o_h2djf",
+            "midi": 42,
+            "beat": 11.75,
+            "duration": 0.25,
+            "velocity": 0.879
+          },
+          {
+            "id": "dr_mydbcp7o_n7fwb",
+            "midi": 46,
+            "beat": 9.5,
+            "duration": 0.25,
+            "velocity": 0.801
+          },
+          {
+            "id": "dr_mydbcp7o_wk4u0",
+            "midi": 46,
+            "beat": 11.5,
+            "duration": 0.25,
+            "velocity": 0.778
+          },
+          {
+            "id": "dr_mydbcp7o_w4zns",
+            "midi": 49,
+            "beat": 8,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp7o_86x5h",
+            "midi": 36,
+            "beat": 12,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp7o_i0ovw",
+            "midi": 36,
+            "beat": 12.75,
+            "duration": 0.25,
+            "velocity": 0.489
+          },
+          {
+            "id": "dr_mydbcp7o_8anva",
+            "midi": 36,
+            "beat": 13.5,
+            "duration": 0.25,
+            "velocity": 0.781
+          },
+          {
+            "id": "dr_mydbcp7o_zzpnl",
+            "midi": 36,
+            "beat": 14.5,
+            "duration": 0.25,
+            "velocity": 0.885
+          },
+          {
+            "id": "dr_mydbcp7o_05h1f",
+            "midi": 36,
+            "beat": 15.5,
+            "duration": 0.25,
+            "velocity": 0.486
+          },
+          {
+            "id": "dr_mydbcp7o_qrncx",
+            "midi": 38,
+            "beat": 14,
+            "duration": 0.25,
+            "velocity": 0.98
+          },
+          {
+            "id": "dr_mydbcp7o_h0ek0",
+            "midi": 38,
+            "beat": 15.75,
+            "duration": 0.25,
+            "velocity": 0.508
+          },
+          {
+            "id": "dr_mydbcp7o_bmycr",
+            "midi": 39,
+            "beat": 14,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp7o_p9bap",
+            "midi": 42,
+            "beat": 12,
+            "duration": 0.25,
+            "velocity": 0.816
+          },
+          {
+            "id": "dr_mydbcp7o_d29ur",
+            "midi": 42,
+            "beat": 12.25,
+            "duration": 0.25,
+            "velocity": 0.782
+          },
+          {
+            "id": "dr_mydbcp7o_a21r3",
+            "midi": 42,
+            "beat": 12.5,
+            "duration": 0.25,
+            "velocity": 0.836
+          },
+          {
+            "id": "dr_mydbcp7o_1xk4q",
+            "midi": 42,
+            "beat": 12.75,
+            "duration": 0.25,
+            "velocity": 0.779
+          },
+          {
+            "id": "dr_mydbcp7o_l2wod",
+            "midi": 42,
+            "beat": 13,
+            "duration": 0.25,
+            "velocity": 0.861
+          },
+          {
+            "id": "dr_mydbcp7o_o2fza",
+            "midi": 42,
+            "beat": 13.5,
+            "duration": 0.25,
+            "velocity": 0.882
+          },
+          {
+            "id": "dr_mydbcp7o_gfhfw",
+            "midi": 42,
+            "beat": 13.75,
+            "duration": 0.25,
+            "velocity": 0.819
+          },
+          {
+            "id": "dr_mydbcp7o_ycmah",
+            "midi": 42,
+            "beat": 14,
+            "duration": 0.25,
+            "velocity": 0.902
+          },
+          {
+            "id": "dr_mydbcp7o_5qnrz",
+            "midi": 42,
+            "beat": 14.25,
+            "duration": 0.25,
+            "velocity": 0.818
+          },
+          {
+            "id": "dr_mydbcp7o_rtv6s",
+            "midi": 42,
+            "beat": 14.5,
+            "duration": 0.25,
+            "velocity": 0.803
+          },
+          {
+            "id": "dr_mydbcp7o_9stbi",
+            "midi": 42,
+            "beat": 14.75,
+            "duration": 0.25,
+            "velocity": 0.839
+          },
+          {
+            "id": "dr_mydbcp7o_lmaji",
+            "midi": 42,
+            "beat": 15,
+            "duration": 0.25,
+            "velocity": 0.849
+          },
+          {
+            "id": "dr_mydbcp7o_qva18",
+            "midi": 42,
+            "beat": 15.5,
+            "duration": 0.25,
+            "velocity": 0.917
+          },
+          {
+            "id": "dr_mydbcp7o_to0m1",
+            "midi": 42,
+            "beat": 15.75,
+            "duration": 0.25,
+            "velocity": 0.765
+          },
+          {
+            "id": "dr_mydbcp7o_65irx",
+            "midi": 46,
+            "beat": 13.5,
+            "duration": 0.25,
+            "velocity": 0.829
+          },
+          {
+            "id": "dr_mydbcp7o_cmm5s",
+            "midi": 46,
+            "beat": 15.5,
+            "duration": 0.25,
+            "velocity": 0.789
+          },
+          {
+            "id": "dr_mydbcp7o_hsw9p",
+            "midi": 49,
+            "beat": 12,
+            "duration": 0.25,
+            "velocity": 0.947
+          },
+          {
+            "id": "dr_mydbcp7o_xsl51",
+            "midi": 36,
+            "beat": 16,
+            "duration": 0.25,
+            "velocity": 0.903
+          },
+          {
+            "id": "dr_mydbcp7o_e8i17",
+            "midi": 36,
+            "beat": 16.75,
+            "duration": 0.25,
+            "velocity": 0.489
+          },
+          {
+            "id": "dr_mydbcp7o_tgft3",
+            "midi": 36,
+            "beat": 17.5,
+            "duration": 0.25,
+            "velocity": 0.856
+          },
+          {
+            "id": "dr_mydbcp7o_ak9yg",
+            "midi": 36,
+            "beat": 18.5,
+            "duration": 0.25,
+            "velocity": 0.859
+          },
+          {
+            "id": "dr_mydbcp7o_vf31g",
+            "midi": 36,
+            "beat": 19.5,
+            "duration": 0.25,
+            "velocity": 0.393
+          },
+          {
+            "id": "dr_mydbcp7o_9uby8",
+            "midi": 38,
+            "beat": 18,
+            "duration": 0.25,
+            "velocity": 0.914
+          },
+          {
+            "id": "dr_mydbcp7o_vjb4n",
+            "midi": 38,
+            "beat": 19.75,
+            "duration": 0.25,
+            "velocity": 0.375
+          },
+          {
+            "id": "dr_mydbcp7o_7u1yg",
+            "midi": 39,
+            "beat": 18,
+            "duration": 0.25,
+            "velocity": 0.934
+          },
+          {
+            "id": "dr_mydbcp7o_boc0b",
+            "midi": 42,
+            "beat": 16,
+            "duration": 0.25,
+            "velocity": 0.775
+          },
+          {
+            "id": "dr_mydbcp7o_b3l19",
+            "midi": 42,
+            "beat": 16.25,
+            "duration": 0.25,
+            "velocity": 0.919
+          },
+          {
+            "id": "dr_mydbcp7o_npqm8",
+            "midi": 42,
+            "beat": 16.5,
+            "duration": 0.25,
+            "velocity": 0.856
+          },
+          {
+            "id": "dr_mydbcp7o_0sl62",
+            "midi": 42,
+            "beat": 16.75,
+            "duration": 0.25,
+            "velocity": 0.914
+          },
+          {
+            "id": "dr_mydbcp7o_ds5nn",
+            "midi": 42,
+            "beat": 17,
+            "duration": 0.25,
+            "velocity": 0.823
+          },
+          {
+            "id": "dr_mydbcp7o_4xvgh",
+            "midi": 42,
+            "beat": 17.5,
+            "duration": 0.25,
+            "velocity": 0.782
+          },
+          {
+            "id": "dr_mydbcp7o_n2stm",
+            "midi": 42,
+            "beat": 17.75,
+            "duration": 0.25,
+            "velocity": 0.853
+          },
+          {
+            "id": "dr_mydbcp7o_bt6wq",
+            "midi": 42,
+            "beat": 18,
+            "duration": 0.25,
+            "velocity": 0.903
+          },
+          {
+            "id": "dr_mydbcp7o_lyd0z",
+            "midi": 42,
+            "beat": 18.25,
+            "duration": 0.25,
+            "velocity": 0.862
+          },
+          {
+            "id": "dr_mydbcp7o_afh95",
+            "midi": 42,
+            "beat": 18.5,
+            "duration": 0.25,
+            "velocity": 0.819
+          },
+          {
+            "id": "dr_mydbcp7o_aaens",
+            "midi": 42,
+            "beat": 18.75,
+            "duration": 0.25,
+            "velocity": 0.89
+          },
+          {
+            "id": "dr_mydbcp7o_ghm9k",
+            "midi": 42,
+            "beat": 19,
+            "duration": 0.25,
+            "velocity": 0.837
+          },
+          {
+            "id": "dr_mydbcp7o_52we5",
+            "midi": 42,
+            "beat": 19.5,
+            "duration": 0.25,
+            "velocity": 0.82
+          },
+          {
+            "id": "dr_mydbcp7o_su64q",
+            "midi": 42,
+            "beat": 19.75,
+            "duration": 0.25,
+            "velocity": 0.902
+          },
+          {
+            "id": "dr_mydbcp7o_fehoj",
+            "midi": 46,
+            "beat": 17.5,
+            "duration": 0.25,
+            "velocity": 0.879
+          },
+          {
+            "id": "dr_mydbcp7o_wnouj",
+            "midi": 46,
+            "beat": 19.5,
+            "duration": 0.25,
+            "velocity": 0.848
+          },
+          {
+            "id": "dr_mydbcp7o_6jk41",
+            "midi": 49,
+            "beat": 16,
+            "duration": 0.25,
+            "velocity": 0.948
+          },
+          {
+            "id": "dr_mydbcp7o_074v5",
+            "midi": 36,
+            "beat": 20,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp7o_yza2x",
+            "midi": 36,
+            "beat": 20.75,
+            "duration": 0.25,
+            "velocity": 0.51
+          },
+          {
+            "id": "dr_mydbcp7o_ubrj0",
+            "midi": 36,
+            "beat": 21.5,
+            "duration": 0.25,
+            "velocity": 0.907
+          },
+          {
+            "id": "dr_mydbcp7o_fv5yv",
+            "midi": 36,
+            "beat": 22.5,
+            "duration": 0.25,
+            "velocity": 0.817
+          },
+          {
+            "id": "dr_mydbcp7o_albth",
+            "midi": 36,
+            "beat": 23.5,
+            "duration": 0.25,
+            "velocity": 0.406
+          },
+          {
+            "id": "dr_mydbcp7o_blrnl",
+            "midi": 38,
+            "beat": 22,
+            "duration": 0.25,
+            "velocity": 0.984
+          },
+          {
+            "id": "dr_mydbcp7o_npgyi",
+            "midi": 38,
+            "beat": 23.75,
+            "duration": 0.25,
+            "velocity": 0.389
+          },
+          {
+            "id": "dr_mydbcp7o_ugufi",
+            "midi": 39,
+            "beat": 22,
+            "duration": 0.25,
+            "velocity": 0.968
+          },
+          {
+            "id": "dr_mydbcp7o_av13u",
+            "midi": 42,
+            "beat": 20,
+            "duration": 0.25,
+            "velocity": 0.885
+          },
+          {
+            "id": "dr_mydbcp7o_k3idn",
+            "midi": 42,
+            "beat": 20.25,
+            "duration": 0.25,
+            "velocity": 0.871
+          },
+          {
+            "id": "dr_mydbcp7o_d7oiz",
+            "midi": 42,
+            "beat": 20.5,
+            "duration": 0.25,
+            "velocity": 0.849
+          },
+          {
+            "id": "dr_mydbcp7o_0p216",
+            "midi": 42,
+            "beat": 20.75,
+            "duration": 0.25,
+            "velocity": 0.903
+          },
+          {
+            "id": "dr_mydbcp7o_grm8c",
+            "midi": 42,
+            "beat": 21,
+            "duration": 0.25,
+            "velocity": 0.822
+          },
+          {
+            "id": "dr_mydbcp7o_20mit",
+            "midi": 42,
+            "beat": 21.5,
+            "duration": 0.25,
+            "velocity": 0.799
+          },
+          {
+            "id": "dr_mydbcp7o_pj2gc",
+            "midi": 42,
+            "beat": 21.75,
+            "duration": 0.25,
+            "velocity": 0.778
+          },
+          {
+            "id": "dr_mydbcp7o_wt2yq",
+            "midi": 42,
+            "beat": 22,
+            "duration": 0.25,
+            "velocity": 0.887
+          },
+          {
+            "id": "dr_mydbcp7o_7t7bb",
+            "midi": 42,
+            "beat": 22.25,
+            "duration": 0.25,
+            "velocity": 0.88
+          },
+          {
+            "id": "dr_mydbcp7o_50z2r",
+            "midi": 42,
+            "beat": 22.5,
+            "duration": 0.25,
+            "velocity": 0.792
+          },
+          {
+            "id": "dr_mydbcp7o_vmhzr",
+            "midi": 42,
+            "beat": 22.75,
+            "duration": 0.25,
+            "velocity": 0.786
+          },
+          {
+            "id": "dr_mydbcp7o_mloms",
+            "midi": 42,
+            "beat": 23,
+            "duration": 0.25,
+            "velocity": 0.803
+          },
+          {
+            "id": "dr_mydbcp7o_wfy3j",
+            "midi": 42,
+            "beat": 23.5,
+            "duration": 0.25,
+            "velocity": 0.901
+          },
+          {
+            "id": "dr_mydbcp7o_hah7l",
+            "midi": 42,
+            "beat": 23.75,
+            "duration": 0.25,
+            "velocity": 0.771
+          },
+          {
+            "id": "dr_mydbcp7o_qxsk2",
+            "midi": 46,
+            "beat": 21.5,
+            "duration": 0.25,
+            "velocity": 0.879
+          },
+          {
+            "id": "dr_mydbcp7o_jiiae",
+            "midi": 46,
+            "beat": 23.5,
+            "duration": 0.25,
+            "velocity": 0.869
+          },
+          {
+            "id": "dr_mydbcp7o_9qvzq",
+            "midi": 49,
+            "beat": 20,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp7o_ll2zr",
+            "midi": 36,
+            "beat": 24,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp7o_t8cxb",
+            "midi": 36,
+            "beat": 24.75,
+            "duration": 0.25,
+            "velocity": 0.421
+          },
+          {
+            "id": "dr_mydbcp7o_1zcal",
+            "midi": 36,
+            "beat": 25.5,
+            "duration": 0.25,
+            "velocity": 0.803
+          },
+          {
+            "id": "dr_mydbcp7o_51kaz",
+            "midi": 36,
+            "beat": 26.5,
+            "duration": 0.25,
+            "velocity": 0.886
+          },
+          {
+            "id": "dr_mydbcp7o_sh9mn",
+            "midi": 36,
+            "beat": 27.5,
+            "duration": 0.25,
+            "velocity": 0.36
+          },
+          {
+            "id": "dr_mydbcp7o_vdjb4",
+            "midi": 38,
+            "beat": 26,
+            "duration": 0.25,
+            "velocity": 0.954
+          },
+          {
+            "id": "dr_mydbcp7o_v317i",
+            "midi": 38,
+            "beat": 27.75,
+            "duration": 0.25,
+            "velocity": 0.517
+          },
+          {
+            "id": "dr_mydbcp7o_o0mn9",
+            "midi": 39,
+            "beat": 26,
+            "duration": 0.25,
+            "velocity": 0.971
+          },
+          {
+            "id": "dr_mydbcp7o_gx7ej",
+            "midi": 42,
+            "beat": 24,
+            "duration": 0.25,
+            "velocity": 0.852
+          },
+          {
+            "id": "dr_mydbcp7o_1wzwb",
+            "midi": 42,
+            "beat": 24.25,
+            "duration": 0.25,
+            "velocity": 0.835
+          },
+          {
+            "id": "dr_mydbcp7o_q5775",
+            "midi": 42,
+            "beat": 24.5,
+            "duration": 0.25,
+            "velocity": 0.82
+          },
+          {
+            "id": "dr_mydbcp7o_81i14",
+            "midi": 42,
+            "beat": 24.75,
+            "duration": 0.25,
+            "velocity": 0.809
+          },
+          {
+            "id": "dr_mydbcp7o_6zgym",
+            "midi": 42,
+            "beat": 25,
+            "duration": 0.25,
+            "velocity": 0.781
+          },
+          {
+            "id": "dr_mydbcp7o_d1idh",
+            "midi": 42,
+            "beat": 25.5,
+            "duration": 0.25,
+            "velocity": 0.855
+          },
+          {
+            "id": "dr_mydbcp7o_ydkm8",
+            "midi": 42,
+            "beat": 25.75,
+            "duration": 0.25,
+            "velocity": 0.857
+          },
+          {
+            "id": "dr_mydbcp7o_6fmnb",
+            "midi": 42,
+            "beat": 26,
+            "duration": 0.25,
+            "velocity": 0.83
+          },
+          {
+            "id": "dr_mydbcp7o_d3n5h",
+            "midi": 42,
+            "beat": 26.25,
+            "duration": 0.25,
+            "velocity": 0.782
+          },
+          {
+            "id": "dr_mydbcp7o_28rav",
+            "midi": 42,
+            "beat": 26.5,
+            "duration": 0.25,
+            "velocity": 0.805
+          },
+          {
+            "id": "dr_mydbcp7o_kwhag",
+            "midi": 42,
+            "beat": 26.75,
+            "duration": 0.25,
+            "velocity": 0.798
+          },
+          {
+            "id": "dr_mydbcp7o_6rzex",
+            "midi": 42,
+            "beat": 27,
+            "duration": 0.25,
+            "velocity": 0.886
+          },
+          {
+            "id": "dr_mydbcp7o_h3j4r",
+            "midi": 42,
+            "beat": 27.5,
+            "duration": 0.25,
+            "velocity": 0.826
+          },
+          {
+            "id": "dr_mydbcp7o_egush",
+            "midi": 42,
+            "beat": 27.75,
+            "duration": 0.25,
+            "velocity": 0.868
+          },
+          {
+            "id": "dr_mydbcp7o_zdkhw",
+            "midi": 46,
+            "beat": 25.5,
+            "duration": 0.25,
+            "velocity": 0.902
+          },
+          {
+            "id": "dr_mydbcp7o_5fxy3",
+            "midi": 46,
+            "beat": 27.5,
+            "duration": 0.25,
+            "velocity": 0.873
+          },
+          {
+            "id": "dr_mydbcp7o_5znqx",
+            "midi": 49,
+            "beat": 24,
+            "duration": 0.25,
+            "velocity": 0.976
+          },
+          {
+            "id": "dr_mydbcp7o_sqwtg",
+            "midi": 36,
+            "beat": 28,
+            "duration": 0.25,
+            "velocity": 0.996
+          },
+          {
+            "id": "dr_mydbcp7o_opr77",
+            "midi": 36,
+            "beat": 28.75,
+            "duration": 0.25,
+            "velocity": 0.438
+          },
+          {
+            "id": "dr_mydbcp7o_hopdf",
+            "midi": 36,
+            "beat": 29.5,
+            "duration": 0.25,
+            "velocity": 0.77
+          },
+          {
+            "id": "dr_mydbcp7o_mwfkn",
+            "midi": 36,
+            "beat": 30.5,
+            "duration": 0.25,
+            "velocity": 0.773
+          },
+          {
+            "id": "dr_mydbcp7o_c6v07",
+            "midi": 36,
+            "beat": 31.5,
+            "duration": 0.25,
+            "velocity": 0.439
+          },
+          {
+            "id": "dr_mydbcp7o_v6zar",
+            "midi": 38,
+            "beat": 30,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp7o_b09w3",
+            "midi": 38,
+            "beat": 31.75,
+            "duration": 0.25,
+            "velocity": 0.492
+          },
+          {
+            "id": "dr_mydbcp7o_959s3",
+            "midi": 39,
+            "beat": 30,
+            "duration": 0.25,
+            "velocity": 1
+          },
+          {
+            "id": "dr_mydbcp7o_lipx8",
+            "midi": 42,
+            "beat": 28,
+            "duration": 0.25,
+            "velocity": 0.891
+          },
+          {
+            "id": "dr_mydbcp7o_rghjz",
+            "midi": 42,
+            "beat": 28.25,
+            "duration": 0.25,
+            "velocity": 0.787
+          },
+          {
+            "id": "dr_mydbcp7o_4fxmg",
+            "midi": 42,
+            "beat": 28.5,
+            "duration": 0.25,
+            "velocity": 0.845
+          },
+          {
+            "id": "dr_mydbcp7o_o0y5e",
+            "midi": 42,
+            "beat": 28.75,
+            "duration": 0.25,
+            "velocity": 0.882
+          },
+          {
+            "id": "dr_mydbcp7o_8ygz7",
+            "midi": 42,
+            "beat": 29,
+            "duration": 0.25,
+            "velocity": 0.877
+          },
+          {
+            "id": "dr_mydbcp7o_hgzlw",
+            "midi": 42,
+            "beat": 29.5,
+            "duration": 0.25,
+            "velocity": 0.787
+          },
+          {
+            "id": "dr_mydbcp7o_ss5wz",
+            "midi": 42,
+            "beat": 29.75,
+            "duration": 0.25,
+            "velocity": 0.808
+          },
+          {
+            "id": "dr_mydbcp7o_ek45x",
+            "midi": 42,
+            "beat": 30,
+            "duration": 0.25,
+            "velocity": 0.847
+          },
+          {
+            "id": "dr_mydbcp7o_i5tzi",
+            "midi": 42,
+            "beat": 30.25,
+            "duration": 0.25,
+            "velocity": 0.832
+          },
+          {
+            "id": "dr_mydbcp7o_qf1ki",
+            "midi": 42,
+            "beat": 30.5,
+            "duration": 0.25,
+            "velocity": 0.845
+          },
+          {
+            "id": "dr_mydbcp7o_m7hmy",
+            "midi": 42,
+            "beat": 30.75,
+            "duration": 0.25,
+            "velocity": 0.842
+          },
+          {
+            "id": "dr_mydbcp7o_d2k4e",
+            "midi": 42,
+            "beat": 31,
+            "duration": 0.25,
+            "velocity": 0.782
+          },
+          {
+            "id": "dr_mydbcp7o_20h3c",
+            "midi": 42,
+            "beat": 31.5,
+            "duration": 0.25,
+            "velocity": 0.865
+          },
+          {
+            "id": "dr_mydbcp7o_rlrpw",
+            "midi": 42,
+            "beat": 31.75,
+            "duration": 0.25,
+            "velocity": 0.88
+          },
+          {
+            "id": "dr_mydbcp7o_tw0c0",
+            "midi": 46,
+            "beat": 29.5,
+            "duration": 0.25,
+            "velocity": 0.903
+          },
+          {
+            "id": "dr_mydbcp7o_8eiyp",
+            "midi": 46,
+            "beat": 31.5,
+            "duration": 0.25,
+            "velocity": 0.857
+          },
+          {
+            "id": "dr_mydbcp7o_y9um0",
+            "midi": 49,
+            "beat": 28,
+            "duration": 0.25,
+            "velocity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "pat_mydbcp6v_idgan",
+      "name": "05 Ember Fade (Outro)",
+      "color": "#f472b6",
+      "lengthBeats": 20,
+      "channelNotes": {
+        "ch_mydbcp6c_jntvn": [
+          {
+            "id": "n_mydbcp7q_rf1ft",
+            "midi": 62,
+            "beat": 0,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7q_wvkkb",
+            "midi": 69,
+            "beat": 0.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7q_8teys",
+            "midi": 74,
+            "beat": 1,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7q_b9h90",
+            "midi": 77,
+            "beat": 1.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7q_sx34b",
+            "midi": 81,
+            "beat": 2,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7q_l1gge",
+            "midi": 77,
+            "beat": 2.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7q_nvp08",
+            "midi": 74,
+            "beat": 3,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7q_4xkdd",
+            "midi": 69,
+            "beat": 3.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7q_un2tn",
+            "midi": 58,
+            "beat": 4,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7q_kluqo",
+            "midi": 65,
+            "beat": 4.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7q_9sc51",
+            "midi": 70,
+            "beat": 5,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7q_uslgv",
+            "midi": 74,
+            "beat": 5.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7q_ep2aq",
+            "midi": 77,
+            "beat": 6,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7q_h801f",
+            "midi": 74,
+            "beat": 6.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7q_r333h",
+            "midi": 70,
+            "beat": 7,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7q_zij2p",
+            "midi": 65,
+            "beat": 7.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7q_u2usf",
+            "midi": 55,
+            "beat": 8,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7q_zbraj",
+            "midi": 62,
+            "beat": 8.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7q_tx5wi",
+            "midi": 67,
+            "beat": 9,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7q_i0gq7",
+            "midi": 70,
+            "beat": 9.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7q_jqxrd",
+            "midi": 74,
+            "beat": 10,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7q_k52wk",
+            "midi": 70,
+            "beat": 10.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7q_t2orq",
+            "midi": 67,
+            "beat": 11,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7q_j83n0",
+            "midi": 62,
+            "beat": 11.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7q_yx64l",
+            "midi": 57,
+            "beat": 12,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7q_m30xp",
+            "midi": 64,
+            "beat": 12.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7q_pnntb",
+            "midi": 69,
+            "beat": 13,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7q_s69qd",
+            "midi": 73,
+            "beat": 13.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7q_p9piw",
+            "midi": 76,
+            "beat": 14,
+            "duration": 1.1,
+            "velocity": 0.78
+          },
+          {
+            "id": "n_mydbcp7q_g17oq",
+            "midi": 73,
+            "beat": 14.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          },
+          {
+            "id": "n_mydbcp7q_k7cc8",
+            "midi": 69,
+            "beat": 15,
+            "duration": 1.1,
+            "velocity": 0.64
+          },
+          {
+            "id": "n_mydbcp7q_sc2bh",
+            "midi": 64,
+            "beat": 15.5,
+            "duration": 1.1,
+            "velocity": 0.52
+          }
+        ],
+        "ch_mydbcp6e_yqe5n": [
+          {
+            "id": "ch_t5audb8",
+            "midi": 62,
+            "beat": 0,
+            "duration": 8,
+            "velocity": 0.56
+          },
+          {
+            "id": "ch_umd5y4g",
+            "midi": 65,
+            "beat": 0.06,
+            "duration": 7.94,
+            "velocity": 0.53
+          },
+          {
+            "id": "ch_a1kkdse",
+            "midi": 69,
+            "beat": 0.12,
+            "duration": 7.88,
+            "velocity": 0.5
+          },
+          {
+            "id": "ch_5xlmyua",
+            "midi": 62,
+            "beat": 8,
+            "duration": 8,
+            "velocity": 0.45
+          },
+          {
+            "id": "ch_ilonvo8",
+            "midi": 65,
+            "beat": 8.06,
+            "duration": 7.94,
+            "velocity": 0.42
+          },
+          {
+            "id": "ch_b9iljxv",
+            "midi": 69,
+            "beat": 8.12,
+            "duration": 7.88,
+            "velocity": 0.39
+          }
+        ]
+      }
+    }
+  ],
+  "playlistTracks": [
+    {
+      "index": 0,
+      "name": "Track 1",
+      "mute": false,
+      "solo": false,
+      "color": "#ff6b4a"
+    },
+    {
+      "index": 1,
+      "name": "Track 2",
+      "mute": false,
+      "solo": false,
+      "color": "#ff9f2e"
+    },
+    {
+      "index": 2,
+      "name": "Track 3",
+      "mute": false,
+      "solo": false,
+      "color": "#f5d03b"
+    },
+    {
+      "index": 3,
+      "name": "Track 4",
+      "mute": false,
+      "solo": false,
+      "color": "#4ade80"
+    },
+    {
+      "index": 4,
+      "name": "Track 5",
+      "mute": false,
+      "solo": false,
+      "color": "#2dd4bf"
+    },
+    {
+      "index": 5,
+      "name": "Automation",
+      "mute": false,
+      "solo": false,
+      "color": "#38bdf8"
+    },
+    {
+      "index": 6,
+      "name": "Track 7",
+      "mute": false,
+      "solo": false,
+      "color": "#818cf8"
+    },
+    {
+      "index": 7,
+      "name": "Track 8",
+      "mute": false,
+      "solo": false,
+      "color": "#c084fc"
+    },
+    {
+      "index": 8,
+      "name": "Track 9",
+      "mute": false,
+      "solo": false,
+      "color": "#f472b6"
+    },
+    {
+      "index": 9,
+      "name": "Track 10",
+      "mute": false,
+      "solo": false,
+      "color": "#fb7185"
+    },
+    {
+      "index": 10,
+      "name": "Track 11",
+      "mute": false,
+      "solo": false,
+      "color": "#ff6b4a"
+    },
+    {
+      "index": 11,
+      "name": "Track 12",
+      "mute": false,
+      "solo": false,
+      "color": "#ff9f2e"
+    }
+  ],
+  "playlistClips": [
+    {
+      "id": "clip_mydbcp7t_e3h80",
+      "patternId": "pat_mydbcp6r_zk4e1",
+      "trackIndex": 0,
+      "startBeat": 0,
+      "durationBeats": 16
+    },
+    {
+      "id": "clip_mydbcp7t_7fws3",
+      "patternId": "pat_mydbcp6s_ep2ks",
+      "trackIndex": 1,
+      "startBeat": 16,
+      "durationBeats": 32
+    },
+    {
+      "id": "clip_mydbcp7t_ivv75",
+      "patternId": "pat_mydbcp6t_mjku2",
+      "trackIndex": 2,
+      "startBeat": 48,
+      "durationBeats": 16
+    },
+    {
+      "id": "clip_mydbcp7t_syfeu",
+      "patternId": "pat_mydbcp6u_4yfga",
+      "trackIndex": 3,
+      "startBeat": 64,
+      "durationBeats": 32
+    },
+    {
+      "id": "clip_mydbcp7t_nfbv3",
+      "patternId": "pat_mydbcp6v_idgan",
+      "trackIndex": 0,
+      "startBeat": 96,
+      "durationBeats": 16
+    }
+  ],
+  "audioClips": [],
+  "automationClips": [
+    {
+      "id": "auto_mydbcp7w_9cjvw",
+      "name": "Choir Build Filter Swell",
+      "color": "#c084fc",
+      "targetType": "mixer_filter",
+      "targetId": "3",
+      "trackIndex": 5,
+      "startBeat": 48,
+      "durationBeats": 16,
+      "points": [
+        {
+          "beat": 0,
+          "value": 0.25
+        },
+        {
+          "beat": 12,
+          "value": 0.85
+        },
+        {
+          "beat": 16,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "auto_mydbcp7y_6i0c5",
+      "name": "Master Outro Fade",
+      "color": "#f472b6",
+      "targetType": "mixer_volume",
+      "targetId": "0",
+      "trackIndex": 5,
+      "startBeat": 96,
+      "durationBeats": 16,
+      "points": [
+        {
+          "beat": 0,
+          "value": 0.72
+        },
+        {
+          "beat": 11,
+          "value": 0.65
+        },
+        {
+          "beat": 16,
+          "value": 0.1
+        }
+      ]
+    }
+  ],
+  "playlistMarkers": [
+    {
+      "id": "mk_mydbcp7v_r2zct",
+      "beat": 0,
+      "name": "Dark Citadel (Intro)",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "mk_mydbcp7v_hdd7g",
+      "beat": 16,
+      "name": "Shadow Walk (Verse)",
+      "color": "#2ee6a6"
+    },
+    {
+      "id": "mk_mydbcp7v_d4r17",
+      "beat": 48,
+      "name": "Summoning (Build)",
+      "color": "#c084fc"
+    },
+    {
+      "id": "mk_mydbcp7v_4vf88",
+      "beat": 64,
+      "name": "Throne of Ash (Drop)",
+      "color": "#ff4d4f"
+    },
+    {
+      "id": "mk_mydbcp7v_ygnh0",
+      "beat": 96,
+      "name": "Ember Fade (Outro)",
+      "color": "#f472b6"
+    }
+  ],
+  "mixer": [
+    {
+      "id": 0,
+      "name": "Master",
+      "color": "#ff8c32",
+      "volume": 0.76,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": 0.5,
+        "eqMidGain": 0,
+        "eqHighGain": 1,
+        "filterEnabled": false,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": true,
+        "compThreshold": -14,
+        "compRatio": 2.5,
+        "driveEnabled": false,
+        "driveAmount": 0.2,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": false,
+        "ottDepth": 0.5,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": false,
+        "delayEnabled": false,
+        "delayBeats": 0.75,
+        "delayFeedback": 0.35,
+        "delayMix": 0.22,
+        "reverbEnabled": false,
+        "reverbDecay": 1.8,
+        "reverbMix": 0.22,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0,
+        "sidechainEnabled": false,
+        "sidechainDepth": 0.65,
+        "sidechainRateBeats": 1
+      }
+    },
+    {
+      "id": 1,
+      "name": "Neural Harp",
+      "color": "#ff6b4a",
+      "volume": 0.6,
+      "pan": -0.22,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": -3.5,
+        "eqMidGain": 0,
+        "eqHighGain": 2,
+        "filterEnabled": false,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": false,
+        "compThreshold": -18,
+        "compRatio": 4,
+        "driveEnabled": false,
+        "driveAmount": 0.2,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": false,
+        "ottDepth": 0.5,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": false,
+        "delayEnabled": true,
+        "delayBeats": 0.75,
+        "delayFeedback": 0.25,
+        "delayMix": 0.16,
+        "reverbEnabled": true,
+        "reverbDecay": 2.8,
+        "reverbMix": 0.36,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0,
+        "sidechainEnabled": false,
+        "sidechainDepth": 0.65,
+        "sidechainRateBeats": 1
+      }
+    },
+    {
+      "id": 2,
+      "name": "Haunted Piano",
+      "color": "#ff9f2e",
+      "volume": 0.56,
+      "pan": 0.14,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": -3,
+        "eqMidGain": 0,
+        "eqHighGain": 1.5,
+        "filterEnabled": false,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": false,
+        "compThreshold": -18,
+        "compRatio": 4,
+        "driveEnabled": false,
+        "driveAmount": 0.2,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": false,
+        "ottDepth": 0.5,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": false,
+        "delayEnabled": false,
+        "delayBeats": 0.75,
+        "delayFeedback": 0.35,
+        "delayMix": 0.22,
+        "reverbEnabled": true,
+        "reverbDecay": 2.6,
+        "reverbMix": 0.32,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0,
+        "sidechainEnabled": false,
+        "sidechainDepth": 0.65,
+        "sidechainRateBeats": 1
+      }
+    },
+    {
+      "id": 3,
+      "name": "Neural Choir",
+      "color": "#f5d03b",
+      "volume": 0.52,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": -4.5,
+        "eqMidGain": 0,
+        "eqHighGain": 2,
+        "filterEnabled": true,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": false,
+        "compThreshold": -18,
+        "compRatio": 4,
+        "driveEnabled": false,
+        "driveAmount": 0.2,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": false,
+        "ottDepth": 0.5,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": false,
+        "delayEnabled": false,
+        "delayBeats": 0.75,
+        "delayFeedback": 0.35,
+        "delayMix": 0.22,
+        "reverbEnabled": true,
+        "reverbDecay": 3.4,
+        "reverbMix": 0.44,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0.5,
+        "sidechainEnabled": true,
+        "sidechainDepth": 0.45,
+        "sidechainRateBeats": 1
+      }
+    },
+    {
+      "id": 4,
+      "name": "Solo Violin",
+      "color": "#4ade80",
+      "volume": 0.62,
+      "pan": 0.2,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": -3,
+        "eqMidGain": 1.5,
+        "eqHighGain": 0,
+        "filterEnabled": false,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": false,
+        "compThreshold": -18,
+        "compRatio": 4,
+        "driveEnabled": false,
+        "driveAmount": 0.2,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": false,
+        "ottDepth": 0.5,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": false,
+        "delayEnabled": false,
+        "delayBeats": 0.75,
+        "delayFeedback": 0.35,
+        "delayMix": 0.22,
+        "reverbEnabled": true,
+        "reverbDecay": 2.6,
+        "reverbMix": 0.34,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0,
+        "sidechainEnabled": false,
+        "sidechainDepth": 0.65,
+        "sidechainRateBeats": 1
+      }
+    },
+    {
+      "id": 5,
+      "name": "War Horns",
+      "color": "#2dd4bf",
+      "volume": 0.62,
+      "pan": -0.16,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": -2,
+        "eqMidGain": 1.5,
+        "eqHighGain": 0,
+        "filterEnabled": false,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": true,
+        "compThreshold": -18,
+        "compRatio": 3,
+        "driveEnabled": false,
+        "driveAmount": 0.2,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": false,
+        "ottDepth": 0.5,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": false,
+        "delayEnabled": false,
+        "delayBeats": 0.75,
+        "delayFeedback": 0.35,
+        "delayMix": 0.22,
+        "reverbEnabled": true,
+        "reverbDecay": 2.8,
+        "reverbMix": 0.32,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0,
+        "sidechainEnabled": false,
+        "sidechainDepth": 0.65,
+        "sidechainRateBeats": 1
+      }
+    },
+    {
+      "id": 6,
+      "name": "Slide 808",
+      "color": "#38bdf8",
+      "volume": 0.72,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": 2.5,
+        "eqMidGain": 0,
+        "eqHighGain": -3,
+        "filterEnabled": false,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": true,
+        "compThreshold": -16,
+        "compRatio": 4,
+        "driveEnabled": true,
+        "driveAmount": 0.28,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": false,
+        "ottDepth": 0.5,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": true,
+        "delayEnabled": false,
+        "delayBeats": 0.75,
+        "delayFeedback": 0.35,
+        "delayMix": 0.22,
+        "reverbEnabled": false,
+        "reverbDecay": 1.8,
+        "reverbMix": 0.22,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0,
+        "sidechainEnabled": false,
+        "sidechainDepth": 0.65,
+        "sidechainRateBeats": 1
+      }
+    },
+    {
+      "id": 7,
+      "name": "Crystal Bell",
+      "color": "#818cf8",
+      "volume": 0.48,
+      "pan": 0.26,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": -4,
+        "eqMidGain": 0,
+        "eqHighGain": 0,
+        "filterEnabled": false,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": false,
+        "compThreshold": -18,
+        "compRatio": 4,
+        "driveEnabled": false,
+        "driveAmount": 0.2,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": false,
+        "ottDepth": 0.5,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": false,
+        "delayEnabled": true,
+        "delayBeats": 0.375,
+        "delayFeedback": 0.32,
+        "delayMix": 0.24,
+        "reverbEnabled": true,
+        "reverbDecay": 2.4,
+        "reverbMix": 0.3,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0,
+        "sidechainEnabled": false,
+        "sidechainDepth": 0.65,
+        "sidechainRateBeats": 1
+      }
+    },
+    {
+      "id": 8,
+      "name": "Trap Drums",
+      "color": "#c084fc",
+      "volume": 0.66,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": 1.5,
+        "eqMidGain": 0,
+        "eqHighGain": 2,
+        "filterEnabled": false,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": true,
+        "compThreshold": -14,
+        "compRatio": 4,
+        "driveEnabled": false,
+        "driveAmount": 0.2,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": true,
+        "ottDepth": 0.35,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": false,
+        "delayEnabled": false,
+        "delayBeats": 0.75,
+        "delayFeedback": 0.35,
+        "delayMix": 0.22,
+        "reverbEnabled": false,
+        "reverbDecay": 1.8,
+        "reverbMix": 0.22,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0,
+        "sidechainEnabled": false,
+        "sidechainDepth": 0.65,
+        "sidechainRateBeats": 1
+      }
+    },
+    {
+      "id": 9,
+      "name": "Brass",
+      "color": "#f472b6",
+      "volume": 0.85,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": 0,
+        "eqMidGain": 0,
+        "eqHighGain": 0,
+        "filterEnabled": false,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": false,
+        "compThreshold": -18,
+        "compRatio": 4,
+        "driveEnabled": false,
+        "driveAmount": 0.2,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": false,
+        "ottDepth": 0.5,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": false,
+        "delayEnabled": false,
+        "delayBeats": 0.75,
+        "delayFeedback": 0.35,
+        "delayMix": 0.22,
+        "reverbEnabled": false,
+        "reverbDecay": 1.8,
+        "reverbMix": 0.22,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0,
+        "sidechainEnabled": false,
+        "sidechainDepth": 0.65,
+        "sidechainRateBeats": 1
+      }
+    },
+    {
+      "id": 10,
+      "name": "Perc",
+      "color": "#fb7185",
+      "volume": 0.85,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": 0,
+        "eqMidGain": 0,
+        "eqHighGain": 0,
+        "filterEnabled": false,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": false,
+        "compThreshold": -18,
+        "compRatio": 4,
+        "driveEnabled": false,
+        "driveAmount": 0.2,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": false,
+        "ottDepth": 0.5,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": false,
+        "delayEnabled": false,
+        "delayBeats": 0.75,
+        "delayFeedback": 0.35,
+        "delayMix": 0.22,
+        "reverbEnabled": false,
+        "reverbDecay": 1.8,
+        "reverbMix": 0.22,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0,
+        "sidechainEnabled": false,
+        "sidechainDepth": 0.65,
+        "sidechainRateBeats": 1
+      }
+    },
+    {
+      "id": 11,
+      "name": "Vox / FX",
+      "color": "#ff6b4a",
+      "volume": 0.85,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": 0,
+        "eqMidGain": 0,
+        "eqHighGain": 0,
+        "filterEnabled": false,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": false,
+        "compThreshold": -18,
+        "compRatio": 4,
+        "driveEnabled": false,
+        "driveAmount": 0.2,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": false,
+        "ottDepth": 0.5,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": false,
+        "delayEnabled": false,
+        "delayBeats": 0.75,
+        "delayFeedback": 0.35,
+        "delayMix": 0.22,
+        "reverbEnabled": false,
+        "reverbDecay": 1.8,
+        "reverbMix": 0.22,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0,
+        "sidechainEnabled": false,
+        "sidechainDepth": 0.65,
+        "sidechainRateBeats": 1
+      }
+    },
+    {
+      "id": 12,
+      "name": "Bus 12",
+      "color": "#ff9f2e",
+      "volume": 0.85,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": 0,
+        "eqMidGain": 0,
+        "eqHighGain": 0,
+        "filterEnabled": false,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": false,
+        "compThreshold": -18,
+        "compRatio": 4,
+        "driveEnabled": false,
+        "driveAmount": 0.2,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": false,
+        "ottDepth": 0.5,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": false,
+        "delayEnabled": false,
+        "delayBeats": 0.75,
+        "delayFeedback": 0.35,
+        "delayMix": 0.22,
+        "reverbEnabled": false,
+        "reverbDecay": 1.8,
+        "reverbMix": 0.22,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0,
+        "sidechainEnabled": false,
+        "sidechainDepth": 0.65,
+        "sidechainRateBeats": 1
+      }
+    },
+    {
+      "id": 13,
+      "name": "Bus 13",
+      "color": "#f5d03b",
+      "volume": 0.85,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": 0,
+        "eqMidGain": 0,
+        "eqHighGain": 0,
+        "filterEnabled": false,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": false,
+        "compThreshold": -18,
+        "compRatio": 4,
+        "driveEnabled": false,
+        "driveAmount": 0.2,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": false,
+        "ottDepth": 0.5,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": false,
+        "delayEnabled": false,
+        "delayBeats": 0.75,
+        "delayFeedback": 0.35,
+        "delayMix": 0.22,
+        "reverbEnabled": false,
+        "reverbDecay": 1.8,
+        "reverbMix": 0.22,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0,
+        "sidechainEnabled": false,
+        "sidechainDepth": 0.65,
+        "sidechainRateBeats": 1
+      }
+    },
+    {
+      "id": 14,
+      "name": "Bus 14",
+      "color": "#4ade80",
+      "volume": 0.85,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": 0,
+        "eqMidGain": 0,
+        "eqHighGain": 0,
+        "filterEnabled": false,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": false,
+        "compThreshold": -18,
+        "compRatio": 4,
+        "driveEnabled": false,
+        "driveAmount": 0.2,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": false,
+        "ottDepth": 0.5,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": false,
+        "delayEnabled": false,
+        "delayBeats": 0.75,
+        "delayFeedback": 0.35,
+        "delayMix": 0.22,
+        "reverbEnabled": false,
+        "reverbDecay": 1.8,
+        "reverbMix": 0.22,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0,
+        "sidechainEnabled": false,
+        "sidechainDepth": 0.65,
+        "sidechainRateBeats": 1
+      }
+    },
+    {
+      "id": 15,
+      "name": "Bus 15",
+      "color": "#2dd4bf",
+      "volume": 0.85,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": 0,
+        "eqMidGain": 0,
+        "eqHighGain": 0,
+        "filterEnabled": false,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": false,
+        "compThreshold": -18,
+        "compRatio": 4,
+        "driveEnabled": false,
+        "driveAmount": 0.2,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": false,
+        "ottDepth": 0.5,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": false,
+        "delayEnabled": false,
+        "delayBeats": 0.75,
+        "delayFeedback": 0.35,
+        "delayMix": 0.22,
+        "reverbEnabled": false,
+        "reverbDecay": 1.8,
+        "reverbMix": 0.22,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0,
+        "sidechainEnabled": false,
+        "sidechainDepth": 0.65,
+        "sidechainRateBeats": 1
+      }
+    },
+    {
+      "id": 16,
+      "name": "Bus 16",
+      "color": "#38bdf8",
+      "volume": 0.85,
+      "pan": 0,
+      "mute": false,
+      "solo": false,
+      "effects": {
+        "eqEnabled": true,
+        "eqLowGain": 0,
+        "eqMidGain": 0,
+        "eqHighGain": 0,
+        "filterEnabled": false,
+        "filterType": "lowpass",
+        "filterCutoff": 16000,
+        "filterResonance": 1,
+        "compEnabled": false,
+        "compThreshold": -18,
+        "compRatio": 4,
+        "driveEnabled": false,
+        "driveAmount": 0.2,
+        "ampEnabled": false,
+        "ampDrive": 0.55,
+        "ampCabinet": "crunch_brit",
+        "ottEnabled": false,
+        "ottDepth": 0.5,
+        "bitcrushEnabled": false,
+        "bitcrushBits": 8,
+        "phaserEnabled": false,
+        "phaserRate": 0.8,
+        "phaserDepth": 0.5,
+        "monoBassEnabled": false,
+        "delayEnabled": false,
+        "delayBeats": 0.75,
+        "delayFeedback": 0.35,
+        "delayMix": 0.22,
+        "reverbEnabled": false,
+        "reverbDecay": 1.8,
+        "reverbMix": 0.22,
+        "chorusEnabled": false,
+        "chorusMix": 0.25,
+        "stereoWidth": 0,
+        "sidechainEnabled": false,
+        "sidechainDepth": 0.65,
+        "sidechainRateBeats": 1
+      }
+    }
+  ],
+  "activePatternId": "pat_mydbcp6v_idgan",
+  "activeChannelId": "ch_mydbcp6e_yqe5n",
+  "version": 139,
+  "updatedAt": "2027-01-01T18:15:38.175Z"
+}
