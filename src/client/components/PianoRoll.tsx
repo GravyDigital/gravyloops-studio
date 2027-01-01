@@ -11,7 +11,7 @@ import {
   CopyPlus,
   TrendingUp,
 } from 'lucide-react';
-import type { AiActivity, Channel, Note, Pattern, Project, SelectionContext } from '../../shared/types.js';
+import type { AiActivity, Channel, MidiCcEvent, MidiCcType, Note, Pattern, Project, SelectionContext } from '../../shared/types.js';
 import { DRUM_MAP } from '../../shared/presets.js';
 import { generateId, isMidiInScale, midiToNoteName } from '../../shared/theory.js';
 import { audioEngine } from '../audio/AudioEngine.js';
@@ -59,7 +59,7 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
   const [slideMode, setSlideMode] = useState(false);
   const [chordStamp, setChordStamp] = useState<string>('none');
   const [beatWidth, setBeatWidth] = useState<number>(84);
-  const [laneMode, setLaneMode] = useState<'velocity' | 'pan'>('velocity');
+  const [laneMode, setLaneMode] = useState<'velocity' | 'pan' | MidiCcType>('velocity');
 
   const gridRef = useRef<HTMLDivElement | null>(null);
   const playheadRef = useRef<HTMLDivElement | null>(null);
@@ -717,39 +717,132 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
         </div>
       </div>
 
-      {/* FL Studio Velocity / Pan Stalk Lane */}
-      <div className="h-20 bg-[#121317] border-t border-[#0a0b0d] flex shrink-0 overflow-hidden">
-        <div style={{ width: KEY_W }} className="bg-[#181a1f] border-r border-[#0a0b0d] flex flex-col items-center justify-center gap-1 shrink-0 px-1.5">
-          <button onClick={() => setLaneMode('velocity')} className={`w-full py-0.5 rounded text-[9px] font-extrabold tracking-wider ${laneMode === 'velocity' ? 'bg-[#ff9830] text-black' : 'text-[#7b8291] hover:text-white'}`}>
-            VEL
-          </button>
-          <button onClick={() => setLaneMode('pan')} className={`w-full py-0.5 rounded text-[9px] font-extrabold tracking-wider ${laneMode === 'pan' ? 'bg-[#38bdf8] text-black' : 'text-[#7b8291] hover:text-white'}`}>
-            PAN
-          </button>
+      {/* Expressive Velocity / Pan / MIDI CC64 Sustain / CC11 Expression / CC1 Mod / PitchBend Lane */}
+      <div className="h-24 bg-[#121317] border-t border-[#0a0b0d] flex shrink-0 overflow-hidden">
+        <div style={{ width: KEY_W }} className="bg-[#181a1f] border-r border-[#0a0b0d] grid grid-cols-2 gap-0.5 p-1 shrink-0 content-center">
+          {(
+            [
+              ['velocity', 'VEL', '#ff9830'],
+              ['pan', 'PAN', '#38bdf8'],
+              ['sustain', 'SUS', '#2ee6a6'],
+              ['expression', 'EXP', '#c084fc'],
+              ['modWheel', 'MOD', '#f472b6'],
+              ['pitchBend', 'BND', '#fbbf24'],
+            ] as const
+          ).map(([mode, lbl, col]) => (
+            <button
+              key={mode}
+              onClick={() => setLaneMode(mode)}
+              style={laneMode === mode ? { backgroundColor: col, color: '#000' } : undefined}
+              className={`py-0.5 rounded text-[8.5px] font-extrabold tracking-wider transition ${
+                laneMode === mode ? '' : 'text-[#7b8291] hover:text-white bg-[#111215]'
+              }`}
+              title={mode === 'sustain' ? 'Sustain Pedal (CC64)' : mode === 'expression' ? 'Expression Dynamics (CC11)' : mode === 'modWheel' ? 'Mod Wheel Vibrato (CC1)' : mode === 'pitchBend' ? 'Pitch Bend (-1..+1)' : lbl}
+            >
+              {lbl}
+            </button>
+          ))}
         </div>
         <div className="flex-1 overflow-x-auto relative">
-          <div style={{ width: gridWidth }} className="h-full relative">
-            {laneMode === 'pan' && <div className="absolute left-0 right-0 top-1/2 border-t border-dashed border-[#344058]" />}
-            {notes.map((n) => {
-              const heightPct = laneMode === 'velocity' ? Math.round(n.velocity * 84) : Math.round(((n.pan ?? 0) + 1) * 42);
-              const col = laneMode === 'pan' ? '#38bdf8' : activeChannel.color;
+          {laneMode === 'velocity' || laneMode === 'pan' ? (
+            <div style={{ width: gridWidth }} className="h-full relative">
+              {laneMode === 'pan' && <div className="absolute left-0 right-0 top-1/2 border-t border-dashed border-[#344058]" />}
+              {notes.map((n) => {
+                const heightPct = laneMode === 'velocity' ? Math.round(n.velocity * 84) : Math.round(((n.pan ?? 0) + 1) * 42);
+                const col = laneMode === 'pan' ? '#38bdf8' : activeChannel.color;
+                return (
+                  <div
+                    key={`v_${n.id}`}
+                    onMouseDown={(e) => {
+                      const rect = e.currentTarget.parentElement!.getBoundingClientRect();
+                      const updateFromY = (clientY: number) => {
+                        const rel = Math.max(0, Math.min(1, 1 - (clientY - rect.top) / rect.height));
+                        if (laneMode === 'velocity') {
+                          const vel = Math.max(0.1, Math.min(1, Number(rel.toFixed(2))));
+                          commitNotes((prev) => prev.map((x) => (x.id === n.id ? { ...x, velocity: vel } : x)));
+                        } else {
+                          const pan = Number((rel * 2 - 1).toFixed(2));
+                          commitNotes((prev) => prev.map((x) => (x.id === n.id ? { ...x, pan } : x)));
+                        }
+                      };
+                      updateFromY(e.clientY);
+                      const onMove = (me: MouseEvent) => updateFromY(me.clientY);
+                      const onUp = () => {
+                        window.removeEventListener('mousemove', onMove);
+                        window.removeEventListener('mouseup', onUp);
+                      };
+                      window.addEventListener('mousemove', onMove);
+                      window.addEventListener('mouseup', onUp);
+                    }}
+                    style={{ left: n.beat * beatWidth + 4, height: `${Math.max(10, heightPct)}%` }}
+                    className="absolute bottom-1 w-2 flex flex-col items-center cursor-ns-resize group"
+                  >
+                    <div className="w-2.5 h-2.5 rounded-full border border-black/50 -mt-1 shrink-0 group-hover:scale-125 transition" style={{ backgroundColor: col }} />
+                    <div className="w-[2px] flex-1 opacity-80" style={{ backgroundColor: col }} />
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            (() => {
+              const ccType = laneMode as MidiCcType;
+              const ccColor = ccType === 'sustain' ? '#2ee6a6' : ccType === 'expression' ? '#c084fc' : ccType === 'modWheel' ? '#f472b6' : '#fbbf24';
+              const ccEvents: MidiCcEvent[] = (activePattern.channelCC?.[activeChannel.id] || [])
+                .filter((ev) => ev.cc === ccType)
+                .sort((a, b) => a.beat - b.beat);
+              const laneH = 92;
+              const valToY = (v: number) =>
+                ccType === 'pitchBend' ? (1 - (v + 1) / 2) * (laneH - 12) + 6 : (1 - v) * (laneH - 12) + 6;
+              const pathD = ccEvents
+                .map((ev, i) => `${i === 0 ? 'M' : 'L'} ${(ev.beat * beatWidth).toFixed(1)} ${valToY(ev.value).toFixed(1)}`)
+                .join(' ');
+              const drawCcPoint = (clientX: number, clientY: number, rect: DOMRect) => {
+                const rawBeat = Math.max(0, (clientX - rect.left) / beatWidth);
+                const beat = snap > 0 ? Math.round(rawBeat / snap) * snap : Number(rawBeat.toFixed(2));
+                const relY = Math.max(0, Math.min(1, 1 - (clientY - rect.top) / rect.height));
+                const value =
+                  ccType === 'sustain'
+                    ? relY >= 0.45 ? 1 : 0
+                    : ccType === 'pitchBend'
+                    ? Number((relY * 2 - 1).toFixed(2))
+                    : Number(relY.toFixed(2));
+                onUpdateProject((p) => ({
+                  ...p,
+                  patterns: p.patterns.map((pat) => {
+                    if (pat.id !== activePattern.id) return pat;
+                    const cur = pat.channelCC?.[activeChannel.id] || [];
+                    const filtered = cur.filter((x) => !(x.cc === ccType && Math.abs(x.beat - beat) < Math.max(0.12, snap * 0.5)));
+                    const nextEv: MidiCcEvent = { id: generateId('cc'), cc: ccType, beat, value };
+                    return {
+                      ...pat,
+                      channelCC: {
+                        ...(pat.channelCC || {}),
+                        [activeChannel.id]: [...filtered, nextEv].sort((a, b) => a.beat - b.beat),
+                      },
+                    };
+                  }),
+                }));
+              };
               return (
                 <div
-                  key={`v_${n.id}`}
+                  style={{ width: gridWidth, height: laneH }}
+                  className="relative cursor-crosshair select-none"
                   onMouseDown={(e) => {
-                    const rect = e.currentTarget.parentElement!.getBoundingClientRect();
-                    const updateFromY = (clientY: number) => {
-                      const rel = Math.max(0, Math.min(1, 1 - (clientY - rect.top) / rect.height));
-                      if (laneMode === 'velocity') {
-                        const vel = Math.max(0.1, Math.min(1, Number(rel.toFixed(2))));
-                        commitNotes((prev) => prev.map((x) => (x.id === n.id ? { ...x, velocity: vel } : x)));
-                      } else {
-                        const pan = Number((rel * 2 - 1).toFixed(2));
-                        commitNotes((prev) => prev.map((x) => (x.id === n.id ? { ...x, pan } : x)));
-                      }
-                    };
-                    updateFromY(e.clientY);
-                    const onMove = (me: MouseEvent) => updateFromY(me.clientY);
+                    if (e.button === 2) {
+                      e.preventDefault();
+                      onUpdateProject((p) => ({
+                        ...p,
+                        patterns: p.patterns.map((pat) =>
+                          pat.id === activePattern.id
+                            ? { ...pat, channelCC: { ...(pat.channelCC || {}), [activeChannel.id]: (pat.channelCC?.[activeChannel.id] || []).filter((x) => x.cc !== ccType) } }
+                            : pat
+                        ),
+                      }));
+                      return;
+                    }
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    drawCcPoint(e.clientX, e.clientY, rect);
+                    const onMove = (me: MouseEvent) => drawCcPoint(me.clientX, me.clientY, rect);
                     const onUp = () => {
                       window.removeEventListener('mousemove', onMove);
                       window.removeEventListener('mouseup', onUp);
@@ -757,15 +850,25 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
                     window.addEventListener('mousemove', onMove);
                     window.addEventListener('mouseup', onUp);
                   }}
-                  style={{ left: n.beat * beatWidth + 4, height: `${Math.max(10, heightPct)}%` }}
-                  className="absolute bottom-1 w-2 flex flex-col items-center cursor-ns-resize group"
+                  onContextMenu={(e) => e.preventDefault()}
+                  title={`Click/drag to draw ${ccType} curve • Right-click to clear ${ccType} lane`}
                 >
-                  <div className="w-2.5 h-2.5 rounded-full border border-black/50 -mt-1 shrink-0 group-hover:scale-125 transition" style={{ backgroundColor: col }} />
-                  <div className="w-[2px] flex-1 opacity-80" style={{ backgroundColor: col }} />
+                  {ccType === 'pitchBend' && <div className="absolute left-0 right-0 top-1/2 border-t border-dashed border-[#344058]" />}
+                  <svg width={gridWidth} height={laneH} className="absolute inset-0 pointer-events-none">
+                    {pathD && <path d={pathD} fill="none" stroke={ccColor} strokeWidth={2} />}
+                    {ccEvents.map((ev) => (
+                      <circle key={ev.id} cx={ev.beat * beatWidth} cy={valToY(ev.value)} r={3.5} fill={ccColor} stroke="#0b0c0e" strokeWidth={1.2} />
+                    ))}
+                  </svg>
+                  {ccEvents.length === 0 && (
+                    <span className="absolute left-3 top-2 text-[10px] text-[#636a78] pointer-events-none">
+                      Click & drag to draw {ccType === 'sustain' ? 'Sustain Pedal (ON/OFF)' : ccType} • Right-click to clear
+                    </span>
+                  )}
                 </div>
               );
-            })}
-          </div>
+            })()
+          )}
         </div>
       </div>
     </div>

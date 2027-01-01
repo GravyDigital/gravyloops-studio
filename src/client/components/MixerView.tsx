@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
-import type { AiActivity, MixerEffects, MixerTrack, Project } from '../../shared/types.js';
+import type { AiActivity, AmpCabinetType, MixerEffects, MixerTrack, Project } from '../../shared/types.js';
 import { audioEngine } from '../audio/AudioEngine.js';
 import { Knob } from './Knob.js';
 
@@ -14,12 +14,15 @@ export const MixerView: React.FC<MixerViewProps> = ({ project, highlight, onUpda
   const [selectedTrackId, setSelectedTrackId] = useState<number>(1);
   const meterRefs = useRef<Map<number, HTMLDivElement>>(new Map());
   const peakRefs = useRef<Map<number, HTMLDivElement>>(new Map());
+  const lufsRef = useRef<HTMLDivElement | null>(null);
+  const peakDbRef = useRef<HTMLDivElement | null>(null);
   const peakHold = useRef<Map<number, number>>(new Map());
   const peakCap = useRef<Map<number, { val: number; holdFrames: number }>>(new Map());
 
-  // Zero-re-render 60fps Hardware Segmented LED VU Meters + Peak Hold Indicator
+  // Zero-re-render 60fps Hardware Segmented LED VU Meters + Master LUFS Readout
   useEffect(() => {
     let raf = 0;
+    let frame = 0;
     const tick = () => {
       for (const [id, el] of meterRefs.current.entries()) {
         const raw = audioEngine.getMeterLevel(id);
@@ -45,6 +48,14 @@ export const MixerView: React.FC<MixerViewProps> = ({ project, highlight, onUpda
           capEl.style.bottom = `${Math.min(98, Math.round(cap.val * 100))}%`;
           capEl.style.opacity = cap.val > 0.02 ? '1' : '0';
           capEl.style.backgroundColor = cap.val > 0.86 ? '#ff4d4f' : cap.val > 0.65 ? '#fbbf24' : '#34efb0';
+        }
+      }
+      if (frame++ % 6 === 0 && (lufsRef.current || peakDbRef.current)) {
+        const m = audioEngine.getMasterLoudness();
+        if (lufsRef.current) lufsRef.current.textContent = m.lufs <= -58 ? '-∞ LUFS' : `${m.lufs.toFixed(1)} LUFS`;
+        if (peakDbRef.current) {
+          peakDbRef.current.textContent = m.peakDb <= -58 ? '-∞ dB' : `${m.peakDb.toFixed(1)} dB`;
+          peakDbRef.current.style.color = m.peakDb > -0.8 ? '#ff4d4f' : m.peakDb > -4 ? '#fbbf24' : '#34efb0';
         }
       }
       raf = requestAnimationFrame(tick);
@@ -241,12 +252,12 @@ export const MixerView: React.FC<MixerViewProps> = ({ project, highlight, onUpda
             <div className="text-xs font-extrabold tracking-wide text-[#f1f3f7]">
               {selectedTrack.id === 0 ? 'Master Bus FX Rack' : `Insert ${String(selectedTrack.id).padStart(2, '0')} — ${selectedTrack.name}`}
             </div>
-            <div className="text-[10px] text-[#7b8291] mt-0.5">Live Web Audio DSP • Includes SoundFont2 & AudioClips</div>
+            <div className="text-[10px] text-[#7b8291] mt-0.5">Live Web Audio DSP • SoundFont2 + Synths + AudioClips</div>
           </div>
-          <span
-            className="w-3 h-3 rounded-full shrink-0"
-            style={{ backgroundColor: selectedTrack.color, boxShadow: `0 0 10px ${selectedTrack.color}` }}
-          />
+          <div className="daw-well rounded px-2 py-1 text-right shrink-0">
+            <div ref={lufsRef} className="text-[9.5px] lcd-font lcd-amber font-bold leading-tight">-∞ LUFS</div>
+            <div ref={peakDbRef} className="text-[9px] lcd-font text-[#34efb0] leading-tight">-∞ dB</div>
+          </div>
         </div>
 
         <FxCard title="Parametric EQ 2 (Live FFT)" enabled={fx.eqEnabled} onToggle={(eqEnabled) => updateFx(selectedTrack.id, { eqEnabled })}>
@@ -320,10 +331,60 @@ export const MixerView: React.FC<MixerViewProps> = ({ project, highlight, onUpda
           </div>
         </FxCard>
 
-        <FxCard title="Analog Drive & Width" enabled={fx.driveEnabled} onToggle={(driveEnabled) => updateFx(selectedTrack.id, { driveEnabled })}>
-          <div className="flex justify-around">
+        <FxCard title="Analog Drive & Mono-Bass" enabled={fx.driveEnabled || fx.monoBassEnabled} onToggle={(driveEnabled) => updateFx(selectedTrack.id, { driveEnabled })}>
+          <div className="flex justify-around items-center">
             <Knob label="Drive" value={fx.driveAmount} min={0} max={1} defaultValue={0.25} color="#fb7185" displayValue={`${Math.round(fx.driveAmount * 100)}%`} onChange={(driveAmount) => updateFx(selectedTrack.id, { driveAmount })} />
             <Knob label="Width" value={fx.stereoWidth ?? 0} min={-1} max={1} defaultValue={0} bipolar color="#c084fc" displayValue={`${Math.round((fx.stereoWidth ?? 0) * 100)}%`} onChange={(stereoWidth) => updateFx(selectedTrack.id, { stereoWidth })} />
+            <button
+              onClick={() => updateFx(selectedTrack.id, { monoBassEnabled: !fx.monoBassEnabled })}
+              className={`px-2 py-1.5 rounded text-[9.5px] font-extrabold border transition ${
+                fx.monoBassEnabled ? 'bg-[#38bdf8]/20 border-[#38bdf8] text-[#38bdf8]' : 'daw-btn text-[#8c93a3]'
+              }`}
+              title="Sum sub-bass below 120 Hz to mono for club & mix clarity"
+            >
+              Mono &lt;120Hz
+            </button>
+          </div>
+        </FxCard>
+
+        <FxCard title="GravyAmp Guitar / Bass Rig" enabled={Boolean(fx.ampEnabled)} onToggle={(ampEnabled) => updateFx(selectedTrack.id, { ampEnabled })}>
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <select
+              value={fx.ampCabinet || 'crunch_brit'}
+              onChange={(e) => updateFx(selectedTrack.id, { ampCabinet: e.target.value as AmpCabinetType })}
+              className="daw-select px-2 py-1 text-[10.5px] font-bold flex-1"
+            >
+              <option value="clean_twin">Clean Twin Combo</option>
+              <option value="crunch_brit">Brit Rock Crunch</option>
+              <option value="metal_4x12">Metal 4x12 High-Gain</option>
+              <option value="bass_svt">Bass SVT 8x10 Stack</option>
+            </select>
+            <Knob label="Gain" value={fx.ampDrive ?? 0.55} min={0} max={1} defaultValue={0.55} size={30} color="#ff6b4a" displayValue={`${Math.round((fx.ampDrive ?? 0.55) * 100)}%`} onChange={(ampDrive) => updateFx(selectedTrack.id, { ampDrive })} />
+          </div>
+        </FxCard>
+
+        <FxCard title="OTT Multiband Comp" enabled={Boolean(fx.ottEnabled)} onToggle={(ottEnabled) => updateFx(selectedTrack.id, { ottEnabled })}>
+          <div className="flex justify-around items-center">
+            <Knob label="Depth" value={fx.ottDepth ?? 0.5} min={0} max={1} defaultValue={0.5} color="#2ee6a6" displayValue={`${Math.round((fx.ottDepth ?? 0.5) * 100)}%`} onChange={(ottDepth) => updateFx(selectedTrack.id, { ottDepth })} />
+            <div className="text-[10px] text-[#8c93a3] max-w-[140px] leading-snug">
+              3-band upward/downward smack for EDM, Hyperpop, Drums & Synths.
+            </div>
+          </div>
+        </FxCard>
+
+        <FxCard title="Phaser & Bitcrusher" enabled={Boolean(fx.phaserEnabled || fx.bitcrushEnabled)} onToggle={(v) => updateFx(selectedTrack.id, { phaserEnabled: v })}>
+          <div className="flex justify-around items-center">
+            <Knob label="Phsr Hz" value={fx.phaserRate ?? 0.8} min={0.1} max={6} defaultValue={0.8} color="#f472b6" displayValue={`${(fx.phaserRate ?? 0.8).toFixed(1)}Hz`} onChange={(phaserRate) => updateFx(selectedTrack.id, { phaserRate, phaserEnabled: true })} />
+            <Knob label="Phsr Mix" value={fx.phaserDepth ?? 0.5} min={0} max={1} defaultValue={0.5} color="#f472b6" displayValue={`${Math.round((fx.phaserDepth ?? 0.5) * 100)}%`} onChange={(phaserDepth) => updateFx(selectedTrack.id, { phaserDepth, phaserEnabled: true })} />
+            <div className="flex flex-col items-center gap-1">
+              <Knob label="Crush" value={fx.bitcrushBits ?? 8} min={3} max={16} defaultValue={8} color="#fbbf24" displayValue={`${Math.round(fx.bitcrushBits ?? 8)}b`} onChange={(v) => updateFx(selectedTrack.id, { bitcrushBits: Math.round(v), bitcrushEnabled: true })} />
+              <button
+                onClick={() => updateFx(selectedTrack.id, { bitcrushEnabled: !fx.bitcrushEnabled })}
+                className={`px-1.5 py-0.5 rounded text-[8.5px] font-extrabold ${fx.bitcrushEnabled ? 'bg-[#fbbf24] text-black' : 'bg-[#0e1014] text-[#636a78]'}`}
+              >
+                {fx.bitcrushEnabled ? 'BIT ON' : 'BIT OFF'}
+              </button>
+            </div>
           </div>
         </FxCard>
 

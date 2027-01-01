@@ -247,9 +247,56 @@ export class SoundFontEngine {
     }
   }
 
+  /**
+   * Send expressive MIDI CC (Sustain CC64, Expression CC11, ModWheel CC1) or Pitch Bend (-1..+1)
+   * directly to the mounted SoundFont synthesizer for realistic acoustic performances!
+   */
+  public sendExpressionCC(
+    channelId: string,
+    params: SoundFontParams,
+    mixerTrackId: number,
+    cc: 'sustain' | 'expression' | 'modWheel' | 'pitchBend',
+    value: number,
+    delayMs = 0
+  ): void {
+    const targetFile = this.pickBestSoundFont(params.soundfontFile);
+    if (!targetFile) return;
+    const entry = this.pool.get(`${targetFile}::${mixerTrackId}`);
+    if (!entry?.ready) return;
+    const midiCh = this.getMidiChannel(entry, channelId, params.bank || 0);
+
+    const exec = () => {
+      try {
+        if (cc === 'pitchBend') {
+          const bend14 = Math.max(0, Math.min(16383, Math.round((value + 1) * 8191.5)));
+          const msb = (bend14 >> 7) & 0x7f;
+          const lsb = bend14 & 0x7f;
+          if (typeof entry.synth.pitchWheel === 'function') {
+            entry.synth.pitchWheel(midiCh, msb, lsb);
+          }
+          return;
+        }
+        const ccNum = cc === 'sustain' ? 64 : cc === 'expression' ? 11 : 1;
+        const ccVal = cc === 'sustain' ? (value >= 0.5 ? 127 : 0) : Math.max(0, Math.min(127, Math.round(value * 127)));
+        entry.synth.controllerChange?.(midiCh, ccNum, ccVal);
+      } catch {
+        // ignore
+      }
+    };
+
+    if (delayMs <= 4) exec();
+    else window.setTimeout(exec, delayMs);
+  }
+
   public stopAll(): void {
     for (const entry of this.pool.values()) {
       try {
+        // Release sustain pedal on all 16 MIDI channels before stopping
+        for (let ch = 0; ch < 16; ch++) {
+          entry.synth?.controllerChange?.(ch, 64, 0);
+          entry.synth?.controllerChange?.(ch, 11, 127);
+          entry.synth?.controllerChange?.(ch, 1, 0);
+        }
         entry.synth?.stopAll?.(true);
       } catch {
         // ignore

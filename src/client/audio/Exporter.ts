@@ -1,5 +1,6 @@
 import type { Channel, Note, PlaybackMode, Project } from '../../shared/types.js';
 import { playSynthNote } from './FluxSynth.js';
+import { playWavetableNote } from './GravyWave.js';
 import { playFmNote } from './FluxFM.js';
 import { playDrumHit } from './FluxDrums.js';
 import { loadSampleBuffer, playSamplerNote } from './GravySampler.js';
@@ -131,6 +132,8 @@ export async function exportProjectToWav(project: Project, mode: PlaybackMode): 
       playDrumHit(offline, dest, ev.channel.drums, ev.note.midi, t, ev.note.velocity);
     } else if (ev.channel.type === 'fm' && ev.channel.fm) {
       playFmNote(offline, dest, ev.channel.fm, ev.note.midi, t, dur, ev.note.velocity, ev.note.pan ?? 0);
+    } else if (ev.channel.type === 'wavetable' && ev.channel.wavetable) {
+      playWavetableNote(offline, dest, ev.channel.wavetable, ev.note.midi, t, dur, ev.note.velocity, ev.note.pan ?? 0, slideSpec);
     } else if (ev.channel.type === 'synth' && ev.channel.synth) {
       playSynthNote(offline, dest, ev.channel.synth, ev.note.midi, t, dur, ev.note.velocity, ev.note.pan ?? 0, slideSpec);
     } else if (ev.channel.type === 'sampler' && ev.channel.sampler) {

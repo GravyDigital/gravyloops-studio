@@ -127,6 +127,21 @@ export default function App() {
     downloadBlob(blob, `${safe}.mid`);
   };
 
+  const handleExportStems = async () => {
+    setExportingWav(true);
+    try {
+      const stems = await audioEngine.bounceStemsToWavs(transport.mode);
+      const safe = project.name.replace(/[^a-zA-Z0-9_-]+/g, '_').toLowerCase() || 'gravyloops';
+      stems.forEach((s, idx) => {
+        setTimeout(() => downloadBlob(s.blob, `${safe}_stem_${s.name}.wav`), idx * 250);
+      });
+    } catch (err) {
+      console.error('Stem export failed:', err);
+    } finally {
+      setExportingWav(false);
+    }
+  };
+
   return (
     <div className="h-screen w-screen flex flex-col bg-[#111215] text-[#e4e7ec] overflow-hidden">
       <TopBar
@@ -152,6 +167,7 @@ export default function App() {
         onUndo={undo}
         onRedo={redo}
         onExportWav={handleExportWav}
+        onExportStems={handleExportStems}
         onExportMidi={handleExportMidi}
         onOpenSoundFonts={() => setShowSoundFonts(true)}
         onOpenClaudeModal={() => setShowClaudeModal(true)}

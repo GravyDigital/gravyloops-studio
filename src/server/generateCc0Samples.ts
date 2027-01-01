@@ -308,5 +308,177 @@ export function ensureCc0SamplesPack(samplesDir: string): number {
     });
   });
 
+  // 19. Classic Breakbeat Loop 160 BPM (1.5s = 1 bar @ 160 BPM — ready for Beat Slicer / Jungle / DnB!)
+  emit('amen_break_160bpm.wav', () => {
+    const barDur = (60 / 160) * 4;
+    const steps = 16;
+    const stepDur = barDur / steps;
+    return makeStereo(barDur, (t) => {
+      const st = Math.floor(t / stepDur);
+      const lt = t - st * stepDur;
+      let l = 0, r = 0;
+      if (st === 0 || st === 2 || st === 10 || st === 11) {
+        const k = Math.tanh(Math.sin(2 * Math.PI * (145 * Math.exp(-lt * 34) + 52) * lt) * 2.2) * Math.exp(-lt * 12) * 0.85;
+        l += k; r += k;
+      }
+      if (st === 4 || st === 12 || st === 7 || st === 9 || st === 15) {
+        const g = st === 4 || st === 12 ? 0.82 : 0.36;
+        const body = Math.sin(2 * Math.PI * (215 - lt * 180) * lt) * Math.exp(-lt * 22) * 0.5;
+        const wire = (Math.random() * 2 - 1) * Math.exp(-lt * 18) * 0.65;
+        l += (body + wire) * g; r += (body + wire * 0.9) * g;
+      }
+      if (st % 2 === 0) {
+        const h = (Math.random() * 2 - 1) * Math.exp(-lt * 28) * 0.24;
+        l += h; r += h * 0.85;
+      }
+      return [Math.tanh(l * 1.15), Math.tanh(r * 1.15)];
+    });
+  });
+
+  // 20. Funk Breakbeat Loop 110 BPM (1 bar @ 110 BPM — ready for Beat Slicer / Hip-Hop / Funk!)
+  emit('funk_break_110bpm.wav', () => {
+    const barDur = (60 / 110) * 4;
+    const steps = 16;
+    const stepDur = barDur / steps;
+    return makeStereo(barDur, (t) => {
+      const st = Math.floor(t / stepDur);
+      const lt = t - st * stepDur;
+      let l = 0, r = 0;
+      if (st === 0 || st === 6 || st === 10) {
+        const k = Math.tanh(Math.sin(2 * Math.PI * (155 * Math.exp(-lt * 32) + 48) * lt) * 1.8) * Math.exp(-lt * 10) * 0.86;
+        l += k; r += k;
+      }
+      if (st === 4 || st === 12 || st === 9 || st === 15) {
+        const g = st === 4 || st === 12 ? 0.78 : 0.28;
+        const s = (Math.sin(2 * Math.PI * 195 * lt) * 0.45 + (Math.random() * 2 - 1) * 0.55) * Math.exp(-lt * 16) * g;
+        l += s; r += s * 0.92;
+      }
+      const hat = (Math.random() * 2 - 1) * Math.exp(-lt * (st === 14 ? 9 : 45)) * (st % 2 === 0 ? 0.26 : 0.14);
+      return [Math.tanh(l + hat), Math.tanh(r + hat * 0.9)];
+    });
+  });
+
+  // 21. Epic Cinematic Taiko Ensemble Hit (2.2s)
+  emit('taiko_ensemble_hit.wav', () => {
+    let ph = 0;
+    return makeStereo(2.2, (t) => {
+      const f = 130 * Math.exp(-t * 14) + 54;
+      ph += (f / SR) * Math.PI * 2;
+      const skin = Math.tanh(Math.sin(ph) * 2.4 + Math.sin(ph * 1.52) * 0.6) * Math.exp(-t * 2.1) * 0.82;
+      const stick = (Math.random() * 2 - 1) * Math.exp(-t * 48) * 0.42;
+      const room = Math.sin(ph * 0.99) * Math.exp(-t * 1.4) * 0.22;
+      return [skin + stick + room, skin * 0.96 - stick * 0.7 + room];
+    });
+  });
+
+  // 22. Orchestral Timpani Hit (D2 = 73.42Hz)
+  emit('orchestral_timpani_D2.wav', () => {
+    return makeStereo(2.0, (t) => {
+      const f = 73.42 * (1 + 0.08 * Math.exp(-t * 18));
+      const env = Math.min(1, t / 0.008) * Math.exp(-t * 1.85);
+      const v = (Math.sin(2 * Math.PI * f * t) + 0.42 * Math.sin(2 * Math.PI * f * 1.5 * t) + 0.18 * Math.sin(2 * Math.PI * f * 2.0 * t)) * env * 0.65;
+      return [v, v * 0.97];
+    });
+  });
+
+  // 23. Orchestral Cymbal Swell (3.2s)
+  emit('orchestral_cymbal_swell.wav', () => {
+    const n = Math.floor(SR * 3.2);
+    const rawL = new Float32Array(n);
+    const rawR = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const t = i / SR;
+      const env = t < 2.2 ? Math.pow(t / 2.2, 2.5) : Math.exp(-(t - 2.2) * 3.2);
+      const shimmer = 0.5 + 0.5 * Math.sin(2 * Math.PI * 6200 * t) * Math.sin(2 * Math.PI * 8740 * t);
+      rawL[i] = (Math.random() * 2 - 1) * (0.65 + shimmer * 0.35) * env * 0.42;
+      rawR[i] = (Math.random() * 2 - 1) * (0.65 + shimmer * 0.35) * env * 0.42;
+    }
+    return [lowpassFilter(rawL, (t) => 1800 + Math.min(1, t / 2.2) * 7500), lowpassFilter(rawR, (t) => 1900 + Math.min(1, t / 2.2) * 7500)];
+  });
+
+  // 24. Distorted Rock/Metal Power Chord E2 (1.8s — playable chromatically in GravySampler!)
+  emit('guitar_power_chord_E2.wav', () => {
+    const freqs = [82.41, 123.47, 164.81, 246.94];
+    const n = Math.floor(SR * 1.8);
+    const rawL = new Float32Array(n);
+    const rawR = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const t = i / SR;
+      let sL = 0, sR = 0;
+      freqs.forEach((f, idx) => {
+        const pickDelay = idx * 0.008;
+        if (t < pickDelay) return;
+        const lt = t - pickDelay;
+        const env = Math.min(1, lt / 0.005) * Math.exp(-lt * 1.15);
+        const saw = (2 * ((lt * f) % 1) - 1) * 0.65 + Math.sin(2 * Math.PI * f * lt) * 0.45;
+        const sawR = (2 * ((lt * f * 1.003) % 1) - 1) * 0.65 + Math.sin(2 * Math.PI * f * 1.003 * lt) * 0.45;
+        sL += saw * env;
+        sR += sawR * env;
+      });
+      rawL[i] = Math.tanh(sL * 3.4) * 0.58;
+      rawR[i] = Math.tanh(sR * 3.4) * 0.58;
+    }
+    return [lowpassFilter(rawL, () => 4200), lowpassFilter(rawR, () => 4400)];
+  });
+
+  // 25. Heavy Metal Palm-Mute Chug E2 (0.35s)
+  emit('guitar_palm_mute_E2.wav', () => {
+    const freqs = [82.41, 123.47];
+    const n = Math.floor(SR * 0.35);
+    const rawL = new Float32Array(n);
+    const rawR = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const t = i / SR;
+      const env = Math.min(1, t / 0.004) * Math.exp(-t * 14);
+      let s = 0;
+      for (const f of freqs) s += (2 * ((t * f) % 1) - 1) * 0.7 + Math.sin(2 * Math.PI * f * t) * 0.6;
+      const v = Math.tanh(s * 4.2) * env * 0.72;
+      rawL[i] = v; rawR[i] = v * 0.96;
+    }
+    return [lowpassFilter(rawL, () => 1600), lowpassFilter(rawR, () => 1650)];
+  });
+
+  // 26. Ethereal Vocal "Ooh" Choir Pad Chop (C4 = 261.63Hz)
+  emit('vocal_ooh_choir_C4.wav', () => {
+    const f0 = 261.63;
+    return makeStereo(2.0, (t) => {
+      const vib = 1 + 0.005 * Math.sin(2 * Math.PI * 5.0 * t);
+      const env = Math.min(1, t / 0.18) * Math.exp(-t * 0.85);
+      const sL = 0.68 * Math.sin(2 * Math.PI * f0 * vib * t) + 0.28 * Math.sin(2 * Math.PI * f0 * 2 * vib * t) + 0.1 * Math.sin(2 * Math.PI * f0 * 3 * vib * t);
+      const sR = 0.68 * Math.sin(2 * Math.PI * f0 * 1.004 * vib * t) + 0.28 * Math.sin(2 * Math.PI * f0 * 2 * 0.996 * vib * t) + 0.1 * Math.sin(2 * Math.PI * f0 * 3 * vib * t);
+      return [sL * env * 0.52, sR * env * 0.52];
+    });
+  });
+
+  // 27. Neurofunk 808 Reese Growl One-Shot (C2 = 65.4Hz)
+  emit('808_reese_growl_C2.wav', () => {
+    const f0 = 65.41;
+    return makeStereo(1.4, (t) => {
+      const env = Math.min(1, t / 0.02) * Math.exp(-t * 1.35);
+      const mod = Math.sin(2 * Math.PI * (2.5 * t)) * 3.5;
+      const a = Math.sin(2 * Math.PI * f0 * t + mod);
+      const b = Math.sin(2 * Math.PI * f0 * 1.011 * t - mod);
+      return [Math.tanh((a + b) * 1.9) * env * 0.62, Math.tanh((a - b * 0.6) * 1.9) * env * 0.62];
+    });
+  });
+
+  // 28. Lo-Fi Dusty Dm9 Piano Chord Stab (1.8s)
+  emit('vinyl_piano_chord_Dm9.wav', () => {
+    const freqs = [146.83, 220.0, 261.63, 329.63, 349.23];
+    return makeStereo(1.8, (t) => {
+      const wobble = 1 + 0.0025 * Math.sin(2 * Math.PI * 1.8 * t);
+      let sL = 0, sR = 0;
+      freqs.forEach((f, idx) => {
+        const dt = Math.max(0, t - idx * 0.018);
+        if (t < idx * 0.018) return;
+        const env = Math.min(1, dt / 0.01) * Math.exp(-dt * 1.6);
+        const tone = Math.sin(2 * Math.PI * f * wobble * dt) * 0.65 + Math.sin(2 * Math.PI * f * 2 * wobble * dt) * 0.22;
+        sL += tone * env * (idx % 2 === 0 ? 0.26 : 0.2);
+        sR += tone * env * (idx % 2 === 1 ? 0.26 : 0.2);
+      });
+      return [sL, sR];
+    });
+  });
+
   return created;
 }

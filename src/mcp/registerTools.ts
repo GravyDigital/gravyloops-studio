@@ -6,7 +6,9 @@ import {
   FM_PRESETS,
   GM_INSTRUMENTS,
   SYNTH_PRESETS,
+  WAVETABLE_PRESETS,
 } from '../shared/presets.js';
+import { GENRE_BLUEPRINTS } from '../shared/genreBlueprints.js';
 import { CC0_SOUNDFONT_CATALOG } from '../shared/cc0Catalog.js';
 
 export interface McpDawBackend {
@@ -108,11 +110,14 @@ export function createGravyMcpServer(backend: McpDawBackend): McpServer {
           (g) => !q || g.name.toLowerCase().includes(q)
         );
         const synthList = Object.keys(SYNTH_PRESETS).filter((k) => !q || k.toLowerCase().includes(q));
+        const wtList = Object.keys(WAVETABLE_PRESETS).filter((k) => !q || k.toLowerCase().includes(q));
         const fmList = Object.keys(FM_PRESETS).filter((k) => !q || k.toLowerCase().includes(q));
         return ok({
           synthPresets: synthList,
+          wavetablePresets: wtList,
           fmPresets: fmList,
           drumKits: Object.keys(DRUM_KIT_PRESETS),
+          genreBlueprints: Object.keys(GENRE_BLUEPRINTS),
           drumMidiMap: DRUM_MAP,
           soundfontCatalog: CC0_SOUNDFONT_CATALOG.map((c) => ({
             id: c.id,
@@ -184,16 +189,18 @@ export function createGravyMcpServer(backend: McpDawBackend): McpServer {
 
   server.tool(
     'add_channel',
-    'Add a new instrument channel to the Channel Rack: "synth" (GravySynth), "fm" (GravyFM), "drums" (GravyDrums), "soundfont" (Multi-SF2 CC0/GM real sampled instruments routed through Mixer FX!), or "sampler" (chromatic CC0 WAV/MP3 sample player).',
+    'Add a new instrument channel: "synth" (GravySynth analog/SuperSaw/808), "wavetable" (GravyWave Serum-style morphing wavetables for Dubstep/Neuro/Hyperpop/EDM), "fm" (GravyFM), "drums" (GravyDrums 12 kits with hi-hat choke), "soundfont" (Multi-SF2 CC0/GM real sampled instruments routed through Mixer FX!), or "sampler" (chromatic CC0 WAV player + Beat Slicer).',
     {
       name: z.string(),
-      type: z.enum(['synth', 'fm', 'drums', 'soundfont', 'sampler']),
+      type: z.enum(['synth', 'wavetable', 'fm', 'drums', 'soundfont', 'sampler']),
       preset: z.string().optional(),
       gmProgram: z.number().int().min(0).max(127).optional(),
       gmBank: z.number().int().min(0).max(128).optional(),
-      soundfontFile: z.string().optional().describe('Specific .sf2/.sf3 filename (e.g. "UprightPianoKW-small-20190703.sf2", "MuseScore_General.sf3") or "auto"'),
+      soundfontFile: z.string().optional().describe('Specific .sf2/.sf3 filename (e.g. "YDP-GrandPiano-20160804.sf2", "MuseScore_General.sf3") or "auto"'),
       sampleFile: z.string().optional().describe('For type="sampler": filename in samples/'),
-      drumKit: z.enum(['tr808', 'tr909', 'acoustic', 'trap', 'lofi', 'dnb', 'boomBap', 'house']).optional(),
+      drumKit: z
+        .enum(['tr808', 'tr909', 'acoustic', 'trap', 'lofi', 'dnb', 'boomBap', 'house', 'rockMetal', 'jazzBrush', 'afrobeat', 'cinematicTaiko'])
+        .optional(),
       mixerTrackId: z.number().int().min(0).max(16).optional(),
       volume: z.number().min(0).max(1.25).optional(),
       pan: z.number().min(-1).max(1).optional(),
@@ -210,7 +217,7 @@ export function createGravyMcpServer(backend: McpDawBackend): McpServer {
 
   server.tool(
     'update_channel',
-    'Live-edit a channel: switch preset, tweak synth/FM/drums/soundfont/sampler parameters, volume, pan, mute, solo, or mixer routing.',
+    'Live-edit a channel: switch preset, tweak synth/wavetable/FM/drums/soundfont/sampler parameters, volume, pan, mute, solo, or mixer routing.',
     {
       channelId: z.string(),
       name: z.string().optional(),
@@ -221,6 +228,7 @@ export function createGravyMcpServer(backend: McpDawBackend): McpServer {
       mixerTrackId: z.number().int().min(0).max(16).optional(),
       preset: z.string().optional(),
       synth: z.record(z.unknown()).optional(),
+      wavetable: z.record(z.unknown()).optional(),
       fm: z.record(z.unknown()).optional(),
       drums: z.record(z.unknown()).optional(),
       soundfont: z.record(z.unknown()).optional(),
@@ -443,11 +451,11 @@ export function createGravyMcpServer(backend: McpDawBackend): McpServer {
 
   server.tool(
     'set_automation',
-    'Create or edit an FL Studio Automation Clip on the Playlist! Automate mixer_filter (80Hz-18kHz DJ filter sweeps!), mixer_volume (fade-ins/outs), mixer_pan, mixer_reverb (risers/swells), or mixer_delay across song time.',
+    'Create or edit an FL Studio Automation Clip on the Playlist! Automate mixer_filter (80Hz-18kHz DJ filter sweeps!), mixer_volume (fade-ins/outs), mixer_pan, mixer_reverb (risers/swells), mixer_delay, or bpm (mid-song tempo ramps 40-240 BPM!).',
     {
       id: z.string().optional(),
       name: z.string().describe('Clip label e.g. "Pad Filter Riser" or "Master Fade Out"'),
-      targetType: z.enum(['mixer_volume', 'mixer_pan', 'mixer_reverb', 'mixer_delay', 'mixer_filter']),
+      targetType: z.enum(['mixer_volume', 'mixer_pan', 'mixer_reverb', 'mixer_delay', 'mixer_filter', 'bpm']),
       targetId: z.string().describe('Mixer track ID as string: "0" for Master, "1".."16" for Inserts'),
       trackIndex: z.number().int().min(0).max(11).optional(),
       startBeat: z.number().min(0),
@@ -516,6 +524,17 @@ export function createGravyMcpServer(backend: McpDawBackend): McpServer {
           compRatio: z.number().min(1).max(20).optional(),
           driveEnabled: z.boolean().optional(),
           driveAmount: z.number().min(0).max(1).optional(),
+          ampEnabled: z.boolean().optional().describe('Enable GravyAmp Tube Preamp + Cabinet Simulator for real Rock/Metal/Funk guitar & bass!'),
+          ampDrive: z.number().min(0).max(1).optional(),
+          ampCabinet: z.enum(['clean_twin', 'crunch_brit', 'metal_4x12', 'bass_svt']).optional(),
+          ottEnabled: z.boolean().optional().describe('Enable 3-band OTT Multiband Compression for modern EDM/Pop/Hyperpop/Drum smack!'),
+          ottDepth: z.number().min(0).max(1).optional(),
+          bitcrushEnabled: z.boolean().optional().describe('Enable Bitcrusher for Lo-Fi / Chiptune / Hyperpop grit'),
+          bitcrushBits: z.number().int().min(3).max(16).optional(),
+          phaserEnabled: z.boolean().optional().describe('Enable 4-Stage Stereo Phaser for Funk/Psychedelic/Rhodes'),
+          phaserRate: z.number().min(0.1).max(6).optional(),
+          phaserDepth: z.number().min(0).max(1).optional(),
+          monoBassEnabled: z.boolean().optional().describe('Sum frequencies below 120Hz to dead-center mono for club/sub clarity'),
           delayEnabled: z.boolean().optional(),
           delayBeats: z.number().min(0.125).max(2).optional(),
           delayFeedback: z.number().min(0).max(0.85).optional(),
@@ -601,6 +620,8 @@ export function createGravyMcpServer(backend: McpDawBackend): McpServer {
       durationBeats: z.number().positive().optional(),
       gain: z.number().min(0.05).max(1.5).optional(),
       pitchSemitones: z.number().min(-12).max(12).optional(),
+      tempoSync: z.boolean().optional().describe('Auto-match loop tempo to song BPM (great for amen_break_160bpm.wav & funk_break_110bpm.wav)'),
+      sourceBpm: z.number().min(40).max(240).optional().describe('Original loop BPM when tempoSync=true (e.g. 160 for amen_break_160bpm.wav)'),
       mixerTrackId: z.number().int().min(0).max(16).optional(),
       color: z.string().optional(),
     },
@@ -639,6 +660,59 @@ export function createGravyMcpServer(backend: McpDawBackend): McpServer {
         if (startBeat !== undefined) qs.set('startBeat', String(startBeat));
         if (endBeat !== undefined) qs.set('endBeat', String(endBeat));
         return ok(await backend.call(`/api/analyze-mix?${qs.toString()}`, 'GET'));
+      } catch (e) {
+        return fail(e);
+      }
+    }
+  );
+
+  server.tool(
+    'set_expression_cc',
+    'Write expressive MIDI CC curves onto any channel in a pattern: "sustain" (CC64 pedal >=0.5 holds piano/harp notes!), "expression" (CC11 0..1 swells strings/brass/sax/synth dynamics!), "modWheel" (CC1 0..1 vibrato), or "pitchBend" (-1..+1).',
+    {
+      patternId: z.string().optional(),
+      channelId: z.string(),
+      cc: z.enum(['sustain', 'expression', 'modWheel', 'pitchBend']),
+      events: z.array(z.object({ beat: z.number().min(0), value: z.number().min(-1).max(1) })),
+      replace: z.boolean().optional(),
+    },
+    async (args) => {
+      try {
+        return ok(await backend.call('/api/expression-cc', 'POST', args));
+      } catch (e) {
+        return fail(e);
+      }
+    }
+  );
+
+  server.tool(
+    'slice_audio_sample',
+    'FL Slicex Beat Slicer: auto-slice a WAV breakbeat or loop (e.g. "amen_break_160bpm.wav", "funk_break_110bpm.wav") on a sampler channel into 4–32 playable slices across MIDI notes (default C3=48 upward) so you can program Jungle/DnB/Hip-Hop chop patterns!',
+    {
+      channelId: z.string(),
+      sampleFile: z.string().optional(),
+      sliceCount: z.number().int().min(2).max(32).optional(),
+      startMidi: z.number().int().min(24).max(84).optional(),
+    },
+    async (args) => {
+      try {
+        return ok(await backend.call('/api/sampler/slice', 'POST', args));
+      } catch (e) {
+        return fail(e);
+      }
+    }
+  );
+
+  server.tool(
+    'get_genre_blueprint',
+    'Get a studio-grade production blueprint (BPM, key/scale, swing, drum kit, exact instrument combo, Mixer FX like GravyAmp/OTT/MonoBass/Phaser, and arrangement structure) for ANY genre: fantasy_orchestral, rock_metal, dubstep_riddim, edm_house, trap_drill, dnb_jungle, jazz_neosoul, lofi_hiphop, hyperpop, funk_disco, afrobeat, synthwave, chiptune_retro, ambient_cinema (or omit to list all).',
+    {
+      genre: z.string().optional(),
+    },
+    async ({ genre }) => {
+      try {
+        const qs = genre ? `?genre=${encodeURIComponent(genre)}` : '';
+        return ok(await backend.call(`/api/genre-blueprint${qs}`, 'GET'));
       } catch (e) {
         return fail(e);
       }

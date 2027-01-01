@@ -2,6 +2,8 @@ import type { DrumParams } from '../../shared/types.js';
 import { getSoftClipCurve } from './FluxSynth.js';
 
 const drumNoiseMap = new WeakMap<BaseAudioContext, AudioBuffer>();
+// Per-context open hi-hat choke handle so closed/pedal hats cleanly choke open hats!
+const openHatChokeMap = new WeakMap<BaseAudioContext, GainNode>();
 
 function getDrumNoise(ctx: BaseAudioContext): AudioBuffer {
   const existing = drumNoiseMap.get(ctx);
@@ -114,9 +116,40 @@ function triggerKick(
   const gain = ctx.createGain();
   osc.type = kit === 'lofi' ? 'triangle' : 'sine';
 
-  const startFreq = (kit === 'tr909' || kit === 'dnb' ? 210 : kit === 'acoustic' ? 145 : 165) * tune;
-  const endFreq = (kit === 'tr808' || kit === 'trap' ? 42 : kit === 'dnb' ? 62 : kit === 'lofi' ? 48 : 54) * tune;
-  const decay = (kit === 'tr808' || kit === 'trap' ? 0.52 : kit === 'dnb' ? 0.2 : kit === 'acoustic' ? 0.24 : 0.34) * decayScale;
+  const startFreq =
+    (kit === 'tr909' || kit === 'dnb'
+      ? 210
+      : kit === 'rockMetal'
+      ? 185
+      : kit === 'cinematicTaiko'
+      ? 125
+      : kit === 'jazzBrush'
+      ? 135
+      : kit === 'acoustic'
+      ? 145
+      : 165) * tune;
+  const endFreq =
+    (kit === 'tr808' || kit === 'trap'
+      ? 42
+      : kit === 'cinematicTaiko'
+      ? 36
+      : kit === 'dnb' || kit === 'rockMetal'
+      ? 60
+      : kit === 'afrobeat'
+      ? 58
+      : kit === 'lofi'
+      ? 48
+      : 54) * tune;
+  const decay =
+    (kit === 'tr808' || kit === 'trap'
+      ? 0.52
+      : kit === 'cinematicTaiko'
+      ? 0.72
+      : kit === 'dnb' || kit === 'rockMetal'
+      ? 0.22
+      : kit === 'acoustic' || kit === 'jazzBrush'
+      ? 0.24
+      : 0.34) * decayScale;
 
   osc.frequency.setValueAtTime(startFreq, now);
   osc.frequency.exponentialRampToValueAtTime(endFreq * 1.4, now + 0.028);
@@ -160,7 +193,20 @@ function triggerSnare(
 ) {
   const body = ctx.createOscillator();
   body.type = 'triangle';
-  const basePitch = (kit === 'dnb' ? 235 : kit === 'tr909' ? 210 : kit === 'lofi' ? 165 : 185) * tune;
+  const basePitch =
+    (kit === 'dnb'
+      ? 235
+      : kit === 'rockMetal'
+      ? 220
+      : kit === 'afrobeat'
+      ? 245
+      : kit === 'cinematicTaiko'
+      ? 130
+      : kit === 'tr909'
+      ? 210
+      : kit === 'lofi' || kit === 'jazzBrush'
+      ? 165
+      : 185) * tune;
   body.frequency.setValueAtTime(basePitch * 1.45, now);
   body.frequency.exponentialRampToValueAtTime(basePitch, now + 0.04);
 
@@ -227,10 +273,24 @@ function triggerHat(
   decayScale: number,
   tone: number
 ) {
-  const dur = (open ? 0.36 : 0.062) * decayScale;
+  // Real drum-kit Hi-Hat Choke Group: closed hat immediately chokes ringing open hat!
+  if (!open) {
+    const prevOpen = openHatChokeMap.get(ctx);
+    if (prevOpen) {
+      try {
+        prevOpen.gain.cancelScheduledValues(now);
+        prevOpen.gain.setTargetAtTime(0.0001, now, 0.008);
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  const dur = (open ? (kit === 'jazzBrush' ? 0.45 : 0.36) : kit === 'jazzBrush' ? 0.09 : 0.062) * decayScale;
   const master = ctx.createGain();
   master.gain.setValueAtTime(vel * (open ? 0.34 : 0.3), now);
   master.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+  if (open) openHatChokeMap.set(ctx, master);
 
   const hp = ctx.createBiquadFilter();
   hp.type = 'highpass';

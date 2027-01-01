@@ -53,6 +53,7 @@ interface TopBarProps {
   onUndo: () => void;
   onRedo: () => void;
   onExportWav: (liveBounce: boolean) => void;
+  onExportStems: () => void;
   onExportMidi: () => void;
   onOpenSoundFonts: () => void;
   onOpenClaudeModal: () => void;
@@ -88,6 +89,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   onUndo,
   onRedo,
   onExportWav,
+  onExportStems,
   onExportMidi,
   onOpenSoundFonts,
   onOpenClaudeModal,
@@ -296,6 +298,16 @@ export const TopBar: React.FC<TopBarProps> = ({
               </button>
               <button onClick={() => void handleSaveProject()} className="w-full px-2.5 py-1.5 rounded-lg hover:bg-white/8 flex items-center gap-2 text-[#e4e7ec]">
                 <Save className="w-3.5 h-3.5 text-[#2ee6a6]" /> Save "{project.name}"
+              </button>
+              <button
+                onClick={() => {
+                  setShowFileMenu(false);
+                  onExportStems();
+                }}
+                disabled={exportingWav}
+                className="w-full px-2.5 py-1.5 rounded-lg hover:bg-white/8 flex items-center gap-2 text-[#e4e7ec] disabled:opacity-50"
+              >
+                <FileAudio className="w-3.5 h-3.5 text-[#ffa23a]" /> Export Multi-Track Stems (.wav)
               </button>
               <div className="border-t border-[#2e333d] pt-1.5">
                 <div className="px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[#6f7685]">Saved Projects</div>

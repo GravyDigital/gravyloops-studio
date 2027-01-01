@@ -32,7 +32,7 @@ export const AiSidebar: React.FC<AiSidebarProps> = ({
         </div>
         <div className="flex items-center gap-1.5">
           <span className="text-[9.5px] px-1.5 py-0.5 rounded bg-[#2ee6a6]/12 border border-[#2ee6a6]/30 text-[#34efb0] font-bold">
-            27 MCP
+            30 MCP
           </span>
           <button
             onClick={onCollapse}

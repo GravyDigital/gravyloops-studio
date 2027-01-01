@@ -57,15 +57,15 @@ async function main() {
 
     const tools = await client.listTools();
     console.log(`3. GravyLoops MCP connected! Exposed ${tools.tools.length} tools.`);
-    if (tools.tools.length < 27) {
-      throw new Error(`Expected at least 27 MCP tools, got ${tools.tools.length}`);
+    if (tools.tools.length < 30) {
+      throw new Error(`Expected at least 30 MCP tools, got ${tools.tools.length}`);
     }
 
     const samplesRes = await fetch(`${BASE_URL}/api/samples`);
     const samplesData = (await samplesRes.json()) as { installed: Array<{ filename: string }> };
     console.log(`3b. Built-in CC0 WAV samples detected: ${samplesData.installed.length}`);
-    if (samplesData.installed.length < 18) {
-      throw new Error(`Expected at least 18 built-in CC0 WAV samples, got ${samplesData.installed.length}`);
+    if (samplesData.installed.length < 28) {
+      throw new Error(`Expected at least 28 built-in CC0 WAV samples, got ${samplesData.installed.length}`);
     }
 
     const overviewRes = (await client.callTool({ name: 'get_project_overview', arguments: {} })) as {
@@ -144,6 +144,42 @@ async function main() {
       `Peak ${mixReport.estimatedPeakDbfs} dBFS, LUFS ${mixReport.estimatedLufs}, Clipping: ${mixReport.clippingRisk}, Warnings: ${mixReport.warnings.length}`
     );
 
+    // Test v3.0 Genre Blueprint + Wavetable + Expressive CC + Beat Slicer MCP tools
+    const bpRes = (await client.callTool({ name: 'get_genre_blueprint', arguments: { genre: 'rock_metal' } })) as {
+      content: Array<{ text: string }>;
+    };
+    console.log('7d. get_genre_blueprint ->', JSON.parse(bpRes.content[0].text).name);
+
+    await client.callTool({
+      name: 'set_expression_cc',
+      arguments: {
+        channelId: addedCh.id,
+        cc: 'sustain',
+        events: [
+          { beat: 0, value: 1 },
+          { beat: 4, value: 0 },
+        ],
+      },
+    });
+
+    const wtChRes = (await client.callTool({
+      name: 'add_channel',
+      arguments: { name: 'Verify Wavetable', type: 'wavetable', preset: 'Dubstep Monster Growl' },
+    })) as { content: Array<{ text: string }> };
+    const wtCh = JSON.parse(wtChRes.content[0].text);
+    const sampChRes = (await client.callTool({
+      name: 'add_channel',
+      arguments: { name: 'Verify Amen Slicer', type: 'sampler', sampleFile: 'amen_break_160bpm.wav' },
+    })) as { content: Array<{ text: string }> };
+    const sampCh = JSON.parse(sampChRes.content[0].text);
+    const sliceRes = (await client.callTool({
+      name: 'slice_audio_sample',
+      arguments: { channelId: sampCh.id, sliceCount: 16 },
+    })) as { content: Array<{ text: string }> };
+    console.log('7e. slice_audio_sample ->', JSON.parse(sliceRes.content[0].text).sliceCount, 'slices');
+
+    await client.callTool({ name: 'delete_channel', arguments: { channelId: wtCh.id } });
+    await client.callTool({ name: 'delete_channel', arguments: { channelId: sampCh.id } });
     await client.callTool({ name: 'delete_audio_clip', arguments: { clipId: addedClip.id } });
     await client.callTool({ name: 'delete_channel', arguments: { channelId: addedCh.id } });
     await new Promise((r) => setTimeout(r, 250));

@@ -8,6 +8,7 @@ import {
   FM_PRESETS,
   GM_INSTRUMENTS,
   SYNTH_PRESETS,
+  WAVETABLE_PRESETS,
 } from '../../shared/presets.js';
 import { generateId } from '../../shared/theory.js';
 import { Knob } from './Knob.js';
@@ -134,6 +135,9 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
     if (type === 'synth') {
       const key = presetName && SYNTH_PRESETS[presetName] ? presetName : 'SuperSaw Anthem';
       newCh.synth = { ...SYNTH_PRESETS[key] };
+    } else if (type === 'wavetable') {
+      const key = presetName && WAVETABLE_PRESETS[presetName] ? presetName : 'Dubstep Monster Growl';
+      newCh.wavetable = { ...WAVETABLE_PRESETS[key] };
     } else if (type === 'fm') {
       const key = presetName && FM_PRESETS[presetName] ? presetName : 'DX7 Electric Piano';
       newCh.fm = { ...FM_PRESETS[key] };
@@ -296,18 +300,34 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
                   </div>
                 </div>
                 <div className="border-t border-[#2d323c] pt-2">
+                  <div className="text-[9.5px] font-extrabold uppercase tracking-widest text-[#f472b6] px-1.5 pb-1">
+                    GravyWave — Serum-Style Wavetable Synth (EDM • Dubstep • Hyperpop)
+                  </div>
+                  <div className="grid grid-cols-2 gap-1">
+                    {[
+                      'Dubstep Monster Growl', 'Neurofunk Reese', 'Hyperpop Formant Lead', 'Future Bass Supersaw',
+                      'Acid 303 Squelch', 'Cyberpunk Brass Stab', 'Crystal Glass Pad', 'Riddim Metallic Bass',
+                      'Plucked Bell Arp', 'Ambient Evolving Drone', 'Lo-Fi Tape Keys', 'Digital Chiptune Pulse',
+                    ].map((p) => (
+                      <button key={p} onClick={() => addNewChannel('wavetable', p)} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8 hover:text-white truncate transition">
+                        {p}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="border-t border-[#2d323c] pt-2">
                   <div className="text-[9.5px] font-extrabold uppercase tracking-widest text-[#c084fc] px-1.5 pb-1">
-                    GravyFM • FPC Drums • DirectWave WAV Sampler
+                    GravyFM • FPC 12-Kit Drums • DirectWave WAV & Slicer
                   </div>
                   <div className="grid grid-cols-2 gap-1">
                     <button onClick={() => addNewChannel('fm', 'DX7 Electric Piano')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">DX7 E-Piano (FM)</button>
                     <button onClick={() => addNewChannel('fm', 'Lately House Bass')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Lately House Bass (FM)</button>
-                    <button onClick={() => addNewChannel('fm', 'Tubular Bells')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Tubular Bells (FM)</button>
-                    <button onClick={() => addNewChannel('fm', 'FM Clean Guitar')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">FM Clean Guitar</button>
                     <button onClick={() => addNewChannel('drums', 'trap')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Trap / 808 Drums</button>
-                    <button onClick={() => addNewChannel('drums', 'boomBap')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Boom-Bap Drums</button>
-                    <button onClick={() => addNewChannel('drums', 'house')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">House 909 Drums</button>
-                    <button onClick={() => addNewChannel('sampler', 'GravySampler (WAV)')} className="text-left px-2 py-1.5 rounded text-xs text-[#34efb0] hover:bg-white/8 font-bold">WAV Sample Player</button>
+                    <button onClick={() => addNewChannel('drums', 'rockMetal')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Rock / Metal Drums</button>
+                    <button onClick={() => addNewChannel('drums', 'jazzBrush')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Jazz Brush Drums</button>
+                    <button onClick={() => addNewChannel('drums', 'afrobeat')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Afrobeat Drums</button>
+                    <button onClick={() => addNewChannel('drums', 'cinematicTaiko')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Cinematic Taiko</button>
+                    <button onClick={() => addNewChannel('sampler', 'GravySampler (WAV)')} className="text-left px-2 py-1.5 rounded text-xs text-[#34efb0] hover:bg-white/8 font-bold">WAV Sampler / Slicer</button>
                   </div>
                 </div>
                 <div className="border-t border-[#2d323c] pt-2">
@@ -444,11 +464,13 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
                     <div className="text-xs font-bold text-[#f1f3f7] truncate">{ch.name}</div>
                     <div className="flex items-center gap-1.5 mt-0.5">
                       <span className="text-[8.5px] uppercase font-extrabold px-1 py-[1px] rounded bg-[#0e1014] border border-[#2d323c] text-[#9aa1b0] tracking-wider">
-                        {ch.type === 'soundfont' ? 'SF2' : ch.type === 'sampler' ? 'WAV' : ch.type}
+                        {ch.type === 'soundfont' ? 'SF2' : ch.type === 'sampler' ? 'WAV' : ch.type === 'wavetable' ? 'WT' : ch.type}
                       </span>
                       <span className="text-[10px] text-[#8c93a3] truncate">
                         {ch.type === 'synth'
                           ? ch.synth?.presetName
+                          : ch.type === 'wavetable'
+                          ? ch.wavetable?.presetName
                           : ch.type === 'fm'
                           ? ch.fm?.presetName
                           : ch.type === 'drums'

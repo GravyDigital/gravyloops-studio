@@ -622,6 +622,7 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
                   <option value="mixer_reverb">Reverb Wet Swell</option>
                   <option value="mixer_delay">Delay Throw Mix</option>
                   <option value="mixer_pan">Stereo Auto-Pan</option>
+                  <option value="bpm">Master Tempo Ramp (BPM)</option>
                 </select>
                 <button onClick={addAutomationClip} className="w-full py-1.5 rounded bg-[#c084fc] hover:bg-[#d2a3ff] text-black font-bold text-xs transition">
                   + Add to Timeline

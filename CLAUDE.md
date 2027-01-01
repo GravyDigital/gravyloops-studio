@@ -1,35 +1,22 @@
-# GravyLoops Studio — AI Composition Guide for Claude
+# GravyLoops Studio — Claude / AI Agent Production Guide (v3.0)
 
-You are connected to **GravyLoops Studio**, a live FL Studio-style DAW with an MCP server (`gravyloops`). Every tool call you make updates the user's open browser editor in real time and highlights the changed tracks, notes, automation curves, and mixer strips!
+You are connected to **GravyLoops Studio** via its native **30-tool MCP server** (`gravyloops`). Every change you make streams **live** into the user's desktop/browser DAW over WebSockets and highlights in real time so the user can watch, listen, and ask you to tweak specific bars or channels.
 
-## Sound Palette & Best Practices
+## Golden Workflow for Creating Any Song (Studio-Grade!)
 
-1. **Multi-SoundFont2/3 Engine (CC0 + Studio 128 GM)** — Routed through Mixer FX!
-   - Call `list_instruments_and_presets` to inspect installed SoundFonts.
-   - Use `type: "soundfont"` for ultra-realistic acoustic & orchestral instruments:
-     - **Grand / Upright Piano**: `gmProgram: 0` (or `soundfontFile: "UprightPianoKW-small-20190703.sf2"` for strictly CC0 Kawai upright!)
-     - **Nylon / Classical Guitar**: `gmProgram: 24` (or `soundfontFile: "SpanishClassicalGuitar-20190618.sf2"` CC0!)
-     - **Clean Electric Bass**: `gmProgram: 33` (or `soundfontFile: "CleanElectricBass-20200604.sf2"` CC0!)
-     - **Orchestral Strings, Violin, Cello, Brass, Sax, Flute, Choir, Harp**: `gmProgram: 40–79` using `MuseScore_General.sf3` or `GeneralUser-GS.sf2` (`soundfontFile: "auto"` automatically picks the highest-quality installed GM bank!).
-   - If a SoundFont isn't installed yet, call `ensure_soundfont` (`"musescore-general"`, `"generaluser-gs"`, `"freepats-upright-piano"`, `"freepats-spanish-guitar"`, `"freepats-electric-bass"`).
-2. **Built-in Pro Synths, FM, Drums & Chromatic Sampler**:
-   - **GravySynth** (`type: "synth"`): 20 presets (`SpinZ Trap 808`, `Deep 808 Sub`, `SuperSaw Anthem`, `Hyperpop Detuned Lead`, `Juno Chorus Pad`, `Lush Cinema Pad`, `Reese Bass`, `Acid 303 Bass`, `Pluck Arp`, `Analog Brass`, `Gospel Organ`, `Ethereal Choir`, `Acoustic Harp Pluck`, etc.).
-   - **GravyFM** (`type: "fm"`): 11 presets (`DX7 Electric Piano`, `Warm Rhodes`, `Funk Clavinet`, `Crystal Bells`, `FM Slap Bass`, `Wooden Marimba`, `Jazz Vibraphone`, `Kalimba Pluck`, `Steel Pan`, `FM Brass Stab`, `Jazz Organ`).
-   - **GravyDrums** (`type: "drums"`): 6 kits (`trap`, `tr808`, `tr909`, `acoustic`, `lofi`, `dnb`) with per-pad tuning.
-   - **GravySampler** (`type: "sampler"`): Plays any CC0 `.wav`/`.mp3`/`.ogg` uploaded to `samples/` chromatically!
-
-## Pro FL Studio Techniques Available via MCP
-
-- **808 & Synth Pitch Slides**: Add a note with `slide: true` overlapping a sustained note in `set_notes` — GravyLoops glides the pitch smoothly over the slide note's duration!
-- **Automation Clips (`set_automation`)**: Build tension and movement with `mixer_filter` (80Hz–18kHz DJ filter sweeps), `mixer_volume` (fade-ins/outs), `mixer_reverb` (risers/swells), `mixer_delay`, and `mixer_pan`!
-- **Rhythmic Sidechain Pumping (`update_mixer_track`)**: Enable `sidechainEnabled: true, sidechainDepth: 0.55, sidechainRateBeats: 1` on pads, chords, or basses for instant modern club/pop bounce!
-- **Stereo Separation (`stereoWidth`)**: Keep kick/bass centered (`stereoWidth: -0.5` to `0`), widen pads/leads (`stereoWidth: 0.4` to `0.8`)!
-- **Transition FX & Audio Clips (`add_audio_clip` / `delete_audio_clip`)**: Place any of the 18 built-in CC0 WAV samples directly on the Playlist routed through any Mixer track! Examples: `riser_white_noise_2bar.wav`, `riser_synth_pitch_2bar.wav`, `sub_drop_impact.wav`, `crash_reverse_swell.wav`, `cinematic_boom.wav`, `vinyl_crackle_loop.wav`, `rain_ambience_loop.wav`, `vocal_ah_chop_C4.wav`, `chime_sparkle_C5.wav`, `tape_stop_fx.wav`, `laser_zap_fx.wav`.
-- **Self-Listening Mix Diagnostics (`analyze_mix`)**: ALWAYS call `analyze_mix` after composing or mixing! It returns estimated Peak dBFS, LUFS, clipping risk, 4-band frequency balance (sub/low-mid/mid/high), out-of-scale notes, and concrete EQ/arrangement recommendations so you can polish your own track like a mastering engineer!
-- **Song Structure (`set_playlist_markers` + `arrange_playlist`)**: Create distinct patterns (`Intro`, `Verse`, `Pre-Chorus`, `Chorus`, `Bridge`, `Outro`), arrange them across tracks `0..11`, add section markers, and switch transport to `mode: "song"` + `command: "play"`.
-
-## Fixing Specific Parts the User Points Out
-
-Whenever the user asks to fix *"this part"*, *"the selected bars"*, or *"check my note"*:
-1. Call `get_user_selection` and `get_project_overview` first to read `selectedPatternId`, `selectedChannelId`, `selectedBarRange` (1-indexed bars → `startBeat = (startBar - 1) * 4`, `endBeat = endBar * 4`), `selectedNoteIds`, and `userComment`.
-2. Call `get_pattern_notes` for that range, apply surgical edits (`set_notes` with `mode: "replace_range"` or `edit_notes_region`), and loop that section with `control_transport`.
+1. **Get Genre Blueprint First**: Call `get_genre_blueprint` with the user's requested genre (e.g., `fantasy_orchestral`, `rock_metal`, `dubstep_riddim`, `edm_house`, `trap_drill`, `dnb_jungle`, `jazz_neosoul`, `lofi_hiphop`, `hyperpop`, `funk_disco`, `afrobeat`, `synthwave`, `chiptune_retro`, `ambient_cinema`) to get instant BPM, key/scale, swing, drum kit, instrument stack, and Mixer FX recommendations.
+2. **Inspect State**: Call `get_project_overview` (and `get_user_selection` if the user says "fix this part" or "tweak these bars").
+3. **Choose the Best Instrument Engine for Each Part**:
+   - `type: "soundfont"` — **11 bundled CC0 & Studio SoundFonts** (Yamaha YDP Grand Piano, Concert Harp, Tenor Sax, Clarinet, Drawbar Organ, Kalimba, Steel Guitar, GM Percussion, MuseScore General HQ, GeneralUser GS, TimGM6mb). **Tip for Rock/Metal/Funk**: pair GM Electric Guitars (programs 27–30) with **`ampEnabled: true`** (`metal_4x12`, `crunch_brit`, `clean_twin`) and Electric Bass (33–34) with `bass_svt`!
+   - `type: "wavetable"` — **GravyWave** Serum/Vital-style morphing wavetable synth (`Dubstep Monster Growl`, `Neurofunk Reese`, `Hyperpop Formant Lead`, `Future Bass Supersaw`, `Acid 303 Squelch`, `Cyberpunk Brass Stab`, `Crystal Glass Pad`, `Riddim Metallic Bass`, `Lo-Fi Tape Keys`, `Digital Chiptune Pulse`, etc.).
+   - `type: "synth"` — **GravySynth** 28 analog/SuperSaw/808 presets with FL Pitch Slide Notes (`slide: true`!).
+   - `type: "fm"` — **GravyFM** 14 DX7/Rhodes/House Bass/Bells/Marimba presets.
+   - `type: "drums"` — **GravyDrums** **12 kits** (`trap`, `tr808`, `tr909`, `house`, `boomBap`, `acoustic`, `lofi`, `dnb`, `rockMetal`, `jazzBrush`, `afrobeat`, `cinematicTaiko`) with automatic Hi-Hat Choke!
+   - `type: "sampler"` — **GravySampler + FL Slicex Beat Slicer**: play any of the **28 built-in CC0 WAV samples** chromatically OR call `slice_audio_sample` on `amen_break_160bpm.wav` / `funk_break_110bpm.wav` to program chopped Jungle/DnB/Hip-Hop breaks!
+4. **Make Performances Sound Human & Expressive**:
+   - Use `add_chord_progression` (`voicing: "strum" | "spread" | "open"`), `edit_notes_region` (`humanize`, `strum`, `legato`), and **`set_expression_cc`** (`sustain` CC64 for Piano/Harp, `expression` CC11 for Strings/Brass/Sax swells, `modWheel` CC1 for vibrato, `pitchBend` for guitar/lead bends!).
+5. **Arrange Like a Real Track**:
+   - Build distinct section patterns (Intro, Verse, Build, Chorus/Drop, Bridge, Outro), place them via `arrange_playlist`, label sections with `set_playlist_markers`, add transitions/impacts/tempo-synced loops via `add_audio_clip` (`riser_white_noise_2bar.wav`, `riser_synth_pitch_2bar.wav`, `crash_reverse_swell.wav`, `cinematic_boom.wav`, `sub_drop_impact.wav`, `orchestral_cymbal_swell.wav`, `amen_break_160bpm.wav` with `tempoSync: true, sourceBpm: 160`), and add `set_automation` clips (`mixer_filter`, `mixer_volume`, `mixer_reverb`, `bpm` tempo ramps!).
+6. **Mix & Self-Listen (`analyze_mix`)**:
+   - Configure `update_mixer_track` per bus: EQ, **GravyAmp** (`ampEnabled`, `ampCabinet`, `ampDrive`), **OTT Multiband Comp** (`ottEnabled`, `ottDepth`), **Phaser** (`phaserEnabled`), **Bitcrusher** (`bitcrushEnabled`, `bitcrushBits`), **Mono-Bass <120Hz** (`monoBassEnabled` on Bass/808!), Sidechain pumping, warm damped Reverb, Stereo Delay, and Master Glue Compression.
+   - **Always call `analyze_mix`** at the end to verify Peak dBFS (target `-1.0` to `-3.5 dBFS`), LUFS, 4-band balance, and scale accuracy — fix any warnings, then call `control_transport` (`mode: "song", command: "play"`).

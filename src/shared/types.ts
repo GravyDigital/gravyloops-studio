@@ -1,8 +1,36 @@
-export type InstrumentType = 'synth' | 'fm' | 'drums' | 'soundfont' | 'sampler';
+export type InstrumentType = 'synth' | 'wavetable' | 'fm' | 'drums' | 'soundfont' | 'sampler';
 
 export type OscWaveform = 'sine' | 'triangle' | 'sawtooth' | 'square' | 'supersaw';
+export type WavetableBankId =
+  | 'digital'
+  | 'growl'
+  | 'vocalFormant'
+  | 'acid'
+  | 'glass'
+  | 'reese'
+  | 'organHarmonic'
+  | 'cyberBrass';
 export type FilterType = 'lowpass' | 'highpass' | 'bandpass' | 'notch';
 export type LfoTarget = 'none' | 'pitch' | 'filter' | 'amp';
+
+export interface WavetableParams {
+  presetName: string;
+  bank: WavetableBankId;
+  position: number;       // 0 - 1 wavetable morph position
+  morphLfoRate: number;   // Hz 0.05 - 16
+  morphLfoDepth: number;  // 0 - 1
+  fmAmount: number;       // 0 - 1 sub/mod FM crunch
+  subGain: number;        // 0 - 1 (-1 octave sine/tri sub)
+  unisonVoices: number;   // 1, 3, 5, 7
+  unisonSpread: number;   // cents 0 - 60
+  filterType: FilterType;
+  filterCutoff: number;   // Hz 40 - 18000
+  filterResonance: number;// Q 0.5 - 20
+  filterEnvAmount: number;// Hz (-8000 to +12000)
+  filterEnv: AdsrEnvelope;
+  ampEnv: AdsrEnvelope;
+  drive: number;          // 0 - 1
+}
 
 export interface AdsrEnvelope {
   attack: number;  // seconds 0.001 - 4
@@ -52,7 +80,19 @@ export interface FmParams {
   detune: number;
 }
 
-export type DrumKitId = 'tr808' | 'tr909' | 'acoustic' | 'trap' | 'lofi' | 'dnb' | 'boomBap' | 'house';
+export type DrumKitId =
+  | 'tr808'
+  | 'tr909'
+  | 'acoustic'
+  | 'trap'
+  | 'lofi'
+  | 'dnb'
+  | 'boomBap'
+  | 'house'
+  | 'rockMetal'
+  | 'jazzBrush'
+  | 'afrobeat'
+  | 'cinematicTaiko';
 
 export interface DrumPadOverride {
   tune?: number;          // semitones -12..+12
@@ -81,6 +121,12 @@ export interface SoundFontParams {
   filterCutoff?: number;
 }
 
+export interface SamplerSlice {
+  midi: number;           // MIDI note mapped to this slice (e.g. 48..63)
+  start: number;          // 0 - 1 normalized start in buffer
+  end: number;            // 0 - 1 normalized end in buffer
+}
+
 export interface SamplerParams {
   sampleFile: string;     // filename in samples/ e.g. "kick_cc0.wav"
   sampleName: string;
@@ -93,6 +139,8 @@ export interface SamplerParams {
   filterCutoff: number;   // Hz 80 - 18000
   filterResonance: number;// Q 0.5 - 16
   ampEnv: AdsrEnvelope;
+  sliceMode?: boolean;    // Beat Slicer (Slicex) mode!
+  slices?: SamplerSlice[];
 }
 
 export interface Channel {
@@ -106,6 +154,7 @@ export interface Channel {
   mute: boolean;
   solo: boolean;
   synth?: SynthParams;
+  wavetable?: WavetableParams;
   fm?: FmParams;
   drums?: DrumParams;
   soundfont?: SoundFontParams;
@@ -123,12 +172,22 @@ export interface Note {
   finePitch?: number;     // cents (-100..+100)
 }
 
+export type MidiCcType = 'sustain' | 'expression' | 'modWheel' | 'pitchBend';
+
+export interface MidiCcEvent {
+  id: string;
+  cc: MidiCcType;
+  beat: number;
+  value: number;          // 0..1 for sustain/expression/modWheel; -1..+1 for pitchBend
+}
+
 export interface Pattern {
   id: string;
   name: string;
   color: string;
   lengthBeats: number;    // e.g. 16 = 4 bars in 4/4
   channelNotes: Record<string, Note[]>; // channelId -> Note[]
+  channelCC?: Record<string, MidiCcEvent[]>; // channelId -> expressive CC events
 }
 
 export interface PlaylistClip {
@@ -184,6 +243,8 @@ export interface AudioClip {
   offsetSec?: number;
   gain: number;           // 0..1.5
   pitchSemitones?: number;// -12..+12
+  tempoSync?: boolean;    // Match loop playbackRate to song BPM
+  sourceBpm?: number;     // Original BPM of loop (default 120)
   mixerTrackId: number;   // 0..16
   color: string;
 }
@@ -195,6 +256,8 @@ export interface PlaylistTrack {
   solo: boolean;
   color: string;
 }
+
+export type AmpCabinetType = 'clean_twin' | 'crunch_brit' | 'metal_4x12' | 'bass_svt';
 
 export interface MixerEffects {
   eqEnabled: boolean;
@@ -210,6 +273,18 @@ export interface MixerEffects {
   compRatio: number;      // 1 to 20
   driveEnabled: boolean;
   driveAmount: number;    // 0 - 1
+  // Pro v3.0 Creative & Guitar/EDM FX
+  ampEnabled: boolean;
+  ampDrive: number;       // 0 - 1 tube overdrive
+  ampCabinet: AmpCabinetType;
+  ottEnabled: boolean;    // Multiband OTT upward/downward punch
+  ottDepth: number;       // 0 - 1
+  bitcrushEnabled: boolean;
+  bitcrushBits: number;   // 3 - 16
+  phaserEnabled: boolean;
+  phaserRate: number;     // Hz 0.1 - 6
+  phaserDepth: number;    // 0 - 1
+  monoBassEnabled: boolean; // Mono below 120 Hz for clean club/sub mixes
   delayEnabled: boolean;
   delayBeats: number;     // e.g. 0.5, 0.75, 0.375
   delayFeedback: number;  // 0 - 0.85

@@ -1,5 +1,6 @@
-import type { AudioClip, AutomationClip, Channel, Note, Project, TransportState } from '../../shared/types.js';
+import type { AmpCabinetType, AudioClip, AutomationClip, Channel, MidiCcEvent, Note, Project, TransportState } from '../../shared/types.js';
 import { playSynthNote, getSoftClipCurve, type PitchSlideSpec } from './FluxSynth.js';
+import { playWavetableNote } from './GravyWave.js';
 import { playFmNote } from './FluxFM.js';
 import { playDrumHit } from './FluxDrums.js';
 import { getCachedSampleBuffer, loadSampleBuffer, playSamplerNote } from './GravySampler.js';
@@ -16,8 +17,23 @@ interface MixerStripNodes {
   drive: WaveShaperNode;
   driveDry: GainNode;
   driveWet: GainNode;
+  postDrive: GainNode;
+  // v3.0 Pro Creative & Amp FX (lazy-allocated for zero idle CPU!)
+  ampShaper: WaveShaperNode | null;
+  ampCab: ConvolverNode | null;
+  ampDry: GainNode | null;
+  ampWet: GainNode | null;
+  ampCabCached: AmpCabinetType;
+  bitcrush: WaveShaperNode | null;
+  bitcrushDry: GainNode | null;
+  bitcrushWet: GainNode | null;
+  bitcrushBitsCached: number;
   comp: DynamicsCompressorNode;
   fxSum: GainNode;
+  ottWet: GainNode | null;
+  phaserLfo: OscillatorNode | null;
+  phaserLfoGain: GainNode | null;
+  phaserWet: GainNode | null;
   delay: DelayNode | null;
   delayFeedback: GainNode | null;
   delayWet: GainNode | null;
@@ -29,9 +45,71 @@ interface MixerStripNodes {
   chorusWet: GainNode | null;
   sidechainGain: GainNode;
   panner: StereoPannerNode;
+  monoBassWet: GainNode | null;
+  monoBassDry: GainNode | null;
   volume: GainNode;
   analyser: AnalyserNode;
   meterData: Float32Array<ArrayBuffer>;
+}
+
+const tubeCurveCache = new Map<number, Float32Array<ArrayBuffer>>();
+function getTubeAmpCurve(drive: number): Float32Array<ArrayBuffer> {
+  const key = Math.round(drive * 20);
+  const existing = tubeCurveCache.get(key);
+  if (existing) return existing;
+  const n = 2048;
+  const curve = new Float32Array(new ArrayBuffer(n * 4));
+  const k = 2 + drive * 36;
+  for (let i = 0; i < n; i++) {
+    const x = (i * 2) / n - 1;
+    const pos = Math.tanh((x + 0.08) * k);
+    const neg = Math.tanh((x - 0.04) * (k * 0.85));
+    curve[i] = (x >= 0 ? pos : neg) * 0.72;
+  }
+  tubeCurveCache.set(key, curve);
+  return curve;
+}
+
+const bitcrushCurveCache = new Map<number, Float32Array<ArrayBuffer>>();
+function getBitcrushCurve(bits: number): Float32Array<ArrayBuffer> {
+  const b = Math.max(3, Math.min(16, Math.round(bits)));
+  const existing = bitcrushCurveCache.get(b);
+  if (existing) return existing;
+  const n = 2048;
+  const curve = new Float32Array(new ArrayBuffer(n * 4));
+  const steps = Math.pow(2, b - 1);
+  for (let i = 0; i < n; i++) {
+    const x = (i * 2) / n - 1;
+    curve[i] = Math.round(x * steps) / steps;
+  }
+  bitcrushCurveCache.set(b, curve);
+  return curve;
+}
+
+function createCabinetImpulse(ctx: BaseAudioContext, cabinet: AmpCabinetType): AudioBuffer {
+  const rate = ctx.sampleRate;
+  const len = Math.floor(rate * 0.032);
+  const buf = ctx.createBuffer(2, len, rate);
+  const fc = cabinet === 'metal_4x12' ? 3400 : cabinet === 'crunch_brit' ? 3900 : cabinet === 'bass_svt' ? 1450 : 4800;
+  const resHz = cabinet === 'metal_4x12' ? 115 : cabinet === 'bass_svt' ? 78 : 135;
+  const alpha = Math.min(0.9, (2 * Math.PI * fc) / (rate + 2 * Math.PI * fc));
+
+  for (let ch = 0; ch < 2; ch++) {
+    const d = buf.getChannelData(ch);
+    let lp1 = 0;
+    let lp2 = 0;
+    for (let i = 0; i < len; i++) {
+      const t = i / rate;
+      const env = Math.exp(-t * 145);
+      const impulse = i === 0 ? 1.0 : i === 7 + ch * 2 ? -0.35 : i === 19 ? 0.22 : (Math.random() * 2 - 1) * 0.14;
+      const cabRes = Math.sin(2 * Math.PI * resHz * t) * 0.16;
+      const raw = (impulse + cabRes) * env;
+      lp1 += alpha * (raw - lp1);
+      lp2 += alpha * (lp1 - lp2);
+      d[i] = lp2 * 1.85;
+    }
+  }
+  return buf;
 }
 
 interface ChannelBus {
@@ -172,6 +250,7 @@ export class AudioEngine {
   private lastStatsPush = 0;
   private smoothedPumpMs = 0;
   private activeAudioClipSources = new Set<AudioBufferSourceNode>();
+  private automatedBpm: number | null = null;
   private trackFreqBuffers = new Map<number, Uint8Array<ArrayBuffer>>();
 
   public setAudioStateCallback(cb: (state: AudioContextState) => void): void {
@@ -367,8 +446,22 @@ export class AudioEngine {
       drive,
       driveDry,
       driveWet,
+      postDrive,
+      ampShaper: null,
+      ampCab: null,
+      ampDry: null,
+      ampWet: null,
+      ampCabCached: 'crunch_brit',
+      bitcrush: null,
+      bitcrushDry: null,
+      bitcrushWet: null,
+      bitcrushBitsCached: 8,
       comp,
       fxSum,
+      ottWet: null,
+      phaserLfo: null,
+      phaserLfoGain: null,
+      phaserWet: null,
       delay: null,
       delayFeedback: null,
       delayWet: null,
@@ -380,6 +473,8 @@ export class AudioEngine {
       chorusWet: null,
       sidechainGain,
       panner,
+      monoBassWet: null,
+      monoBassDry: null,
       volume,
       analyser,
       meterData: new Float32Array(new ArrayBuffer(analyser.fftSize * 4)),
@@ -489,6 +584,161 @@ export class AudioEngine {
     strip.chorusWet = chorusWet;
   }
 
+  private ensureAmpRack(ctx: AudioContext, strip: MixerStripNodes, cabinet: AmpCabinetType): void {
+    if (strip.ampShaper) return;
+    const shaper = ctx.createWaveShaper();
+    shaper.curve = getTubeAmpCurve(0.55);
+    shaper.oversample = '2x';
+    const cab = ctx.createConvolver();
+    cab.buffer = createCabinetImpulse(ctx, cabinet);
+    const ampDry = ctx.createGain();
+    ampDry.gain.value = 1;
+    const ampWet = ctx.createGain();
+    ampWet.gain.value = 0;
+
+    strip.postDrive.connect(shaper);
+    shaper.connect(cab);
+    cab.connect(ampWet);
+    ampWet.connect(strip.comp);
+    strip.ampShaper = shaper;
+    strip.ampCab = cab;
+    strip.ampDry = ampDry;
+    strip.ampWet = ampWet;
+    strip.ampCabCached = cabinet;
+  }
+
+  private ensureBitcrusher(ctx: AudioContext, strip: MixerStripNodes, bits: number): void {
+    if (strip.bitcrush) return;
+    const bc = ctx.createWaveShaper();
+    bc.curve = getBitcrushCurve(bits);
+    const bcWet = ctx.createGain();
+    bcWet.gain.value = 0;
+    const bcDry = ctx.createGain();
+    bcDry.gain.value = 1;
+    strip.postDrive.connect(bc);
+    bc.connect(bcWet);
+    bcWet.connect(strip.comp);
+    strip.bitcrush = bc;
+    strip.bitcrushDry = bcDry;
+    strip.bitcrushWet = bcWet;
+    strip.bitcrushBitsCached = bits;
+  }
+
+  private ensureOttSend(ctx: AudioContext, strip: MixerStripNodes): void {
+    if (strip.ottWet) return;
+    const lowF = ctx.createBiquadFilter();
+    lowF.type = 'lowpass';
+    lowF.frequency.value = 220;
+    const midF = ctx.createBiquadFilter();
+    midF.type = 'bandpass';
+    midF.frequency.value = 1200;
+    midF.Q.value = 0.7;
+    const highF = ctx.createBiquadFilter();
+    highF.type = 'highpass';
+    highF.frequency.value = 3200;
+
+    const makeOttComp = (thresh: number, ratio: number, makeup: number) => {
+      const c = ctx.createDynamicsCompressor();
+      c.threshold.value = thresh;
+      c.knee.value = 6;
+      c.ratio.value = ratio;
+      c.attack.value = 0.004;
+      c.release.value = 0.065;
+      const g = ctx.createGain();
+      g.gain.value = makeup;
+      c.connect(g);
+      return { c, g };
+    };
+
+    const cLow = makeOttComp(-28, 8, 1.35);
+    const cMid = makeOttComp(-26, 7, 1.3);
+    const cHigh = makeOttComp(-30, 9, 1.45);
+    const ottWet = ctx.createGain();
+    ottWet.gain.value = 0;
+
+    strip.comp.connect(lowF);
+    lowF.connect(cLow.c);
+    cLow.g.connect(ottWet);
+
+    strip.comp.connect(midF);
+    midF.connect(cMid.c);
+    cMid.g.connect(ottWet);
+
+    strip.comp.connect(highF);
+    highF.connect(cHigh.c);
+    cHigh.g.connect(ottWet);
+
+    ottWet.connect(strip.fxSum);
+    strip.ottWet = ottWet;
+  }
+
+  private ensurePhaserSend(ctx: AudioContext, strip: MixerStripNodes): void {
+    if (strip.phaserWet) return;
+    const stages: BiquadFilterNode[] = [];
+    for (let i = 0; i < 4; i++) {
+      const ap = ctx.createBiquadFilter();
+      ap.type = 'allpass';
+      ap.frequency.value = 650 + i * 320;
+      ap.Q.value = 2.4;
+      stages.push(ap);
+    }
+    const lfo = ctx.createOscillator();
+    lfo.type = 'sine';
+    lfo.frequency.value = 0.8;
+    const lfoGain = ctx.createGain();
+    lfoGain.gain.value = 480;
+    lfo.connect(lfoGain);
+    for (const st of stages) lfoGain.connect(st.frequency);
+    lfo.start();
+
+    const phaserWet = ctx.createGain();
+    phaserWet.gain.value = 0;
+    strip.comp.connect(stages[0]);
+    stages[0].connect(stages[1]);
+    stages[1].connect(stages[2]);
+    stages[2].connect(stages[3]);
+    stages[3].connect(phaserWet);
+    phaserWet.connect(strip.fxSum);
+
+    strip.phaserLfo = lfo;
+    strip.phaserLfoGain = lfoGain;
+    strip.phaserWet = phaserWet;
+  }
+
+  private ensureMonoBass(ctx: AudioContext, strip: MixerStripNodes): void {
+    if (strip.monoBassWet) return;
+    const lowMono = ctx.createBiquadFilter();
+    lowMono.type = 'lowpass';
+    lowMono.frequency.value = 120;
+    lowMono.channelCount = 1;
+    lowMono.channelCountMode = 'explicit';
+    const highPass = ctx.createBiquadFilter();
+    highPass.type = 'highpass';
+    highPass.frequency.value = 120;
+
+    const monoWet = ctx.createGain();
+    monoWet.gain.value = 0;
+    const monoDry = ctx.createGain();
+    monoDry.gain.value = 1;
+
+    try {
+      strip.panner.disconnect(strip.volume);
+    } catch {
+      // ignore
+    }
+    strip.panner.connect(monoDry);
+    monoDry.connect(strip.volume);
+
+    strip.panner.connect(lowMono);
+    strip.panner.connect(highPass);
+    lowMono.connect(monoWet);
+    highPass.connect(monoWet);
+    monoWet.connect(strip.volume);
+
+    strip.monoBassDry = monoDry;
+    strip.monoBassWet = monoWet;
+  }
+
   public syncProject(project: Project): void {
     this.project = project;
     if (this.ctx) {
@@ -572,6 +822,54 @@ export class AudioEngine {
         strip.chorusWet.gain.setTargetAtTime(fx.chorusEnabled ? fx.chorusMix : 0, now, 0.02);
       }
 
+      if (fx.ampEnabled) {
+        const cab = fx.ampCabinet || 'crunch_brit';
+        this.ensureAmpRack(this.ctx, strip, cab);
+        if (strip.ampShaper && strip.ampCab && strip.ampWet) {
+          strip.ampShaper.curve = getTubeAmpCurve(fx.ampDrive ?? 0.55);
+          if (strip.ampCabCached !== cab) {
+            strip.ampCab.buffer = createCabinetImpulse(this.ctx, cab);
+            strip.ampCabCached = cab;
+          }
+          strip.ampWet.gain.setTargetAtTime(0.92, now, 0.02);
+          strip.driveDry.gain.setTargetAtTime(0.12, now, 0.02);
+        }
+      } else if (strip.ampWet) {
+        strip.ampWet.gain.setTargetAtTime(0, now, 0.02);
+      }
+
+      if (fx.bitcrushEnabled) {
+        const bits = Math.max(3, Math.min(16, Math.round(fx.bitcrushBits ?? 8)));
+        this.ensureBitcrusher(this.ctx, strip, bits);
+        if (strip.bitcrush && strip.bitcrushWet) {
+          if (strip.bitcrushBitsCached !== bits) {
+            strip.bitcrush.curve = getBitcrushCurve(bits);
+            strip.bitcrushBitsCached = bits;
+          }
+          strip.bitcrushWet.gain.setTargetAtTime(0.82, now, 0.02);
+        }
+      } else if (strip.bitcrushWet) {
+        strip.bitcrushWet.gain.setTargetAtTime(0, now, 0.02);
+      }
+
+      if (fx.ottEnabled) this.ensureOttSend(this.ctx, strip);
+      if (strip.ottWet) {
+        strip.ottWet.gain.setTargetAtTime(fx.ottEnabled ? Math.max(0.05, Math.min(1, fx.ottDepth ?? 0.5)) * 0.65 : 0, now, 0.02);
+      }
+
+      if (fx.phaserEnabled) this.ensurePhaserSend(this.ctx, strip);
+      if (strip.phaserWet && strip.phaserLfo && strip.phaserLfoGain) {
+        strip.phaserLfo.frequency.setTargetAtTime(Math.max(0.1, Math.min(6, fx.phaserRate ?? 0.8)), now, 0.03);
+        strip.phaserLfoGain.gain.setTargetAtTime(Math.max(40, (fx.phaserDepth ?? 0.5) * 900), now, 0.03);
+        strip.phaserWet.gain.setTargetAtTime(fx.phaserEnabled ? (fx.phaserDepth ?? 0.5) * 0.75 : 0, now, 0.02);
+      }
+
+      if (fx.monoBassEnabled) this.ensureMonoBass(this.ctx, strip);
+      if (strip.monoBassDry && strip.monoBassWet) {
+        strip.monoBassDry.gain.setTargetAtTime(fx.monoBassEnabled ? 0 : 1, now, 0.02);
+        strip.monoBassWet.gain.setTargetAtTime(fx.monoBassEnabled ? 1 : 0, now, 0.02);
+      }
+
       if (!fx.sidechainEnabled) {
         strip.sidechainGain.gain.setTargetAtTime(1, now, 0.02);
       }
@@ -634,6 +932,8 @@ export class AudioEngine {
       playDrumHit(ctx, dest, channel.drums, midi, startTime, velocity);
     } else if (channel.type === 'fm' && channel.fm) {
       playFmNote(ctx, dest, channel.fm, midi, startTime, durationSec, velocity, notePan);
+    } else if (channel.type === 'wavetable' && channel.wavetable) {
+      playWavetableNote(ctx, dest, channel.wavetable, midi, startTime, durationSec, velocity, notePan, slideTo);
     } else if (channel.type === 'synth' && channel.synth) {
       playSynthNote(ctx, dest, channel.synth, midi, startTime, durationSec, velocity, notePan, slideTo);
     } else if (channel.type === 'sampler' && channel.sampler) {
@@ -666,7 +966,8 @@ export class AudioEngine {
 
     const t0 = performance.now();
     const p = this.project;
-    const secPerBeat = 60 / p.bpm;
+    const effectiveBpm = this.automatedBpm ?? p.bpm;
+    const secPerBeat = 60 / Math.max(40, Math.min(240, effectiveBpm));
     const boundsNow = this.getLoopBounds();
     const STEP_BEATS = 0.0625;
     const LOOKAHEAD_SEC = 0.14;
@@ -795,13 +1096,22 @@ export class AudioEngine {
       strip.sidechainGain.gain.setTargetAtTime(curve, winStartTime, 0.012);
     }
 
-    if (this.transport.mode !== 'song' || !project.automationClips?.length || !this.ctx) return;
+    if (this.transport.mode !== 'song' || !project.automationClips?.length || !this.ctx) {
+      this.automatedBpm = null;
+      return;
+    }
+    let foundBpmAuto: number | null = null;
     for (const clip of project.automationClips) {
       const track = project.playlistTracks[clip.trackIndex];
       if (track?.mute) continue;
       const val = evaluateAutomationClip(clip, winStart);
       if (val === null) continue;
       const norm = Math.max(0, Math.min(1, val));
+
+      if (clip.targetType === 'bpm') {
+        foundBpmAuto = 40 + norm * 200;
+        continue;
+      }
 
       const trackId = Number(clip.targetId);
       const strip = Number.isFinite(trackId) ? this.strips.get(trackId) : undefined;
@@ -822,6 +1132,7 @@ export class AudioEngine {
         strip.djFilter.frequency.setTargetAtTime(freq, winStartTime, 0.02);
       }
     }
+    this.automatedBpm = foundBpmAuto;
   }
 
   private scheduleWindow(
@@ -863,11 +1174,30 @@ export class AudioEngine {
       this.fireChannelNote(ctx, ch, n.midi, t, durSec, n.velocity, n.pan ?? 0, slideTo);
     };
 
+    const scheduleCcEvents = (ch: Channel, ccList: MidiCcEvent[] | undefined, beatShift: number, clipEndBeat?: number) => {
+      if (!ccList || ccList.length === 0) return;
+      for (const ev of ccList) {
+        const absBeat = beatShift + ev.beat;
+        if (clipEndBeat !== undefined && absBeat >= clipEndBeat - 0.0001) continue;
+        if (absBeat >= winStart - 0.0001 && absBeat < winEnd - 0.0001) {
+          const t = winStartTime + (absBeat - winStart) * secPerBeat;
+          const delayMs = Math.max(0, (t - ctx.currentTime) * 1000);
+          if (ch.type === 'soundfont' && ch.soundfont) {
+            this.soundfont.sendExpressionCC(ch.id, ch.soundfont, ch.mixerTrackId, ev.cc, ev.value, delayMs);
+          } else if (ev.cc === 'expression') {
+            const bus = this.channelBuses.get(ch.id);
+            if (bus) bus.gain.gain.setTargetAtTime(ch.volume * Math.max(0.05, ev.value), t, 0.025);
+          }
+        }
+      }
+    };
+
     if (this.transport.mode === 'pattern') {
       const pat = project.patterns.find((p) => p.id === project.activePatternId) || project.patterns[0];
       if (!pat) return;
       for (const ch of project.channels) {
         if (!isAudible(ch)) continue;
+        scheduleCcEvents(ch, pat.channelCC?.[ch.id], 0);
         const notes = pat.channelNotes[ch.id];
         if (!notes) continue;
         for (const n of notes) {
@@ -902,6 +1232,11 @@ export class AudioEngine {
 
       for (const ch of project.channels) {
         if (!isAudible(ch)) continue;
+        const firstLoopCc = Math.max(0, Math.floor((winStart - clip.startBeat) / patLen));
+        const lastLoopCc = Math.floor((winEnd - clip.startBeat) / patLen);
+        for (let l = firstLoopCc; l <= lastLoopCc; l++) {
+          scheduleCcEvents(ch, pat.channelCC?.[ch.id], clip.startBeat + l * patLen, clipEnd);
+        }
         const notes = pat.channelNotes[ch.id];
         if (!notes) continue;
         for (const n of notes) {
@@ -956,8 +1291,15 @@ export class AudioEngine {
 
     const src = ctx.createBufferSource();
     src.buffer = buf;
-    if (clip.pitchSemitones) {
-      src.playbackRate.setValueAtTime(Math.pow(2, clip.pitchSemitones / 12), startTime);
+    const pitchMult = clip.pitchSemitones ? Math.pow(2, clip.pitchSemitones / 12) : 1;
+    const tempoMult =
+      clip.tempoSync && clip.sourceBpm && this.project
+        ? Math.max(0.25, Math.min(4, (this.automatedBpm ?? this.project.bpm) / clip.sourceBpm))
+        : 1;
+    const finalRate = Math.max(0.1, Math.min(4, pitchMult * tempoMult));
+    src.playbackRate.setValueAtTime(finalRate, startTime);
+    if (clip.tempoSync && maxDurSec > buf.duration / finalRate) {
+      src.loop = true;
     }
     const g = ctx.createGain();
     g.gain.setValueAtTime(Math.max(0.01, Math.min(1.5, clip.gain ?? 0.85)), startTime);
@@ -965,8 +1307,9 @@ export class AudioEngine {
     g.connect(strip.input);
 
     const offset = Math.max(0, clip.offsetSec || 0);
-    const playDur = Math.max(0.05, Math.min(maxDurSec, buf.duration - offset));
-    src.start(startTime, offset, playDur);
+    const playDur = src.loop ? maxDurSec : Math.max(0.05, Math.min(maxDurSec, (buf.duration - offset) / finalRate));
+    src.start(startTime, offset);
+    src.stop(startTime + playDur);
     this.activeAudioClipSources.add(src);
     src.onended = () => {
       this.activeAudioClipSources.delete(src);
@@ -1026,6 +1369,70 @@ export class AudioEngine {
     }
 
     return encodeStereoPcmToWav(leftChunks, rightChunks, ctx.sampleRate);
+  }
+
+  public async bounceStemsToWavs(mode: 'pattern' | 'song'): Promise<Array<{ name: string; blob: Blob }>> {
+    this.unlockSync();
+    if (!this.project || !this.masterLimiter) throw new Error('Audio engine not initialized');
+
+    const usedTrackIds = new Set<number>();
+    for (const ch of this.project.channels) {
+      if (!ch.mute && ch.mixerTrackId > 0) usedTrackIds.add(ch.mixerTrackId);
+    }
+    for (const ac of this.project.audioClips || []) {
+      if (ac.mixerTrackId > 0) usedTrackIds.add(ac.mixerTrackId);
+    }
+    const trackIds = Array.from(usedTrackIds).sort((a, b) => a - b);
+    if (trackIds.length === 0) return [{ name: 'master', blob: await this.bounceLiveMixToWav(mode) }];
+
+    const origSolos = this.project.mixer.map((m) => ({ id: m.id, solo: m.solo }));
+    const results: Array<{ name: string; blob: Blob }> = [];
+
+    try {
+      for (const tid of trackIds) {
+        const track = this.project.mixer.find((m) => m.id === tid);
+        const safeName = (track?.name || `insert_${tid}`).replace(/[^a-zA-Z0-9_-]+/g, '_').toLowerCase();
+        this.project = {
+          ...this.project,
+          mixer: this.project.mixer.map((m) => ({ ...m, solo: m.id === tid })),
+        };
+        this.applyMixerSettings(this.project);
+        const blob = await this.bounceLiveMixToWav(mode);
+        results.push({ name: `${String(tid).padStart(2, '0')}_${safeName}`, blob });
+      }
+    } finally {
+      if (this.project) {
+        this.project = {
+          ...this.project,
+          mixer: this.project.mixer.map((m) => ({
+            ...m,
+            solo: origSolos.find((o) => o.id === m.id)?.solo ?? false,
+          })),
+        };
+        this.applyMixerSettings(this.project);
+      }
+    }
+
+    return results;
+  }
+
+  public getMasterLoudness(): { lufs: number; peakDb: number } {
+    const master = this.strips.get(0);
+    if (!master) return { lufs: -60, peakDb: -60 };
+    master.analyser.getFloatTimeDomainData(master.meterData);
+    let sumSq = 0;
+    let peak = 0;
+    const data = master.meterData;
+    for (let i = 0; i < data.length; i++) {
+      const v = data[i];
+      sumSq += v * v;
+      const a = Math.abs(v);
+      if (a > peak) peak = a;
+    }
+    const rms = Math.sqrt(sumSq / Math.max(1, data.length));
+    const lufs = rms > 0.0001 ? Math.max(-60, Number((20 * Math.log10(rms) - 0.691).toFixed(1))) : -60;
+    const peakDb = peak > 0.0001 ? Math.max(-60, Number((20 * Math.log10(peak)).toFixed(1))) : -60;
+    return { lufs, peakDb };
   }
 
   public getTrackFrequencyData(mixerTrackId: number): Uint8Array {

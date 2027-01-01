@@ -8,6 +8,8 @@ import type {
   DrumParams,
   FmParams,
   InstrumentType,
+  MidiCcEvent,
+  MidiCcType,
   MixerEffects,
   Note,
   Pattern,
@@ -18,6 +20,7 @@ import type {
   ScaleName,
   SoundFontParams,
   SynthParams,
+  WavetableParams,
 } from '../shared/types.js';
 import {
   CHANNEL_COLORS,
@@ -27,7 +30,9 @@ import {
   FM_PRESETS,
   GM_INSTRUMENTS,
   SYNTH_PRESETS,
+  WAVETABLE_PRESETS,
 } from '../shared/presets.js';
+import { GENRE_BLUEPRINTS } from '../shared/genreBlueprints.js';
 import {
   buildChordNotes,
   type ChordVoicing,
@@ -98,6 +103,8 @@ export function getProjectOverview() {
       preset:
         c.type === 'synth'
           ? c.synth?.presetName
+          : c.type === 'wavetable'
+          ? c.wavetable?.presetName
           : c.type === 'fm'
           ? c.fm?.presetName
           : c.type === 'drums'
@@ -154,6 +161,11 @@ export function getProjectOverview() {
           m.effects.filterEnabled ? `Filter(${Math.round(m.effects.filterCutoff)}Hz)` : null,
           m.effects.compEnabled ? 'Comp' : null,
           m.effects.driveEnabled ? 'Drive' : null,
+          m.effects.ampEnabled ? `Amp(${m.effects.ampCabinet})` : null,
+          m.effects.ottEnabled ? 'OTT' : null,
+          m.effects.bitcrushEnabled ? `Crush(${m.effects.bitcrushBits}b)` : null,
+          m.effects.phaserEnabled ? 'Phaser' : null,
+          m.effects.monoBassEnabled ? 'MonoBass' : null,
           m.effects.delayEnabled ? 'Delay' : null,
           m.effects.reverbEnabled ? 'Reverb' : null,
           m.effects.chorusEnabled ? 'Chorus' : null,
@@ -315,6 +327,11 @@ export function addChannel(
       (params.preset && Object.keys(SYNTH_PRESETS).find((k) => k.toLowerCase() === params.preset!.toLowerCase())) ||
       'Warm Analog Keys';
     channel.synth = { ...SYNTH_PRESETS[presetKey] };
+  } else if (params.type === 'wavetable') {
+    const presetKey =
+      (params.preset && Object.keys(WAVETABLE_PRESETS).find((k) => k.toLowerCase() === params.preset!.toLowerCase())) ||
+      'Dubstep Monster Growl';
+    channel.wavetable = { ...WAVETABLE_PRESETS[presetKey] };
   } else if (params.type === 'fm') {
     const presetKey =
       (params.preset && Object.keys(FM_PRESETS).find((k) => k.toLowerCase() === params.preset!.toLowerCase())) ||
@@ -383,6 +400,7 @@ export function updateChannel(
     mixerTrackId?: number;
     preset?: string;
     synth?: Partial<SynthParams>;
+    wavetable?: Partial<WavetableParams>;
     fm?: Partial<FmParams>;
     drums?: Partial<DrumParams>;
     soundfont?: Partial<SoundFontParams>;
@@ -405,6 +423,9 @@ export function updateChannel(
     if (ch.type === 'synth') {
       const k = Object.keys(SYNTH_PRESETS).find((p) => p.toLowerCase() === patch.preset!.toLowerCase());
       if (k) ch.synth = { ...SYNTH_PRESETS[k] };
+    } else if (ch.type === 'wavetable') {
+      const k = Object.keys(WAVETABLE_PRESETS).find((p) => p.toLowerCase() === patch.preset!.toLowerCase());
+      if (k) ch.wavetable = { ...WAVETABLE_PRESETS[k] };
     } else if (ch.type === 'fm') {
       const k = Object.keys(FM_PRESETS).find((p) => p.toLowerCase() === patch.preset!.toLowerCase());
       if (k) ch.fm = { ...FM_PRESETS[k] };
@@ -420,6 +441,7 @@ export function updateChannel(
   }
 
   if (patch.synth && ch.synth) ch.synth = { ...ch.synth, ...patch.synth };
+  if (patch.wavetable && ch.wavetable) ch.wavetable = { ...ch.wavetable, ...patch.wavetable };
   if (patch.fm && ch.fm) ch.fm = { ...ch.fm, ...patch.fm };
   if (patch.drums && ch.drums) ch.drums = { ...ch.drums, ...patch.drums };
   if (patch.sampler && ch.sampler) ch.sampler = { ...ch.sampler, ...patch.sampler };
@@ -1058,6 +1080,8 @@ export function addAudioClip(
     durationBeats?: number;
     gain?: number;
     pitchSemitones?: number;
+    tempoSync?: boolean;
+    sourceBpm?: number;
     mixerTrackId?: number;
     color?: string;
   },
@@ -1073,6 +1097,8 @@ export function addAudioClip(
     durationBeats: Math.max(0.5, params.durationBeats ?? 8),
     gain: Math.max(0.05, Math.min(1.5, params.gain ?? 0.85)),
     pitchSemitones: params.pitchSemitones ?? 0,
+    tempoSync: params.tempoSync,
+    sourceBpm: params.sourceBpm,
     mixerTrackId: Math.max(0, Math.min(16, params.mixerTrackId ?? 11)),
     color: params.color || '#38bdf8',
   };
@@ -1101,4 +1127,102 @@ export function deleteAudioClip(clipId: string, source = 'AI Agent') {
 
 export function getMixAnalysis(startBeat?: number, endBeat?: number) {
   return analyzeProjectMix(store.project, startBeat, endBeat);
+}
+
+export function setExpressionCC(
+  params: {
+    patternId?: string;
+    channelId: string;
+    cc: MidiCcType;
+    events: Array<{ beat: number; value: number }>;
+    replace?: boolean;
+  },
+  source = 'AI Agent'
+) {
+  const next = cloneProject();
+  const pat = findPattern(next, params.patternId);
+  const ch = findChannel(next, params.channelId);
+  if (!pat.channelCC) pat.channelCC = {};
+  const existing = pat.channelCC[ch.id] || [];
+  const kept = params.replace !== false ? existing.filter((e) => e.cc !== params.cc) : existing;
+  const created: MidiCcEvent[] = params.events.map((ev) => ({
+    id: generateId('cc'),
+    cc: params.cc,
+    beat: Math.max(0, Number(ev.beat)),
+    value: params.cc === 'pitchBend' ? Math.max(-1, Math.min(1, ev.value)) : Math.max(0, Math.min(1, ev.value)),
+  }));
+  pat.channelCC[ch.id] = [...kept, ...created].sort((a, b) => a.beat - b.beat);
+
+  store.commitProject(next, {
+    source,
+    action: 'set_expression_cc',
+    summary: `Wrote ${created.length} ${params.cc} CC events to "${ch.name}" in "${pat.name}"`,
+    highlight: { patternId: pat.id, channelId: ch.id },
+  });
+  return { patternId: pat.id, channelId: ch.id, cc: params.cc, eventCount: created.length };
+}
+
+export function sliceAudioSample(
+  params: {
+    channelId: string;
+    sampleFile?: string;
+    sliceCount?: number;
+    startMidi?: number;
+  },
+  source = 'AI Agent'
+) {
+  const next = cloneProject();
+  const ch = findChannel(next, params.channelId);
+  if (ch.type !== 'sampler') {
+    throw new Error(`Channel "${ch.name}" is type "${ch.type}" — Beat Slicer requires a "sampler" channel.`);
+  }
+  const file = params.sampleFile || ch.sampler?.sampleFile || 'amen_break_160bpm.wav';
+  const count = Math.max(2, Math.min(32, Math.round(params.sliceCount ?? 16)));
+  const startMidi = Math.max(24, Math.min(84, Math.round(params.startMidi ?? 48)));
+  const slices = Array.from({ length: count }, (_, i) => ({
+    midi: startMidi + i,
+    start: Number((i / count).toFixed(4)),
+    end: Number(((i + 1) / count).toFixed(4)),
+  }));
+  ch.sampler = {
+    ...(ch.sampler || createDefaultSamplerParams(file, file)),
+    sampleFile: file,
+    sampleName: file,
+    sliceMode: true,
+    slices,
+  };
+
+  store.commitProject(next, {
+    source,
+    action: 'slice_audio_sample',
+    summary: `Sliced "${file}" into ${count} beats on "${ch.name}" (MIDI ${startMidi}–${startMidi + count - 1})`,
+    highlight: { channelId: ch.id },
+  });
+  return { channelId: ch.id, sampleFile: file, sliceCount: count, midiRange: [startMidi, startMidi + count - 1] };
+}
+
+export function getGenreBlueprint(genre?: string) {
+  if (!genre || genre.toLowerCase() === 'list') {
+    return {
+      availableGenres: Object.values(GENRE_BLUEPRINTS).map((g) => ({
+        id: g.id,
+        name: g.name,
+        recommendedBpm: g.recommendedBpm,
+        key: `${g.recommendedKey} ${g.recommendedScale}`,
+      })),
+    };
+  }
+  const q = genre.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const exact = GENRE_BLUEPRINTS[genre.toLowerCase()];
+  if (exact) return exact;
+  const fuzzy = Object.values(GENRE_BLUEPRINTS).find(
+    (g) =>
+      g.id.replace(/[^a-z0-9]/g, '').includes(q) ||
+      g.name.toLowerCase().replace(/[^a-z0-9]/g, '').includes(q)
+  );
+  if (fuzzy) return fuzzy;
+  return {
+    error: `Unknown genre "${genre}".`,
+    availableGenres: Object.keys(GENRE_BLUEPRINTS),
+  };
 }

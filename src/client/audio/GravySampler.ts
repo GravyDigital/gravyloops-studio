@@ -104,10 +104,17 @@ export function playSamplerNote(
   const src = ctx.createBufferSource();
   src.buffer = activeBuf;
 
-  const baseRate = Math.pow(2, (midi - (params.rootMidi ?? 60) + (params.tune || 0)) / 12);
+  // Beat Slicer (Slicex) mode: map MIDI keys directly to independent audio slices at unity pitch!
+  const matchedSlice = params.sliceMode && params.slices?.length
+    ? params.slices.find((s) => s.midi === midi) || params.slices[Math.abs(midi - 48) % params.slices.length]
+    : null;
+
+  const baseRate = matchedSlice
+    ? Math.pow(2, (params.tune || 0) / 12)
+    : Math.pow(2, (midi - (params.rootMidi ?? 60) + (params.tune || 0)) / 12);
   src.playbackRate.setValueAtTime(Math.max(0.05, Math.min(8, baseRate)), now);
 
-  if (slideTo) {
+  if (slideTo && !matchedSlice) {
     const targetRate = Math.pow(2, (slideTo.targetMidi - (params.rootMidi ?? 60) + (params.tune || 0)) / 12);
     const sStart = Math.max(now, slideTo.slideStartTime);
     const sEnd = Math.max(sStart + 0.015, slideTo.slideEndTime);
@@ -115,8 +122,10 @@ export function playSamplerNote(
     src.playbackRate.exponentialRampToValueAtTime(Math.max(0.05, Math.min(8, targetRate)), sEnd);
   }
 
-  const trimStartSec = Math.max(0, Math.min(0.95, params.trimStart || 0)) * activeBuf.duration;
-  const trimEndSec = Math.max(trimStartSec + 0.02, Math.min(1, params.trimEnd || 1) * activeBuf.duration);
+  const trimStartNorm = matchedSlice ? matchedSlice.start : params.trimStart || 0;
+  const trimEndNorm = matchedSlice ? matchedSlice.end : params.trimEnd || 1;
+  const trimStartSec = Math.max(0, Math.min(0.95, trimStartNorm)) * activeBuf.duration;
+  const trimEndSec = Math.max(trimStartSec + 0.02, Math.min(1, trimEndNorm) * activeBuf.duration);
 
   if (params.loop) {
     src.loop = true;

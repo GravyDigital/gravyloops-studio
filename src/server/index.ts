@@ -223,6 +223,31 @@ app.get('/api/analyze-mix', (req, res) => {
   }
 });
 
+// Expressive MIDI CC, Beat Slicer & AI Genre Blueprints
+app.post('/api/expression-cc', (req, res) => {
+  try {
+    res.json(ops.setExpressionCC(req.body, getSource(req)));
+  } catch (e) {
+    res.status(400).json({ error: e instanceof Error ? e.message : String(e) });
+  }
+});
+
+app.post('/api/sampler/slice', (req, res) => {
+  try {
+    res.json(ops.sliceAudioSample(req.body, getSource(req)));
+  } catch (e) {
+    res.status(400).json({ error: e instanceof Error ? e.message : String(e) });
+  }
+});
+
+app.get('/api/genre-blueprint', (req, res) => {
+  try {
+    res.json(ops.getGenreBlueprint(req.query.genre ? String(req.query.genre) : undefined));
+  } catch (e) {
+    res.status(400).json({ error: e instanceof Error ? e.message : String(e) });
+  }
+});
+
 // Mixer
 app.patch('/api/mixer/:trackId', (req, res) => {
   try {

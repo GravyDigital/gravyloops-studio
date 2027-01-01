@@ -41,7 +41,7 @@ export const ConnectClaudeModal: React.FC<ConnectClaudeModalProps> = ({ onClose 
             <div>
               <h2 className="text-sm font-extrabold text-white">Connect Claude to GravyLoops Studio</h2>
               <p className="text-[11px] text-[#8c93a3]">
-                27 live MCP tools — compose songs, add audio clips, automate filters & analyze mix live
+                30 live MCP tools — compose any genre, wavetables, amp rigs, expressive CC, beat slicing & mix diagnostics
               </p>
             </div>
           </div>

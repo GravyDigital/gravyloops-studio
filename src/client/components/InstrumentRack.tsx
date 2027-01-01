@@ -15,6 +15,8 @@ import type {
   Project,
   SamplerParams,
   SynthParams,
+  WavetableBankId,
+  WavetableParams,
 } from '../../shared/types.js';
 import {
   DRUM_KIT_PRESETS,
@@ -23,10 +25,12 @@ import {
   GM_FAMILIES,
   GM_INSTRUMENTS,
   SYNTH_PRESETS,
+  WAVETABLE_PRESETS,
 } from '../../shared/presets.js';
 import { midiToNoteName } from '../../shared/theory.js';
 import { Knob } from './Knob.js';
 import { audioEngine } from '../audio/AudioEngine.js';
+import { computeWavetablePreviewPoints } from '../audio/GravyWave.js';
 
 interface InstrumentRackProps {
   project: Project;
@@ -81,6 +85,11 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
   const patchSynth = (patch: Partial<SynthParams>) => {
     if (!channel.synth) return;
     patchChannel({ synth: { ...channel.synth, ...patch } });
+  };
+
+  const patchWavetable = (patch: Partial<WavetableParams>) => {
+    if (!channel.wavetable) return;
+    patchChannel({ wavetable: { ...channel.wavetable, ...patch } });
   };
 
   const patchFm = (patch: Partial<FmParams>) => {
@@ -280,6 +289,102 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
           </div>
         )}
 
+        {channel.type === 'wavetable' && channel.wavetable && (
+          <div className="max-w-5xl mx-auto space-y-3.5">
+            <div className="daw-panel rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#f472b6] to-[#a855f7]" />
+              <div className="pl-2">
+                <div className="text-xs font-extrabold text-[#f472b6] uppercase tracking-[0.12em]">
+                  GravyWave — Serum / Vital-Style Morphing Wavetable Synth
+                </div>
+                <div className="text-[11px] text-[#8c93a3] mt-0.5">
+                  8 Harmonic Wavetable Banks • Real-Time LFO Morph • FM Crunch • 7-Voice Unison • FL Slides
+                </div>
+              </div>
+              <select
+                value={channel.wavetable.presetName}
+                onChange={(e) => {
+                  const preset = WAVETABLE_PRESETS[e.target.value];
+                  if (preset) patchChannel({ wavetable: { ...preset } });
+                }}
+                className="daw-select px-3 py-1.5 text-xs font-bold"
+              >
+                {Object.keys(WAVETABLE_PRESETS).map((name) => (
+                  <option key={name} value={name}>Preset: {name}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              <HardwareModule title="Wavetable Oscillator & Morph">
+                <div className="flex items-center justify-between mb-2">
+                  <select
+                    value={channel.wavetable.bank}
+                    onChange={(e) => patchWavetable({ bank: e.target.value as WavetableBankId })}
+                    className="daw-select px-2 py-0.5 text-xs font-bold"
+                  >
+                    {(['digital', 'growl', 'vocalFormant', 'acid', 'glass', 'reese', 'organHarmonic', 'cyberBrass'] as WavetableBankId[]).map((b) => (
+                      <option key={b} value={b}>{b}</option>
+                    ))}
+                  </select>
+                  <span className="text-[10px] lcd-font text-[#f472b6]">POS {Math.round(channel.wavetable.position * 100)}%</span>
+                </div>
+                <WavetablePreviewSvg bank={channel.wavetable.bank} pos={channel.wavetable.position} />
+                <div className="flex justify-around mt-2.5">
+                  <Knob label="Pos" value={channel.wavetable.position} min={0} max={1} defaultValue={0.5} color="#f472b6" displayValue={`${Math.round(channel.wavetable.position * 100)}%`} onChange={(position) => patchWavetable({ position })} />
+                  <Knob label="LFO Hz" value={channel.wavetable.morphLfoRate} min={0.05} max={12} defaultValue={1.5} color="#c084fc" displayValue={`${channel.wavetable.morphLfoRate.toFixed(1)}Hz`} onChange={(morphLfoRate) => patchWavetable({ morphLfoRate })} />
+                  <Knob label="Morph" value={channel.wavetable.morphLfoDepth} min={0} max={1} defaultValue={0.4} color="#c084fc" displayValue={`${Math.round(channel.wavetable.morphLfoDepth * 100)}%`} onChange={(morphLfoDepth) => patchWavetable({ morphLfoDepth })} />
+                </div>
+              </HardwareModule>
+
+              <HardwareModule title="FM Crunch, Sub & Unison">
+                <div className="flex justify-around mt-3">
+                  <Knob label="FM" value={channel.wavetable.fmAmount} min={0} max={1} defaultValue={0.15} color="#fb7185" displayValue={`${Math.round(channel.wavetable.fmAmount * 100)}%`} onChange={(fmAmount) => patchWavetable({ fmAmount })} />
+                  <Knob label="Sub" value={channel.wavetable.subGain} min={0} max={1} defaultValue={0.3} color="#38bdf8" displayValue={`${Math.round(channel.wavetable.subGain * 100)}%`} onChange={(subGain) => patchWavetable({ subGain })} />
+                  <Knob label="Voices" value={channel.wavetable.unisonVoices} min={1} max={7} defaultValue={3} displayValue={`${Math.round(channel.wavetable.unisonVoices)}`} onChange={(v) => patchWavetable({ unisonVoices: Math.round(v) })} />
+                  <Knob label="Spread" value={channel.wavetable.unisonSpread} min={0} max={60} defaultValue={22} displayValue={`${Math.round(channel.wavetable.unisonSpread)}ct`} onChange={(unisonSpread) => patchWavetable({ unisonSpread })} />
+                </div>
+              </HardwareModule>
+
+              <HardwareModule title="Resonant Filter & Drive">
+                <div className="flex items-center justify-between mb-2">
+                  <select value={channel.wavetable.filterType} onChange={(e) => patchWavetable({ filterType: e.target.value as FilterType })} className="daw-select px-2 py-0.5 text-xs">
+                    {['lowpass', 'highpass', 'bandpass', 'notch'].map((t) => <option key={t} value={t}>{t}</option>)}
+                  </select>
+                  <span className="text-[10.5px] lcd-font lcd-mint font-bold">{Math.round(channel.wavetable.filterCutoff)} Hz</span>
+                </div>
+                <FilterCurveSvg cutoff={channel.wavetable.filterCutoff} resonance={channel.wavetable.filterResonance} type={channel.wavetable.filterType} />
+                <div className="flex justify-around mt-2.5">
+                  <Knob label="Cutoff" value={channel.wavetable.filterCutoff} min={60} max={16000} defaultValue={1200} color="#2ee6a6" displayValue={`${Math.round(channel.wavetable.filterCutoff)}`} onChange={(filterCutoff) => patchWavetable({ filterCutoff })} />
+                  <Knob label="Res" value={channel.wavetable.filterResonance} min={0.5} max={18} defaultValue={2.5} color="#2ee6a6" displayValue={channel.wavetable.filterResonance.toFixed(1)} onChange={(filterResonance) => patchWavetable({ filterResonance })} />
+                  <Knob label="Env" value={channel.wavetable.filterEnvAmount} min={-4000} max={10000} defaultValue={2500} bipolar color="#38bdf8" displayValue={`${Math.round(channel.wavetable.filterEnvAmount)}`} onChange={(filterEnvAmount) => patchWavetable({ filterEnvAmount })} />
+                  <Knob label="Drive" value={channel.wavetable.drive} min={0} max={1} defaultValue={0.3} color="#fb7185" displayValue={`${Math.round(channel.wavetable.drive * 100)}%`} onChange={(drive) => patchWavetable({ drive })} />
+                </div>
+              </HardwareModule>
+
+              <HardwareModule title="Amp Envelope">
+                <AdsrCurveSvg env={channel.wavetable.ampEnv} color="#f472b6" />
+                <div className="flex justify-around mt-2.5">
+                  <Knob label="Atk" value={channel.wavetable.ampEnv.attack} min={0.002} max={2.5} defaultValue={0.01} color="#f472b6" displayValue={`${channel.wavetable.ampEnv.attack.toFixed(2)}s`} onChange={(attack) => patchWavetable({ ampEnv: { ...channel.wavetable!.ampEnv, attack } })} />
+                  <Knob label="Dec" value={channel.wavetable.ampEnv.decay} min={0.01} max={3} defaultValue={0.3} color="#f472b6" displayValue={`${channel.wavetable.ampEnv.decay.toFixed(2)}s`} onChange={(decay) => patchWavetable({ ampEnv: { ...channel.wavetable!.ampEnv, decay } })} />
+                  <Knob label="Sus" value={channel.wavetable.ampEnv.sustain} min={0} max={1} defaultValue={0.8} color="#f472b6" displayValue={`${Math.round(channel.wavetable.ampEnv.sustain * 100)}%`} onChange={(sustain) => patchWavetable({ ampEnv: { ...channel.wavetable!.ampEnv, sustain } })} />
+                  <Knob label="Rel" value={channel.wavetable.ampEnv.release} min={0.02} max={3.5} defaultValue={0.25} color="#f472b6" displayValue={`${channel.wavetable.ampEnv.release.toFixed(2)}s`} onChange={(release) => patchWavetable({ ampEnv: { ...channel.wavetable!.ampEnv, release } })} />
+                </div>
+              </HardwareModule>
+
+              <HardwareModule title="Filter Envelope">
+                <AdsrCurveSvg env={channel.wavetable.filterEnv} color="#2ee6a6" />
+                <div className="flex justify-around mt-2.5">
+                  <Knob label="Atk" value={channel.wavetable.filterEnv.attack} min={0.002} max={2.5} defaultValue={0.02} color="#2ee6a6" displayValue={`${channel.wavetable.filterEnv.attack.toFixed(2)}s`} onChange={(attack) => patchWavetable({ filterEnv: { ...channel.wavetable!.filterEnv, attack } })} />
+                  <Knob label="Dec" value={channel.wavetable.filterEnv.decay} min={0.01} max={3} defaultValue={0.3} color="#2ee6a6" displayValue={`${channel.wavetable.filterEnv.decay.toFixed(2)}s`} onChange={(decay) => patchWavetable({ filterEnv: { ...channel.wavetable!.filterEnv, decay } })} />
+                  <Knob label="Sus" value={channel.wavetable.filterEnv.sustain} min={0} max={1} defaultValue={0.4} color="#2ee6a6" displayValue={`${Math.round(channel.wavetable.filterEnv.sustain * 100)}%`} onChange={(sustain) => patchWavetable({ filterEnv: { ...channel.wavetable!.filterEnv, sustain } })} />
+                  <Knob label="Rel" value={channel.wavetable.filterEnv.release} min={0.02} max={3.5} defaultValue={0.25} color="#2ee6a6" displayValue={`${channel.wavetable.filterEnv.release.toFixed(2)}s`} onChange={(release) => patchWavetable({ filterEnv: { ...channel.wavetable!.filterEnv, release } })} />
+                </div>
+              </HardwareModule>
+            </div>
+          </div>
+        )}
+
         {channel.type === 'fm' && channel.fm && (
           <div className="max-w-4xl mx-auto space-y-4">
             <div className="daw-panel rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 relative overflow-hidden">
@@ -337,7 +442,7 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
                 <div className="text-[11px] text-[#8c93a3] mt-0.5">Click any MPC pad to audition and tune individually</div>
               </div>
               <div className="flex flex-wrap gap-1 daw-well p-1 rounded-lg">
-                {(['trap', 'tr808', 'tr909', 'house', 'boomBap', 'acoustic', 'lofi', 'dnb'] as DrumKitId[]).map((kit) => (
+                {(['trap', 'tr808', 'tr909', 'house', 'boomBap', 'acoustic', 'lofi', 'dnb', 'rockMetal', 'jazzBrush', 'afrobeat', 'cinematicTaiko'] as DrumKitId[]).map((kit) => (
                   <button
                     key={kit}
                     onClick={() => patchChannel({ drums: { ...DRUM_KIT_PRESETS[kit], padOverrides: channel.drums?.padOverrides } })}
@@ -441,13 +546,27 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
                   <Knob label="Start" value={channel.sampler.trimStart} min={0} max={0.9} defaultValue={0} color="#38bdf8" displayValue={`${Math.round(channel.sampler.trimStart * 100)}%`} onChange={(trimStart) => patchSampler({ trimStart })} />
                   <Knob label="End" value={channel.sampler.trimEnd} min={0.1} max={1} defaultValue={1} color="#38bdf8" displayValue={`${Math.round(channel.sampler.trimEnd * 100)}%`} onChange={(trimEnd) => patchSampler({ trimEnd })} />
                 </div>
-                <div className="flex items-center justify-center gap-4 pt-1">
+                <div className="flex items-center justify-center flex-wrap gap-3 pt-1">
                   <label className="flex items-center gap-1.5 text-xs text-[#cfd4de] cursor-pointer">
-                    <input type="checkbox" checked={channel.sampler.loop} onChange={(e) => patchSampler({ loop: e.target.checked })} className="accent-[#2ee6a6]" /> Loop Region
+                    <input type="checkbox" checked={channel.sampler.loop} onChange={(e) => patchSampler({ loop: e.target.checked })} className="accent-[#2ee6a6]" /> Loop
                   </label>
                   <label className="flex items-center gap-1.5 text-xs text-[#cfd4de] cursor-pointer">
-                    <input type="checkbox" checked={channel.sampler.reverse} onChange={(e) => patchSampler({ reverse: e.target.checked })} className="accent-[#ff9830]" /> Reverse Audio
+                    <input type="checkbox" checked={channel.sampler.reverse} onChange={(e) => patchSampler({ reverse: e.target.checked })} className="accent-[#ff9830]" /> Reverse
                   </label>
+                  <button
+                    onClick={() => {
+                      const slices = Array.from({ length: 16 }, (_, i) => ({ midi: 48 + i, start: i / 16, end: (i + 1) / 16 }));
+                      patchSampler({ sliceMode: !channel.sampler!.sliceMode, slices });
+                    }}
+                    className={`px-2 py-1 rounded text-[10px] font-extrabold border transition ${
+                      channel.sampler.sliceMode
+                        ? 'bg-[#2ee6a6]/20 border-[#2ee6a6] text-[#34efb0]'
+                        : 'daw-btn text-[#cfd4de]'
+                    }`}
+                    title="Auto-slice WAV breakbeat into 16 playable MIDI keys (C3–D#4)"
+                  >
+                    {channel.sampler.sliceMode ? `Slicex ON (${channel.sampler.slices?.length || 16} chops)` : 'Auto-Slice 16 (Slicex)'}
+                  </button>
                 </div>
               </HardwareModule>
 
@@ -643,6 +762,21 @@ const FilterCurveSvg: React.FC<{ cutoff: number; resonance: number; type: Filter
       <line x1={0} y1={23} x2={w} y2={23} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
       <path d={`${path} L ${w} ${h} L 0 ${h} Z`} fill="#2ee6a6" fillOpacity={0.14} />
       <path d={path} fill="none" stroke="#2ee6a6" strokeWidth={2} />
+    </svg>
+  );
+};
+
+const WavetablePreviewSvg: React.FC<{ bank: WavetableBankId; pos: number }> = ({ bank, pos }) => {
+  const w = 220;
+  const h = 46;
+  const pts = computeWavetablePreviewPoints(bank, pos, 88);
+  const path = pts
+    .map((v, i) => `${i === 0 ? 'M' : 'L'} ${((i / (pts.length - 1)) * w).toFixed(1)} ${(h / 2 - v * (h * 0.4)).toFixed(1)}`)
+    .join(' ');
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-11 daw-well rounded-md">
+      <line x1={0} y1={h / 2} x2={w} y2={h / 2} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
+      <path d={path} fill="none" stroke="#f472b6" strokeWidth={2} strokeLinejoin="round" />
     </svg>
   );
 };

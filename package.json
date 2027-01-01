@@ -1,7 +1,7 @@
 {
   "name": "gravyloops-studio",
-  "version": "2.1.0",
-  "description": "GravyLoops Studio — AI-controllable FL Studio DAW with realistic synths, CC0 SoundFonts, sampler, automation clips, Electron desktop shell, and 27 MCP tools for Claude",
+  "version": "3.0.0",
+  "description": "GravyLoops Studio v3.0 — AI-controllable FL Studio DAW with GravyWave Wavetable Synth, GravyAmp Guitar/Bass Rig, OTT/Phaser/Bitcrusher/MonoBass, CC0 SoundFonts, Beat Slicer, Expressive MIDI CC, Electron Desktop App, and 30 MCP tools for Claude",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
