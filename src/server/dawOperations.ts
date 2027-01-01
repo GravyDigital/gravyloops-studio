@@ -11,6 +11,7 @@ import type {
   MidiCcEvent,
   MidiCcType,
   MixerEffects,
+  ModelerParams,
   Note,
   Pattern,
   PlaylistClip,
@@ -33,6 +34,7 @@ import {
   WAVETABLE_PRESETS,
 } from '../shared/presets.js';
 import { GENRE_BLUEPRINTS } from '../shared/genreBlueprints.js';
+import { LEARNED_INSTRUMENT_MODELS, LEARNED_MODEL_BY_ID } from '../shared/learnedInstruments.js';
 import {
   buildChordNotes,
   type ChordVoicing,
@@ -105,6 +107,8 @@ export function getProjectOverview() {
           ? c.synth?.presetName
           : c.type === 'wavetable'
           ? c.wavetable?.presetName
+          : c.type === 'modeler'
+          ? `${c.modeler?.presetName}${c.modeler?.morphModelId && (c.modeler?.morphAmount || 0) > 0.01 ? ` ↔ ${LEARNED_MODEL_BY_ID[c.modeler.morphModelId]?.name || c.modeler.morphModelId}` : ''}`
           : c.type === 'fm'
           ? c.fm?.presetName
           : c.type === 'drums'
@@ -332,6 +336,24 @@ export function addChannel(
       (params.preset && Object.keys(WAVETABLE_PRESETS).find((k) => k.toLowerCase() === params.preset!.toLowerCase())) ||
       'Dubstep Monster Growl';
     channel.wavetable = { ...WAVETABLE_PRESETS[presetKey] };
+  } else if (params.type === 'modeler') {
+    const q = (params.preset || 'grand_piano').toLowerCase();
+    const matched =
+      LEARNED_MODEL_BY_ID[q] ||
+      LEARNED_INSTRUMENT_MODELS.find((m) => m.id.toLowerCase().includes(q) || m.name.toLowerCase().includes(q)) ||
+      LEARNED_INSTRUMENT_MODELS[0];
+    channel.modeler = {
+      modelId: matched.id,
+      presetName: matched.name,
+      morphModelId: '',
+      morphAmount: 0,
+      brightness: 0.62,
+      bodyResonance: 0.72,
+      attackTransient: 0.65,
+      vibratoScale: 1.0,
+      releaseScale: 1.0,
+      detuneSpread: 1.0,
+    };
   } else if (params.type === 'fm') {
     const presetKey =
       (params.preset && Object.keys(FM_PRESETS).find((k) => k.toLowerCase() === params.preset!.toLowerCase())) ||
@@ -401,6 +423,7 @@ export function updateChannel(
     preset?: string;
     synth?: Partial<SynthParams>;
     wavetable?: Partial<WavetableParams>;
+    modeler?: Partial<ModelerParams>;
     fm?: Partial<FmParams>;
     drums?: Partial<DrumParams>;
     soundfont?: Partial<SoundFontParams>;
@@ -426,6 +449,13 @@ export function updateChannel(
     } else if (ch.type === 'wavetable') {
       const k = Object.keys(WAVETABLE_PRESETS).find((p) => p.toLowerCase() === patch.preset!.toLowerCase());
       if (k) ch.wavetable = { ...WAVETABLE_PRESETS[k] };
+    } else if (ch.type === 'modeler') {
+      const q = patch.preset.toLowerCase();
+      const m = LEARNED_MODEL_BY_ID[q] || LEARNED_INSTRUMENT_MODELS.find((x) => x.id.includes(q) || x.name.toLowerCase().includes(q));
+      if (m && ch.modeler) {
+        ch.modeler.modelId = m.id;
+        ch.modeler.presetName = m.name;
+      }
     } else if (ch.type === 'fm') {
       const k = Object.keys(FM_PRESETS).find((p) => p.toLowerCase() === patch.preset!.toLowerCase());
       if (k) ch.fm = { ...FM_PRESETS[k] };
@@ -442,6 +472,7 @@ export function updateChannel(
 
   if (patch.synth && ch.synth) ch.synth = { ...ch.synth, ...patch.synth };
   if (patch.wavetable && ch.wavetable) ch.wavetable = { ...ch.wavetable, ...patch.wavetable };
+  if (patch.modeler && ch.modeler) ch.modeler = { ...ch.modeler, ...patch.modeler };
   if (patch.fm && ch.fm) ch.fm = { ...ch.fm, ...patch.fm };
   if (patch.drums && ch.drums) ch.drums = { ...ch.drums, ...patch.drums };
   if (patch.sampler && ch.sampler) ch.sampler = { ...ch.sampler, ...patch.sampler };

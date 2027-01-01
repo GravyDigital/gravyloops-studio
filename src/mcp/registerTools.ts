@@ -9,6 +9,7 @@ import {
   WAVETABLE_PRESETS,
 } from '../shared/presets.js';
 import { GENRE_BLUEPRINTS } from '../shared/genreBlueprints.js';
+import { LEARNED_INSTRUMENT_MODELS } from '../shared/learnedInstruments.js';
 import { CC0_SOUNDFONT_CATALOG } from '../shared/cc0Catalog.js';
 
 export interface McpDawBackend {
@@ -111,10 +112,14 @@ export function createGravyMcpServer(backend: McpDawBackend): McpServer {
         );
         const synthList = Object.keys(SYNTH_PRESETS).filter((k) => !q || k.toLowerCase().includes(q));
         const wtList = Object.keys(WAVETABLE_PRESETS).filter((k) => !q || k.toLowerCase().includes(q));
+        const modelerList = LEARNED_INSTRUMENT_MODELS.filter(
+          (m) => !q || m.id.includes(q) || m.name.toLowerCase().includes(q) || m.category.includes(q)
+        ).map((m) => ({ id: m.id, name: m.name, category: m.category }));
         const fmList = Object.keys(FM_PRESETS).filter((k) => !q || k.toLowerCase().includes(q));
         return ok({
           synthPresets: synthList,
           wavetablePresets: wtList,
+          neuralModelerInstruments: modelerList,
           fmPresets: fmList,
           drumKits: Object.keys(DRUM_KIT_PRESETS),
           genreBlueprints: Object.keys(GENRE_BLUEPRINTS),
@@ -189,14 +194,14 @@ export function createGravyMcpServer(backend: McpDawBackend): McpServer {
 
   server.tool(
     'add_channel',
-    'Add a new instrument channel: "synth" (GravySynth analog/SuperSaw/808), "wavetable" (GravyWave Serum-style morphing wavetables for Dubstep/Neuro/Hyperpop/EDM), "fm" (GravyFM), "drums" (GravyDrums 12 kits with hi-hat choke), "soundfont" (Multi-SF2 CC0/GM real sampled instruments routed through Mixer FX!), or "sampler" (chromatic CC0 WAV player + Beat Slicer).',
+    'Add a new instrument channel: "modeler" (GravyModeler ZERO-SOUNDPACK GPU-trained Neural DDSP acoustic instruments: grand_piano, concert_harp, steel_guitar, nylon_guitar, tenor_sax, clarinet, solo_violin, solo_cello, string_ensemble, choir_aahs, french_horn, trumpet_brass, concert_flute, electric_bass, acoustic_bass, electric_guitar_clean, electric_guitar_rock, drawbar_organ, kalimba, rhodes_ep, vibraphone, marimba, accordion, sitar_world, timpani — with real-time morphing!), "synth", "wavetable", "fm", "drums", "soundfont", or "sampler".',
     {
       name: z.string(),
-      type: z.enum(['synth', 'wavetable', 'fm', 'drums', 'soundfont', 'sampler']),
+      type: z.enum(['synth', 'wavetable', 'modeler', 'fm', 'drums', 'soundfont', 'sampler']),
       preset: z.string().optional(),
       gmProgram: z.number().int().min(0).max(127).optional(),
       gmBank: z.number().int().min(0).max(128).optional(),
-      soundfontFile: z.string().optional().describe('Specific .sf2/.sf3 filename (e.g. "YDP-GrandPiano-20160804.sf2", "MuseScore_General.sf3") or "auto"'),
+      soundfontFile: z.string().optional().describe('Specific .sf2/.sf3 filename or "auto"'),
       sampleFile: z.string().optional().describe('For type="sampler": filename in samples/'),
       drumKit: z
         .enum(['tr808', 'tr909', 'acoustic', 'trap', 'lofi', 'dnb', 'boomBap', 'house', 'rockMetal', 'jazzBrush', 'afrobeat', 'cinematicTaiko'])
@@ -217,7 +222,7 @@ export function createGravyMcpServer(backend: McpDawBackend): McpServer {
 
   server.tool(
     'update_channel',
-    'Live-edit a channel: switch preset, tweak synth/wavetable/FM/drums/soundfont/sampler parameters, volume, pan, mute, solo, or mixer routing.',
+    'Live-edit a channel: switch preset, tweak synth/wavetable/modeler (including morphModelId & morphAmount!)/FM/drums/soundfont/sampler parameters, volume, pan, mute, solo, or mixer routing.',
     {
       channelId: z.string(),
       name: z.string().optional(),
@@ -229,6 +234,7 @@ export function createGravyMcpServer(backend: McpDawBackend): McpServer {
       preset: z.string().optional(),
       synth: z.record(z.unknown()).optional(),
       wavetable: z.record(z.unknown()).optional(),
+      modeler: z.record(z.unknown()).optional(),
       fm: z.record(z.unknown()).optional(),
       drums: z.record(z.unknown()).optional(),
       soundfont: z.record(z.unknown()).optional(),

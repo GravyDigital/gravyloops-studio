@@ -2,6 +2,8 @@ node_modules/
 dist/
 dist-electron/
 release/
+release-lite/
+ddsp_dataset.json
 projects/current.flux.json
 projects/current.gravy.json
 *.log

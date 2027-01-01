@@ -11,6 +11,7 @@ import type {
   InstalledSample,
   InstalledSoundFont,
   LfoTarget,
+  ModelerParams,
   OscWaveform,
   Project,
   SamplerParams,
@@ -31,6 +32,8 @@ import { midiToNoteName } from '../../shared/theory.js';
 import { Knob } from './Knob.js';
 import { audioEngine } from '../audio/AudioEngine.js';
 import { computeWavetablePreviewPoints } from '../audio/GravyWave.js';
+import { inferNeuralHarmonicsPreview } from '../audio/GravyModeler.js';
+import { LEARNED_INSTRUMENT_MODELS, LEARNED_MODEL_BY_ID } from '../../shared/learnedInstruments.js';
 
 interface InstrumentRackProps {
   project: Project;
@@ -90,6 +93,11 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
   const patchWavetable = (patch: Partial<WavetableParams>) => {
     if (!channel.wavetable) return;
     patchChannel({ wavetable: { ...channel.wavetable, ...patch } });
+  };
+
+  const patchModeler = (patch: Partial<ModelerParams>) => {
+    if (!channel.modeler) return;
+    patchChannel({ modeler: { ...channel.modeler, ...patch } });
   };
 
   const patchFm = (patch: Partial<FmParams>) => {
@@ -379,6 +387,80 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
                   <Knob label="Dec" value={channel.wavetable.filterEnv.decay} min={0.01} max={3} defaultValue={0.3} color="#2ee6a6" displayValue={`${channel.wavetable.filterEnv.decay.toFixed(2)}s`} onChange={(decay) => patchWavetable({ filterEnv: { ...channel.wavetable!.filterEnv, decay } })} />
                   <Knob label="Sus" value={channel.wavetable.filterEnv.sustain} min={0} max={1} defaultValue={0.4} color="#2ee6a6" displayValue={`${Math.round(channel.wavetable.filterEnv.sustain * 100)}%`} onChange={(sustain) => patchWavetable({ filterEnv: { ...channel.wavetable!.filterEnv, sustain } })} />
                   <Knob label="Rel" value={channel.wavetable.filterEnv.release} min={0.02} max={3.5} defaultValue={0.25} color="#2ee6a6" displayValue={`${channel.wavetable.filterEnv.release.toFixed(2)}s`} onChange={(release) => patchWavetable({ filterEnv: { ...channel.wavetable!.filterEnv, release } })} />
+                </div>
+              </HardwareModule>
+            </div>
+          </div>
+        )}
+
+        {channel.type === 'modeler' && channel.modeler && (
+          <div className="max-w-5xl mx-auto space-y-3.5">
+            <div className="daw-panel rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#34efb0] to-[#38bdf8]" />
+              <div className="pl-2">
+                <div className="text-xs font-extrabold text-[#34efb0] uppercase tracking-[0.12em]">
+                  GravyModeler — Neural DDSP + Physical Acoustic Synthesizer (Zero Sound Packs!)
+                </div>
+                <div className="text-[11px] text-[#8c93a3] mt-0.5">
+                  Trained on NVIDIA RTX 5080 from CC0 SoundFonts • 26 Acoustic Models (~120 KB total!) • Live Neural Morphing
+                </div>
+              </div>
+              <select
+                value={channel.modeler.modelId}
+                onChange={(e) => {
+                  const m = LEARNED_MODEL_BY_ID[e.target.value];
+                  if (m) patchModeler({ modelId: m.id, presetName: m.name });
+                }}
+                className="daw-select px-3 py-1.5 text-xs font-bold"
+              >
+                {LEARNED_INSTRUMENT_MODELS.map((m) => (
+                  <option key={m.id} value={m.id}>{m.name} [{m.category.toUpperCase()}]</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              <HardwareModule title="Neural 32-Harmonic DNA Spectrum">
+                <NeuralSpectrumSvg
+                  modelId={channel.modeler.modelId}
+                  morphModelId={channel.modeler.morphModelId}
+                  morphAmount={channel.modeler.morphAmount}
+                />
+                <div className="mt-2.5 flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#7b8291]">Morph With</span>
+                  <select
+                    value={channel.modeler.morphModelId || ''}
+                    onChange={(e) => patchModeler({ morphModelId: e.target.value, morphAmount: e.target.value ? Math.max(0.35, channel.modeler!.morphAmount) : 0 })}
+                    className="daw-select px-2 py-1 text-[11px] flex-1"
+                  >
+                    <option value="">None (Pure Model)</option>
+                    {LEARNED_INSTRUMENT_MODELS.map((m) => (
+                      <option key={m.id} value={m.id}>{m.name}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="flex justify-around mt-2.5">
+                  <Knob label="Morph" value={channel.modeler.morphAmount} min={0} max={1} defaultValue={0} color="#34efb0" displayValue={`${Math.round(channel.modeler.morphAmount * 100)}%`} onChange={(morphAmount) => patchModeler({ morphAmount })} />
+                  <Knob label="Bright" value={channel.modeler.brightness} min={0.05} max={1} defaultValue={0.62} color="#38bdf8" displayValue={`${Math.round(channel.modeler.brightness * 100)}%`} onChange={(brightness) => patchModeler({ brightness })} />
+                </div>
+              </HardwareModule>
+
+              <HardwareModule title="Physical Body & Articulation">
+                <div className="flex justify-around mt-4">
+                  <Knob label="Body" value={channel.modeler.bodyResonance} min={0} max={1.5} defaultValue={0.72} color="#ffa23a" displayValue={`${Math.round(channel.modeler.bodyResonance * 100)}%`} onChange={(bodyResonance) => patchModeler({ bodyResonance })} />
+                  <Knob label="Attack" value={channel.modeler.attackTransient} min={0} max={1.5} defaultValue={0.65} color="#ff6b4a" displayValue={`${Math.round(channel.modeler.attackTransient * 100)}%`} onChange={(attackTransient) => patchModeler({ attackTransient })} />
+                  <Knob label="Spread" value={channel.modeler.detuneSpread} min={0} max={2} defaultValue={1} color="#c084fc" displayValue={`${channel.modeler.detuneSpread.toFixed(1)}x`} onChange={(detuneSpread) => patchModeler({ detuneSpread })} />
+                </div>
+              </HardwareModule>
+
+              <HardwareModule title="Expression, Vibrato & Tail">
+                <div className="flex justify-around mt-4">
+                  <Knob label="Vibrato" value={channel.modeler.vibratoScale} min={0} max={2} defaultValue={1} color="#f472b6" displayValue={`${channel.modeler.vibratoScale.toFixed(1)}x`} onChange={(vibratoScale) => patchModeler({ vibratoScale })} />
+                  <Knob label="Release" value={channel.modeler.releaseScale} min={0.2} max={2.5} defaultValue={1} color="#2ee6a6" displayValue={`${channel.modeler.releaseScale.toFixed(1)}x`} onChange={(releaseScale) => patchModeler({ releaseScale })} />
+                </div>
+                <div className="mt-4 daw-well rounded px-2.5 py-1.5 text-[10px] text-[#8c93a3] flex items-center justify-between">
+                  <span>Excitation: <strong className="text-[#e4e7ec] uppercase">{LEARNED_MODEL_BY_ID[channel.modeler.modelId]?.excitation}</strong></span>
+                  <span className="lcd-font text-[#34efb0]">MAE {LEARNED_MODEL_BY_ID[channel.modeler.modelId]?.harmonicMae}</span>
                 </div>
               </HardwareModule>
             </div>
@@ -777,6 +859,36 @@ const WavetablePreviewSvg: React.FC<{ bank: WavetableBankId; pos: number }> = ({
     <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-11 daw-well rounded-md">
       <line x1={0} y1={h / 2} x2={w} y2={h / 2} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
       <path d={path} fill="none" stroke="#f472b6" strokeWidth={2} strokeLinejoin="round" />
+    </svg>
+  );
+};
+
+const NeuralSpectrumSvg: React.FC<{ modelId: string; morphModelId?: string; morphAmount: number }> = ({
+  modelId,
+  morphModelId,
+  morphAmount,
+}) => {
+  const w = 220;
+  const h = 48;
+  const bars = inferNeuralHarmonicsPreview(modelId, morphModelId, morphAmount, 60, 0.08);
+  const bw = w / bars.length;
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-12 daw-well rounded-md">
+      {bars.map((v, i) => {
+        const bh = Math.max(2, v * (h - 6));
+        return (
+          <rect
+            key={i}
+            x={i * bw + 1}
+            y={h - bh - 2}
+            width={Math.max(2, bw - 2)}
+            height={bh}
+            rx={1}
+            fill={i < 4 ? '#34efb0' : i < 12 ? '#38bdf8' : '#c084fc'}
+            fillOpacity={0.85}
+          />
+        );
+      })}
     </svg>
   );
 };

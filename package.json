@@ -1,6 +1,6 @@
 {
   "name": "gravyloops-studio",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "GravyLoops Studio v3.0 — AI-controllable FL Studio DAW with GravyWave Wavetable Synth, GravyAmp Guitar/Bass Rig, OTT/Phaser/Bitcrusher/MonoBass, CC0 SoundFonts, Beat Slicer, Expressive MIDI CC, Electron Desktop App, and 30 MCP tools for Claude",
   "type": "module",
   "main": "electron/main.cjs",
@@ -13,6 +13,8 @@
     "build:electron-server": "esbuild src/server/index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-electron/server.mjs",
     "desktop": "npm run build && npm run build:electron-server && electron .",
     "desktop:package": "npm run build && npm run build:electron-server && electron-builder --win --x64",
+    "desktop:package:lite": "npm run build && npm run build:electron-server && electron-builder --win --x64 --config electron-builder-lite.json",
+    "train:ddsp-extract": "tsx src/server/trainInstrumentDNA.ts ddsp_dataset.json",
     "preview": "vite preview",
     "download-soundfont": "tsx src/server/downloadDefaultSoundFont.ts",
     "verify": "tsx src/server/verify.ts"

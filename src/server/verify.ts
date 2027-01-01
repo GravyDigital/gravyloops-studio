@@ -167,6 +167,11 @@ async function main() {
       arguments: { name: 'Verify Wavetable', type: 'wavetable', preset: 'Dubstep Monster Growl' },
     })) as { content: Array<{ text: string }> };
     const wtCh = JSON.parse(wtChRes.content[0].text);
+    const nnChRes = (await client.callTool({
+      name: 'add_channel',
+      arguments: { name: 'Verify Neural Piano', type: 'modeler', preset: 'grand_piano' },
+    })) as { content: Array<{ text: string }> };
+    const nnCh = JSON.parse(nnChRes.content[0].text);
     const sampChRes = (await client.callTool({
       name: 'add_channel',
       arguments: { name: 'Verify Amen Slicer', type: 'sampler', sampleFile: 'amen_break_160bpm.wav' },
@@ -179,6 +184,7 @@ async function main() {
     console.log('7e. slice_audio_sample ->', JSON.parse(sliceRes.content[0].text).sliceCount, 'slices');
 
     await client.callTool({ name: 'delete_channel', arguments: { channelId: wtCh.id } });
+    await client.callTool({ name: 'delete_channel', arguments: { channelId: nnCh.id } });
     await client.callTool({ name: 'delete_channel', arguments: { channelId: sampCh.id } });
     await client.callTool({ name: 'delete_audio_clip', arguments: { clipId: addedClip.id } });
     await client.callTool({ name: 'delete_channel', arguments: { channelId: addedCh.id } });

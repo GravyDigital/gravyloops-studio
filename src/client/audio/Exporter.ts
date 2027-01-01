@@ -1,6 +1,8 @@
 import type { Channel, Note, PlaybackMode, Project } from '../../shared/types.js';
 import { playSynthNote } from './FluxSynth.js';
 import { playWavetableNote } from './GravyWave.js';
+import { createDefaultModelerParams, playModelerNote } from './GravyModeler.js';
+import { gmProgramToLearnedModelId } from '../../shared/learnedInstruments.js';
 import { playFmNote } from './FluxFM.js';
 import { playDrumHit } from './FluxDrums.js';
 import { loadSampleBuffer, playSamplerNote } from './GravySampler.js';
@@ -134,17 +136,15 @@ export async function exportProjectToWav(project: Project, mode: PlaybackMode): 
       playFmNote(offline, dest, ev.channel.fm, ev.note.midi, t, dur, ev.note.velocity, ev.note.pan ?? 0);
     } else if (ev.channel.type === 'wavetable' && ev.channel.wavetable) {
       playWavetableNote(offline, dest, ev.channel.wavetable, ev.note.midi, t, dur, ev.note.velocity, ev.note.pan ?? 0, slideSpec);
+    } else if (ev.channel.type === 'modeler' && ev.channel.modeler) {
+      playModelerNote(offline, dest, ev.channel.modeler, ev.note.midi, t, dur, ev.note.velocity, ev.note.pan ?? 0, slideSpec);
     } else if (ev.channel.type === 'synth' && ev.channel.synth) {
       playSynthNote(offline, dest, ev.channel.synth, ev.note.midi, t, dur, ev.note.velocity, ev.note.pan ?? 0, slideSpec);
     } else if (ev.channel.type === 'sampler' && ev.channel.sampler) {
       playSamplerNote(offline, dest, ev.channel.sampler, ev.note.midi, t, dur, ev.note.velocity, ev.note.pan ?? 0, slideSpec);
     } else {
-      const fallback = ev.channel.soundfont && ev.channel.soundfont.program < 16 ? FM_PRESETS['DX7 Electric Piano'] : null;
-      if (fallback) {
-        playFmNote(offline, dest, fallback, ev.note.midi, t, dur, ev.note.velocity, ev.note.pan ?? 0);
-      } else {
-        playSynthNote(offline, dest, SYNTH_PRESETS['Warm Analog Keys'], ev.note.midi, t, dur, ev.note.velocity, ev.note.pan ?? 0);
-      }
+      const modelId = gmProgramToLearnedModelId(ev.channel.soundfont?.program ?? 0);
+      playModelerNote(offline, dest, createDefaultModelerParams(modelId), ev.note.midi, t, dur, ev.note.velocity, ev.note.pan ?? 0, slideSpec);
     }
   }
 

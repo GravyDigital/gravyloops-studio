@@ -1,4 +1,4 @@
-export type InstrumentType = 'synth' | 'wavetable' | 'fm' | 'drums' | 'soundfont' | 'sampler';
+export type InstrumentType = 'synth' | 'wavetable' | 'modeler' | 'fm' | 'drums' | 'soundfont' | 'sampler';
 
 export type OscWaveform = 'sine' | 'triangle' | 'sawtooth' | 'square' | 'supersaw';
 export type WavetableBankId =
@@ -143,6 +143,19 @@ export interface SamplerParams {
   slices?: SamplerSlice[];
 }
 
+export interface ModelerParams {
+  modelId: string;          // e.g. 'grand_piano', 'concert_harp', 'tenor_sax', 'solo_violin'
+  presetName: string;
+  morphModelId?: string;    // Optional second neural model to morph with!
+  morphAmount: number;      // 0..1 morph blend
+  brightness: number;       // 0..1 tone/brightness macro
+  bodyResonance: number;    // 0..1 acoustic body cavity resonance amount
+  attackTransient: number;  // 0..1 hammer/pluck/bow/breath transient intensity
+  vibratoScale: number;     // 0..2 vibrato depth multiplier
+  releaseScale: number;     // 0.2..2.5 release multiplier
+  detuneSpread: number;     // 0..2 unison/ensemble spread multiplier
+}
+
 export interface Channel {
   id: string;
   name: string;
@@ -155,6 +168,7 @@ export interface Channel {
   solo: boolean;
   synth?: SynthParams;
   wavetable?: WavetableParams;
+  modeler?: ModelerParams;
   fm?: FmParams;
   drums?: DrumParams;
   soundfont?: SoundFontParams;

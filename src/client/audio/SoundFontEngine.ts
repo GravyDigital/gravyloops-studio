@@ -1,7 +1,6 @@
 import type { SoundFontParams } from '../../shared/types.js';
-import { FM_PRESETS, SYNTH_PRESETS } from '../../shared/presets.js';
-import { playFmNote } from './FluxFM.js';
-import { playSynthNote } from './FluxSynth.js';
+import { gmProgramToLearnedModelId } from '../../shared/learnedInstruments.js';
+import { createDefaultModelerParams, playModelerNote } from './GravyModeler.js';
 
 interface SynthPoolEntry {
   synth: any;
@@ -229,22 +228,9 @@ export class SoundFontEngine {
       }
     }
 
-    // Smart synth/FM fallback while SF2 mounts or before download
-    const prog = params.program || 0;
-    if (prog <= 15) {
-      const preset = prog >= 8 && prog <= 15 ? FM_PRESETS['Wooden Marimba'] : FM_PRESETS['DX7 Electric Piano'];
-      playFmNote(ctx, fallbackDest, preset, midi, startTime, durationSec, velocity, channelPan);
-    } else if (prog >= 32 && prog <= 39) {
-      playSynthNote(ctx, fallbackDest, SYNTH_PRESETS['Moog Funk Bass'], midi, startTime, durationSec, velocity, channelPan);
-    } else if (prog >= 40 && prog <= 55) {
-      playSynthNote(ctx, fallbackDest, SYNTH_PRESETS['Strings Ensemble'], midi, startTime, durationSec, velocity, channelPan);
-    } else if (prog >= 56 && prog <= 63) {
-      playSynthNote(ctx, fallbackDest, SYNTH_PRESETS['Analog Brass'], midi, startTime, durationSec, velocity, channelPan);
-    } else if (prog >= 24 && prog <= 31) {
-      playSynthNote(ctx, fallbackDest, SYNTH_PRESETS['Acoustic Harp Pluck'], midi, startTime, durationSec, velocity, channelPan);
-    } else {
-      playSynthNote(ctx, fallbackDest, SYNTH_PRESETS['Warm Analog Keys'], midi, startTime, durationSec, velocity, channelPan);
-    }
+    // Zero-SoundPack Neural DDSP Fallback: plays RTX 5080 trained acoustic model for ALL 128 GM instruments!
+    const modelId = gmProgramToLearnedModelId(params.program || 0);
+    playModelerNote(ctx, fallbackDest, createDefaultModelerParams(modelId), midi, startTime, durationSec, velocity, channelPan);
   }
 
   /**

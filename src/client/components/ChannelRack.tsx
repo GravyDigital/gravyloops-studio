@@ -10,6 +10,7 @@ import {
   SYNTH_PRESETS,
   WAVETABLE_PRESETS,
 } from '../../shared/presets.js';
+import { LEARNED_INSTRUMENT_MODELS, LEARNED_MODEL_BY_ID } from '../../shared/learnedInstruments.js';
 import { generateId } from '../../shared/theory.js';
 import { Knob } from './Knob.js';
 import { audioEngine } from '../audio/AudioEngine.js';
@@ -138,6 +139,21 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
     } else if (type === 'wavetable') {
       const key = presetName && WAVETABLE_PRESETS[presetName] ? presetName : 'Dubstep Monster Growl';
       newCh.wavetable = { ...WAVETABLE_PRESETS[key] };
+    } else if (type === 'modeler') {
+      const m = (presetName && LEARNED_MODEL_BY_ID[presetName]) || LEARNED_INSTRUMENT_MODELS[0];
+      newCh.name = m.name.replace(/\s*\(Neural[^)]*\)/i, '');
+      newCh.modeler = {
+        modelId: m.id,
+        presetName: m.name,
+        morphModelId: '',
+        morphAmount: 0,
+        brightness: 0.62,
+        bodyResonance: 0.72,
+        attackTransient: 0.65,
+        vibratoScale: 1.0,
+        releaseScale: 1.0,
+        detuneSpread: 1.0,
+      };
     } else if (type === 'fm') {
       const key = presetName && FM_PRESETS[presetName] ? presetName : 'DX7 Electric Piano';
       newCh.fm = { ...FM_PRESETS[key] };
@@ -295,6 +311,33 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
                     ].map((p) => (
                       <button key={p} onClick={() => addNewChannel('synth', p)} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8 hover:text-white truncate transition">
                         {p}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="border-t border-[#2d323c] pt-2">
+                  <div className="text-[9.5px] font-extrabold uppercase tracking-widest text-[#34efb0] px-1.5 pb-1">
+                    GravyModeler — RTX 5080 Neural DDSP Acoustic (Zero Sound Packs!)
+                  </div>
+                  <div className="grid grid-cols-2 gap-1">
+                    {[
+                      ['grand_piano', 'Yamaha Grand Piano'],
+                      ['concert_harp', 'Concert Harp'],
+                      ['steel_guitar', 'Steel Acoustic Guitar'],
+                      ['nylon_guitar', 'Spanish Nylon Guitar'],
+                      ['solo_violin', 'Solo Violin'],
+                      ['solo_cello', 'Solo Cello'],
+                      ['string_ensemble', 'Orchestral Strings'],
+                      ['french_horn', 'Heroic French Horn'],
+                      ['tenor_sax', 'Tenor Saxophone'],
+                      ['clarinet', 'Orchestral Clarinet'],
+                      ['concert_flute', 'Concert Flute'],
+                      ['choir_aahs', 'Cathedral Choir'],
+                      ['electric_bass', 'Electric Bass'],
+                      ['electric_guitar_rock', 'Rock Electric Guitar'],
+                    ].map(([id, label]) => (
+                      <button key={id} onClick={() => addNewChannel('modeler', id)} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8 hover:text-white truncate transition">
+                        {label}
                       </button>
                     ))}
                   </div>
@@ -464,13 +507,15 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
                     <div className="text-xs font-bold text-[#f1f3f7] truncate">{ch.name}</div>
                     <div className="flex items-center gap-1.5 mt-0.5">
                       <span className="text-[8.5px] uppercase font-extrabold px-1 py-[1px] rounded bg-[#0e1014] border border-[#2d323c] text-[#9aa1b0] tracking-wider">
-                        {ch.type === 'soundfont' ? 'SF2' : ch.type === 'sampler' ? 'WAV' : ch.type === 'wavetable' ? 'WT' : ch.type}
+                        {ch.type === 'soundfont' ? 'SF2' : ch.type === 'sampler' ? 'WAV' : ch.type === 'wavetable' ? 'WT' : ch.type === 'modeler' ? 'NN' : ch.type}
                       </span>
                       <span className="text-[10px] text-[#8c93a3] truncate">
                         {ch.type === 'synth'
                           ? ch.synth?.presetName
                           : ch.type === 'wavetable'
                           ? ch.wavetable?.presetName
+                          : ch.type === 'modeler'
+                          ? ch.modeler?.presetName
                           : ch.type === 'fm'
                           ? ch.fm?.presetName
                           : ch.type === 'drums'

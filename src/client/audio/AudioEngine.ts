@@ -1,6 +1,7 @@
 import type { AmpCabinetType, AudioClip, AutomationClip, Channel, MidiCcEvent, Note, Project, TransportState } from '../../shared/types.js';
 import { playSynthNote, getSoftClipCurve, type PitchSlideSpec } from './FluxSynth.js';
 import { playWavetableNote } from './GravyWave.js';
+import { playModelerNote } from './GravyModeler.js';
 import { playFmNote } from './FluxFM.js';
 import { playDrumHit } from './FluxDrums.js';
 import { getCachedSampleBuffer, loadSampleBuffer, playSamplerNote } from './GravySampler.js';
@@ -934,6 +935,8 @@ export class AudioEngine {
       playFmNote(ctx, dest, channel.fm, midi, startTime, durationSec, velocity, notePan);
     } else if (channel.type === 'wavetable' && channel.wavetable) {
       playWavetableNote(ctx, dest, channel.wavetable, midi, startTime, durationSec, velocity, notePan, slideTo);
+    } else if (channel.type === 'modeler' && channel.modeler) {
+      playModelerNote(ctx, dest, channel.modeler, midi, startTime, durationSec, velocity, notePan, slideTo);
     } else if (channel.type === 'synth' && channel.synth) {
       playSynthNote(ctx, dest, channel.synth, midi, startTime, durationSec, velocity, notePan, slideTo);
     } else if (channel.type === 'sampler' && channel.sampler) {

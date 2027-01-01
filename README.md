@@ -9,7 +9,8 @@ A modern, zero-lag **FL Studio-inspired Digital Audio Workstation** available as
 - **Modern Hardware Studio UI & Frameless Desktop Shell**:
   - Tactile matte-gunmetal studio chassis, recessed glowing workstation LCD (`POS / BPM / KEY`), machined 3D rotary knobs, custom 3D Mixer console faders with segmented LED VU meters + peak-hold + **Live Master LUFS / True Peak readout**, authentic FL-style step buttons, collapsible **AI Studio Dock**, and responsive scaling for split-screen and high-DPI windows.
   - **Standalone Desktop App (`Electron`)**: Antigravity-style frameless dark window with integrated native controls (`— □ ×`), embedded server + MCP endpoint, auto-granted Mic/MIDI permissions, and zero terminal windows.
-- **6 Studio Instrument Engines + Complete CC0 Library**:
+- **7 Studio Instrument Engines (Zero-SoundPack Neural DDSP + Complete CC0 Library)**:
+  - **GravyModeler (GPU-Trained Neural DDSP + Physical Modeling — Zero Sound Packs!)**: **26 real PyTorch CUDA Neural DDSP acoustic models** trained on an NVIDIA RTX 5080 from CC0/Studio SoundFonts (Yamaha Grand Piano, Concert Harp, Steel & Nylon Guitars, Tenor Sax, Clarinet, Flute, Solo Violin, Cello, Orchestral Strings, French Horn, Trumpet, Choir, Drawbar Organ, Rhodes, Harpsichord, Electric & Upright Bass, Rock/Clean Guitars, Kalimba, Vibraphone, Marimba, Accordion, Koto/Sitar, Timpani) — Int8-quantized to just **`165 KB` total** (~1,570× smaller than raw `.sf2` packs!) with native `<0.04ms` Web Audio inference, acoustic body formants, hammer/pluck/bow/breath transients, and **real-time Neural Instrument Morphing**!
   - **GravyWave (Serum/Vital-Style Wavetable Synth)**: 8 morphable harmonic wavetable banks (`digital`, `growl`, `vocalFormant`, `acid`, `glass`, `reese`, `organHarmonic`, `cyberBrass`), LFO wavetable morphing, FM crunch, 7-voice stereo unison, resonant filter, FL slides, and **13 modern EDM/Dubstep/Hyperpop/Neuro presets**.
   - **GravySynth (3xOsc / SuperSaw / 808)**: 7-voice stereo unison SuperSaw, dual oscillators + sub + noise, resonant filter + Filter/Amp ADSR, LFO, analog drive, FL Pitch Slide Notes, and **28 presets**.
   - **GravyFM (Sytrus-Style FM)**: 4-op FM engine with **14 presets**.
@@ -39,10 +40,18 @@ npm run desktop
 
 ```bash
 npm install
-npm run desktop:package
+npm run desktop:package:lite   # Compact Zero-SoundPack build (~165 KB Neural DDSP models, no 260 MB SF2 packs!)
+npm run desktop:package        # Full Studio build (includes all 11 SoundFonts + 28 WAVs + Neural DDSP)
 ```
 
-Outputs a Windows installer (`release/GravyLoops-Studio-3.0.0-Windows-Setup.exe`) plus an instant-launch desktop build (`release/win-unpacked/GravyLoops Studio.exe`) with every CC0 SoundFont, WAV sample, and demo project bundled inside.
+Outputs a compact zero-pack Windows installer (`release-lite/GravyLoops-Studio-3.1.0-Lite-ZeroPack-Setup.exe`) or full studio installer (`release/GravyLoops-Studio-3.1.0-Windows-Setup.exe`) plus instant-launch `.exe` builds.
+
+### Retraining Neural DDSP Models on Your Own NVIDIA GPU
+
+```bash
+npm run train:ddsp-extract
+python scripts/train_ddsp_gpu.py ddsp_dataset.json src/shared/learnedInstruments.ts
+```
 
 ### Option 3: Browser Dev Mode
 
