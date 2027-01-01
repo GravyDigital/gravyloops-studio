@@ -36,15 +36,14 @@ npm install
 npm run desktop
 ```
 
-### Option 2: Build Windows Desktop Installer (`.exe`)
+### Option 2: Build Portable Windows `.exe` (No Installer Needed)
 
 ```bash
 npm install
-npm run desktop:package:lite   # Compact Zero-SoundPack build (~165 KB Neural DDSP models, no 260 MB SF2 packs!)
-npm run desktop:package        # Full Studio build (includes all 11 SoundFonts + 28 WAVs + Neural DDSP)
+npm run desktop:package
 ```
 
-Outputs a compact zero-pack Windows installer (`release-lite/GravyLoops-Studio-3.1.0-Lite-ZeroPack-Setup.exe`) or full studio installer (`release/GravyLoops-Studio-3.1.0-Windows-Setup.exe`) plus instant-launch `.exe` builds.
+Outputs a single self-contained, zero-install portable executable (`release/GravyLoops-Studio-3.1.0-Portable.exe`) powered by the 165 KB RTX 5080 Neural DDSP `GravyModeler` engine + 28 built-in CC0 WAV samples + starter projects (no 260 MB `.sf2` packs required — though you can still drop in custom `.sf2`/`.sf3` banks anytime).
 
 ### Retraining Neural DDSP Models on Your Own NVIDIA GPU
 

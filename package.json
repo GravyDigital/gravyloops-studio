@@ -13,7 +13,6 @@
     "build:electron-server": "esbuild src/server/index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-electron/server.mjs",
     "desktop": "npm run build && npm run build:electron-server && electron .",
     "desktop:package": "npm run build && npm run build:electron-server && electron-builder --win --x64",
-    "desktop:package:lite": "npm run build && npm run build:electron-server && electron-builder --win --x64 --config electron-builder-lite.json",
     "train:ddsp-extract": "tsx src/server/trainInstrumentDNA.ts ddsp_dataset.json",
     "preview": "vite preview",
     "download-soundfont": "tsx src/server/downloadDefaultSoundFont.ts",
@@ -35,10 +34,6 @@
     ],
     "extraResources": [
       {
-        "from": "soundfonts",
-        "to": "soundfonts"
-      },
-      {
         "from": "samples",
         "to": "samples"
       },
@@ -47,14 +42,15 @@
         "to": "projects",
         "filter": [
           "**/*",
-          "!current.flux.json"
+          "!current.flux.json",
+          "!current.gravy.json"
         ]
       }
     ],
     "win": {
       "target": [
         {
-          "target": "nsis",
+          "target": "portable",
           "arch": [
             "x64"
           ]
@@ -62,13 +58,8 @@
       ],
       "icon": "build/icon.png"
     },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "GravyLoops Studio",
-      "artifactName": "GravyLoops-Studio-${version}-Windows-Setup.exe"
+    "portable": {
+      "artifactName": "GravyLoops-Studio-${version}-Portable.exe"
     }
   },
   "dependencies": {
