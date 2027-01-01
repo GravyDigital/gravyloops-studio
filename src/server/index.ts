@@ -372,7 +372,7 @@ app.post('/mcp', async (req, res) => {
 });
 
 // Serve built production frontend if dist/ exists
-const distDir = path.join(ROOT_DIR, 'dist');
+const distDir = process.env.GRAVYLOOPS_DIST_DIR || path.join(ROOT_DIR, 'dist');
 if (fs.existsSync(distDir)) {
   app.use(express.static(distDir));
   app.get('/{*splat}', (_req, res) => {

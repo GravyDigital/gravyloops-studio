@@ -46,7 +46,6 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
   const stepsPerBeat = 4;
   const totalSteps = Math.min(32, Math.max(16, Math.round(activePattern.lengthBeats * stepsPerBeat)));
 
-  // Zero-re-render 60fps playhead sweep across all Channel Rack mini previews & step LED bar
   useEffect(() => {
     return playheadStore.subscribeBeat((beat) => {
       const patLen = Math.max(1, activePattern.lengthBeats);
@@ -200,15 +199,15 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#151a23] overflow-hidden">
-      {/* Pattern Toolbar */}
-      <div className="px-4 py-2.5 bg-gradient-to-b from-[#202634] to-[#1a202c] border-b border-[#2e384b] flex flex-wrap items-center justify-between gap-2 shrink-0">
+    <div className="flex flex-col h-full bg-[#141519] overflow-hidden">
+      {/* Hardware Pattern Toolbar */}
+      <div className="px-4 py-2 daw-toolbar flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2">
-          <span className="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Pattern</span>
+          <span className="text-[10px] uppercase tracking-[0.12em] text-[#7b8291] font-extrabold">Pattern</span>
           <select
             value={activePattern.id}
             onChange={(e) => onUpdateProject((p) => ({ ...p, activePatternId: e.target.value }))}
-            className="bg-[#11151d] border border-[#343f56] rounded-md px-2.5 py-1 text-xs font-bold text-slate-100 focus:outline-none focus:border-[#ff8c32]"
+            className="daw-select px-2.5 py-1 text-xs font-bold"
           >
             {project.patterns.map((pat) => (
               <option key={pat.id} value={pat.id}>
@@ -217,18 +216,20 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
             ))}
           </select>
 
-          <button onClick={createNewPattern} className="flex items-center gap-1 px-2 py-1 rounded bg-[#262e40] hover:bg-[#333e56] text-xs font-medium text-slate-200 transition">
-            <Plus className="w-3.5 h-3.5 text-[#ff9f2e]" />
+          <button onClick={createNewPattern} className="daw-btn flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-semibold text-[#e4e7ec]">
+            <Plus className="w-3.5 h-3.5 text-[#ffa23a]" />
             <span>New</span>
           </button>
 
-          <button onClick={cloneActivePattern} className="flex items-center gap-1 px-2 py-1 rounded bg-[#262e40] hover:bg-[#333e56] text-xs font-medium text-slate-200 transition">
+          <button onClick={cloneActivePattern} className="daw-btn flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-semibold text-[#c6cbd6]">
             <Copy className="w-3.5 h-3.5" />
             <span>Clone</span>
           </button>
 
-          <div className="flex items-center gap-1.5 ml-2">
-            <span className="text-[11px] text-slate-400">Length:</span>
+          <div className="w-px h-4 bg-[#2e333d] mx-1" />
+
+          <div className="flex items-center gap-1.5">
+            <span className="text-[10px] uppercase tracking-wider font-bold text-[#7b8291]">Bars</span>
             <select
               value={activePattern.lengthBeats}
               onChange={(e) => {
@@ -238,11 +239,11 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
                   patterns: p.patterns.map((pat) => (pat.id === activePattern.id ? { ...pat, lengthBeats: len } : pat)),
                 }));
               }}
-              className="bg-[#11151d] border border-[#343f56] rounded px-2 py-1 text-xs text-slate-200"
+              className="daw-select px-2 py-1 text-xs"
             >
               {[4, 8, 16, 32, 64].map((b) => (
                 <option key={b} value={b}>
-                  {b / 4} {b === 4 ? 'Bar' : 'Bars'} ({b} beats)
+                  {b / 4} {b === 4 ? 'Bar' : 'Bars'}
                 </option>
               ))}
             </select>
@@ -250,8 +251,8 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 text-xs text-slate-400">
-            <span className="font-medium">Swing</span>
+          <div className="flex items-center gap-2 daw-well px-2.5 py-1 rounded-md text-xs">
+            <span className="text-[9.5px] font-extrabold uppercase tracking-wider text-[#7b8291]">Swing</span>
             <input
               type="range"
               min={0}
@@ -259,25 +260,27 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
               step={0.01}
               value={project.swing}
               onChange={(e) => onUpdateProject((p) => ({ ...p, swing: Number(e.target.value) }))}
-              className="w-20 accent-[#ff8c32]"
+              className="daw-slider w-20"
             />
-            <span className="lcd-font text-[11px] w-8 text-slate-200">{Math.round(project.swing * 100)}%</span>
+            <span className="lcd-font text-[10.5px] w-7 text-right text-[#ffa23a] font-bold">
+              {Math.round(project.swing * 100)}%
+            </span>
           </div>
 
           <div className="relative">
             <button
               onClick={() => setShowAddMenu((v) => !v)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-gradient-to-b from-[#ff9f43] to-[#ff7b1c] hover:brightness-110 text-black font-extrabold text-xs shadow-md shadow-orange-500/20 transition"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-gradient-to-b from-[#ffa944] to-[#e67617] hover:brightness-110 text-black font-extrabold text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_2px_10px_rgba(255,152,48,0.28)] transition"
             >
-              <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+              <Plus className="w-3.5 h-3.5 stroke-[2.6]" />
               <span>Add Instrument</span>
             </button>
 
             {showAddMenu && (
-              <div className="absolute right-0 mt-1.5 w-[390px] bg-[#1c222e] border border-[#3b4760] rounded-xl shadow-2xl p-3 z-50 space-y-2.5 max-h-[70vh] overflow-y-auto">
+              <div className="absolute right-0 mt-1.5 w-[410px] daw-panel rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-3 z-50 space-y-2.5 max-h-[70vh] overflow-y-auto">
                 <div>
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#ff9f2e] px-1.5 pb-1">
-                    GravySynth (Analog • SuperSaw • 808 • World)
+                  <div className="text-[9.5px] font-extrabold uppercase tracking-widest text-[#ffa23a] px-1.5 pb-1">
+                    GravySynth — Analog • SuperSaw • 808 • World
                   </div>
                   <div className="grid grid-cols-2 gap-1">
                     {[
@@ -286,40 +289,40 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
                       'Lush Cinema Pad', 'Hyperpop Detuned Lead', 'Pluck Arp', 'Koto Asian Pluck',
                       'Synth Flute', 'Cello Bow Solo',
                     ].map((p) => (
-                      <button key={p} onClick={() => addNewChannel('synth', p)} className="text-left px-2 py-1.5 rounded text-xs text-slate-200 hover:bg-[#2a3346] truncate">
+                      <button key={p} onClick={() => addNewChannel('synth', p)} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8 hover:text-white truncate transition">
                         {p}
                       </button>
                     ))}
                   </div>
                 </div>
-                <div className="border-t border-[#2d374b] pt-2">
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#c084fc] px-1.5 pb-1">
-                    GravyFM (Sytrus) • FPC Drums • DirectWave WAV Sampler
+                <div className="border-t border-[#2d323c] pt-2">
+                  <div className="text-[9.5px] font-extrabold uppercase tracking-widest text-[#c084fc] px-1.5 pb-1">
+                    GravyFM • FPC Drums • DirectWave WAV Sampler
                   </div>
                   <div className="grid grid-cols-2 gap-1">
-                    <button onClick={() => addNewChannel('fm', 'DX7 Electric Piano')} className="text-left px-2 py-1.5 rounded text-xs text-slate-200 hover:bg-[#2a3346]">DX7 E-Piano (FM)</button>
-                    <button onClick={() => addNewChannel('fm', 'Lately House Bass')} className="text-left px-2 py-1.5 rounded text-xs text-slate-200 hover:bg-[#2a3346]">Lately House Bass (FM)</button>
-                    <button onClick={() => addNewChannel('fm', 'Tubular Bells')} className="text-left px-2 py-1.5 rounded text-xs text-slate-200 hover:bg-[#2a3346]">Tubular Bells (FM)</button>
-                    <button onClick={() => addNewChannel('fm', 'FM Clean Guitar')} className="text-left px-2 py-1.5 rounded text-xs text-slate-200 hover:bg-[#2a3346]">FM Clean Guitar</button>
-                    <button onClick={() => addNewChannel('drums', 'trap')} className="text-left px-2 py-1.5 rounded text-xs text-slate-200 hover:bg-[#2a3346]">Trap / 808 Drums</button>
-                    <button onClick={() => addNewChannel('drums', 'boomBap')} className="text-left px-2 py-1.5 rounded text-xs text-slate-200 hover:bg-[#2a3346]">Boom-Bap Drums</button>
-                    <button onClick={() => addNewChannel('drums', 'house')} className="text-left px-2 py-1.5 rounded text-xs text-slate-200 hover:bg-[#2a3346]">House 909 Drums</button>
-                    <button onClick={() => addNewChannel('sampler', 'GravySampler (WAV)')} className="text-left px-2 py-1.5 rounded text-xs text-[#2ee6a6] hover:bg-[#2a3346] font-bold">WAV Sample Player</button>
+                    <button onClick={() => addNewChannel('fm', 'DX7 Electric Piano')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">DX7 E-Piano (FM)</button>
+                    <button onClick={() => addNewChannel('fm', 'Lately House Bass')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Lately House Bass (FM)</button>
+                    <button onClick={() => addNewChannel('fm', 'Tubular Bells')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Tubular Bells (FM)</button>
+                    <button onClick={() => addNewChannel('fm', 'FM Clean Guitar')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">FM Clean Guitar</button>
+                    <button onClick={() => addNewChannel('drums', 'trap')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Trap / 808 Drums</button>
+                    <button onClick={() => addNewChannel('drums', 'boomBap')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Boom-Bap Drums</button>
+                    <button onClick={() => addNewChannel('drums', 'house')} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">House 909 Drums</button>
+                    <button onClick={() => addNewChannel('sampler', 'GravySampler (WAV)')} className="text-left px-2 py-1.5 rounded text-xs text-[#34efb0] hover:bg-white/8 font-bold">WAV Sample Player</button>
                   </div>
                 </div>
-                <div className="border-t border-[#2d374b] pt-2">
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#38bdf8] px-1.5 pb-1">
-                    CC0 & Studio SoundFont2/3 (All 128 GM Instruments)
+                <div className="border-t border-[#2d323c] pt-2">
+                  <div className="text-[9.5px] font-extrabold uppercase tracking-widest text-[#38bdf8] px-1.5 pb-1">
+                    CC0 & Studio SoundFont2/3 (All 128 GM)
                   </div>
                   <div className="grid grid-cols-2 gap-1">
-                    <button onClick={() => addNewChannel('soundfont', 'Acoustic Grand Piano', 0)} className="text-left px-2 py-1.5 rounded text-xs text-slate-200 hover:bg-[#2a3346]">Grand Piano (SF2)</button>
-                    <button onClick={() => addNewChannel('soundfont', 'Acoustic Guitar (Steel)', 25)} className="text-left px-2 py-1.5 rounded text-xs text-slate-200 hover:bg-[#2a3346]">Steel Guitar (SF2)</button>
-                    <button onClick={() => addNewChannel('soundfont', 'Electric Bass (Finger)', 33)} className="text-left px-2 py-1.5 rounded text-xs text-slate-200 hover:bg-[#2a3346]">Electric Bass (SF2)</button>
-                    <button onClick={() => addNewChannel('soundfont', 'String Ensemble 1', 48)} className="text-left px-2 py-1.5 rounded text-xs text-slate-200 hover:bg-[#2a3346]">Orchestral Strings</button>
-                    <button onClick={() => addNewChannel('soundfont', 'Orchestral Harp', 46)} className="text-left px-2 py-1.5 rounded text-xs text-slate-200 hover:bg-[#2a3346]">Concert Harp (CC0)</button>
-                    <button onClick={() => addNewChannel('soundfont', 'Tenor Sax', 66)} className="text-left px-2 py-1.5 rounded text-xs text-slate-200 hover:bg-[#2a3346]">Tenor Sax (CC0)</button>
-                    <button onClick={() => addNewChannel('soundfont', 'Brass Section', 61)} className="text-left px-2 py-1.5 rounded text-xs text-slate-200 hover:bg-[#2a3346]">Brass Section (SF2)</button>
-                    <button onClick={() => addNewChannel('soundfont', 'Choir Aahs', 52)} className="text-left px-2 py-1.5 rounded text-xs text-slate-200 hover:bg-[#2a3346]">Choir Aahs (SF2)</button>
+                    <button onClick={() => addNewChannel('soundfont', 'Acoustic Grand Piano', 0)} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Grand Piano (CC0)</button>
+                    <button onClick={() => addNewChannel('soundfont', 'Acoustic Guitar (Steel)', 25)} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Steel Guitar (SF2)</button>
+                    <button onClick={() => addNewChannel('soundfont', 'Electric Bass (Finger)', 33)} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Electric Bass (SF2)</button>
+                    <button onClick={() => addNewChannel('soundfont', 'String Ensemble 1', 48)} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Orchestral Strings</button>
+                    <button onClick={() => addNewChannel('soundfont', 'Orchestral Harp', 46)} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Concert Harp (CC0)</button>
+                    <button onClick={() => addNewChannel('soundfont', 'Tenor Sax', 66)} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Tenor Sax (CC0)</button>
+                    <button onClick={() => addNewChannel('soundfont', 'Brass Section', 61)} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Brass Section (SF2)</button>
+                    <button onClick={() => addNewChannel('soundfont', 'Choir Aahs', 52)} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8">Choir Aahs (SF2)</button>
                   </div>
                 </div>
               </div>
@@ -328,23 +331,27 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
         </div>
       </div>
 
-      {/* Column Headers + Live Step Playhead Track */}
-      <div className="px-4 pt-2.5 pb-1 flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 shrink-0">
-        <div className="w-6 text-center">M/S</div>
-        <div className="w-[60px] text-center">Pan / Vol</div>
+      {/* Column Headers + Hardware Step Playhead Rail */}
+      <div className="px-4 pt-2.5 pb-1.5 flex items-center gap-2.5 text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-[#636a78] shrink-0">
+        <div className="w-7 text-center">M/S</div>
+        <div className="w-[64px] text-center">Pan / Vol</div>
         <div className="w-11 text-center">FX</div>
-        <div className="w-48">Instrument Channel</div>
-        <div className="flex-1 relative h-3 bg-[#10141c] rounded-full border border-[#252e3f] overflow-hidden">
-          <div ref={stepLedRef} className="absolute top-0 bottom-0 bg-[#ff8c32] rounded-full transition-opacity duration-150" style={{ opacity: 0, width: '6%' }} />
+        <div className="w-52">Channel Strip</div>
+        <div className="flex-1 relative h-2.5 daw-well rounded-full overflow-hidden">
+          <div
+            ref={stepLedRef}
+            className="absolute top-0 bottom-0 bg-gradient-to-r from-[#ff9830] to-[#ffbe55] rounded-full shadow-[0_0_10px_#ff9830] transition-opacity duration-150"
+            style={{ opacity: 0, width: '6%' }}
+          />
         </div>
         <div className="w-7" />
       </div>
 
-      {/* Channel Rows */}
-      <div className="flex-1 overflow-auto px-4 pb-4 space-y-1.5">
+      {/* Channel Strips */}
+      <div className="flex-1 overflow-auto px-4 pb-5 space-y-1.5">
         {project.channels.length === 0 && (
-          <div className="h-48 flex flex-col items-center justify-center border border-dashed border-[#30384a] rounded-xl text-slate-400 text-sm">
-            <p>No instruments yet. Click "Add Instrument" or ask Claude to cook up a beat!</p>
+          <div className="h-48 daw-well flex flex-col items-center justify-center rounded-xl text-[#8c93a3] text-sm">
+            <p>No instruments yet. Click "Add Instrument" or ask Claude to cook up a track.</p>
           </div>
         )}
 
@@ -359,85 +366,98 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
             <div
               key={ch.id}
               onClick={() => onSelectChannel(ch.id)}
-              className={`flex items-center gap-2.5 p-2 rounded-lg border transition shadow-sm ${
+              className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg border transition ${
                 isAiLit
-                  ? 'ai-highlight-pulse bg-[#1b242a] border-[#2ee6a6]'
+                  ? 'ai-highlight-pulse bg-[#1b2421] border-[#2ee6a6]'
                   : isSelected
-                  ? 'bg-gradient-to-r from-[#222938] to-[#1c2230] border-[#4e5d7b]'
-                  : 'bg-[#1a202b] border-[#283142] hover:border-[#39455e]'
+                  ? 'bg-gradient-to-b from-[#282c35] to-[#20232b] border-[#525a6c] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_3px_10px_rgba(0,0,0,0.45)]'
+                  : 'daw-panel hover:border-[#424857]'
               }`}
             >
-              {/* FL Mute LED & Solo */}
-              <div className="flex flex-col items-center gap-1 shrink-0 w-6">
+              {/* FL Hardware Mute LED & Solo */}
+              <div className="flex flex-col items-center gap-1 shrink-0 w-7">
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
                     updateChannel(ch.id, { mute: !ch.mute });
                   }}
-                  className={`w-6 h-5 rounded flex items-center justify-center transition ${
+                  className={`w-6 h-4 rounded-full flex items-center justify-center border transition ${
                     ch.mute
-                      ? 'bg-[#12161e] text-slate-600'
-                      : 'bg-[#2ee6a6]/20 text-[#2ee6a6] border border-[#2ee6a6]/50 shadow-[0_0_8px_rgba(46,230,166,0.25)]'
+                      ? 'bg-[#0e1014] border-[#282c35] text-[#4c525f]'
+                      : 'bg-[#17362b] border-[#2ee6a6]/60 text-[#34efb0] shadow-[0_0_9px_rgba(46,230,166,0.35)]'
                   }`}
+                  title={ch.mute ? 'Unmute Channel' : 'Mute Channel'}
                 >
-                  {ch.mute ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
+                  {ch.mute ? <VolumeX className="w-2.5 h-2.5" /> : <Volume2 className="w-2.5 h-2.5" />}
                 </button>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
                     updateChannel(ch.id, { solo: !ch.solo });
                   }}
-                  className={`w-6 h-4 rounded text-[9px] font-extrabold transition ${
-                    ch.solo ? 'bg-[#ff9f2e] text-black' : 'bg-[#12161e] text-slate-500 hover:text-slate-300'
+                  className={`w-6 h-4 rounded text-[9px] font-extrabold border transition ${
+                    ch.solo
+                      ? 'bg-[#ff9830] border-[#ffbd70] text-black shadow-[0_0_8px_rgba(255,152,48,0.5)]'
+                      : 'bg-[#121418] border-[#292d37] text-[#636a78] hover:text-[#cfd4de]'
                   }`}
+                  title="Solo Channel"
                 >
                   S
                 </button>
               </div>
 
-              <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
-                <Knob value={ch.pan} min={-1} max={1} defaultValue={0} size={28} bipolar color="#38bdf8" onChange={(pan) => updateChannel(ch.id, { pan })} />
-                <Knob value={ch.volume} min={0} max={1.25} defaultValue={0.8} size={28} color={ch.color} onChange={(volume) => updateChannel(ch.id, { volume })} />
+              {/* Pan / Vol 3D Hardware Knobs */}
+              <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
+                <Knob value={ch.pan} min={-1} max={1} defaultValue={0} size={30} bipolar color="#38bdf8" onChange={(pan) => updateChannel(ch.id, { pan })} />
+                <Knob value={ch.volume} min={0} max={1.25} defaultValue={0.8} size={30} color={ch.color} onChange={(volume) => updateChannel(ch.id, { volume })} />
               </div>
 
+              {/* Recessed LCD Mixer Routing Number */}
               <div onClick={(e) => e.stopPropagation()} className="flex flex-col items-center shrink-0">
                 <select
                   value={ch.mixerTrackId}
                   onChange={(e) => updateChannel(ch.id, { mixerTrackId: Number(e.target.value) })}
-                  className="bg-[#0f131b] border border-[#2f384b] rounded px-1 py-1 text-[11px] lcd-font text-[#ff9f2e] w-11 text-center focus:outline-none cursor-pointer shadow-inner"
+                  className="daw-well rounded px-1 py-1 text-[11px] lcd-font lcd-amber font-bold w-11 text-center focus:outline-none cursor-pointer"
+                  title="Route to Mixer Insert Track"
                 >
-                  <option value={0}>M</option>
+                  <option value={0} className="bg-[#181a1f] text-[#e4e7ec]">M</option>
                   {Array.from({ length: 16 }, (_, i) => i + 1).map((n) => (
-                    <option key={n} value={n}>{n}</option>
+                    <option key={n} value={n} className="bg-[#181a1f] text-[#e4e7ec]">{String(n).padStart(2, '0')}</option>
                   ))}
                 </select>
               </div>
 
-              <div className="w-48 shrink-0 flex items-center gap-1.5">
+              {/* Iconic FL Channel Button */}
+              <div className="w-52 shrink-0 flex items-center gap-1.5">
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
                     onOpenSynth(ch.id);
                   }}
-                  className="flex-1 text-left px-2.5 py-2 rounded-md bg-gradient-to-b from-[#293142] to-[#212838] hover:brightness-110 border border-[#3a455d] border-l-4 transition truncate shadow-sm"
-                  style={{ borderLeftColor: ch.color }}
+                  className="flex-1 text-left px-2.5 py-1.5 rounded-md bg-gradient-to-b from-[#323641] to-[#252831] hover:brightness-110 border border-[#424857] shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_3px_rgba(0,0,0,0.45)] transition truncate relative overflow-hidden"
                 >
-                  <div className="text-xs font-bold text-slate-100 truncate">{ch.name}</div>
-                  <div className="flex items-center gap-1.5 mt-0.5">
-                    <span className="text-[9px] uppercase font-extrabold px-1 rounded bg-[#12161f] text-slate-300">
-                      {ch.type === 'soundfont' ? 'SF2' : ch.type === 'sampler' ? 'WAV' : ch.type}
-                    </span>
-                    <span className="text-[10px] text-slate-400 truncate">
-                      {ch.type === 'synth'
-                        ? ch.synth?.presetName
-                        : ch.type === 'fm'
-                        ? ch.fm?.presetName
-                        : ch.type === 'drums'
-                        ? ch.drums?.kit.toUpperCase()
-                        : ch.type === 'sampler'
-                        ? ch.sampler?.sampleFile || 'No WAV'
-                        : ch.soundfont?.presetName}
-                    </span>
+                  <span
+                    className="absolute left-0 top-0 bottom-0 w-1"
+                    style={{ backgroundColor: ch.color, boxShadow: `0 0 8px ${ch.color}` }}
+                  />
+                  <div className="pl-1">
+                    <div className="text-xs font-bold text-[#f1f3f7] truncate">{ch.name}</div>
+                    <div className="flex items-center gap-1.5 mt-0.5">
+                      <span className="text-[8.5px] uppercase font-extrabold px-1 py-[1px] rounded bg-[#0e1014] border border-[#2d323c] text-[#9aa1b0] tracking-wider">
+                        {ch.type === 'soundfont' ? 'SF2' : ch.type === 'sampler' ? 'WAV' : ch.type}
+                      </span>
+                      <span className="text-[10px] text-[#8c93a3] truncate">
+                        {ch.type === 'synth'
+                          ? ch.synth?.presetName
+                          : ch.type === 'fm'
+                          ? ch.fm?.presetName
+                          : ch.type === 'drums'
+                          ? ch.drums?.kit.toUpperCase()
+                          : ch.type === 'sampler'
+                          ? ch.sampler?.sampleFile || 'No WAV'
+                          : ch.soundfont?.presetName}
+                      </span>
+                    </div>
                   </div>
                 </button>
 
@@ -447,7 +467,7 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
                       e.stopPropagation();
                       onOpenPianoRoll(ch.id);
                     }}
-                    className="p-1 rounded bg-[#252d3e] hover:bg-[#ff8c32] hover:text-black text-slate-300 transition"
+                    className="daw-btn p-1 rounded text-[#b8becb] hover:text-[#ffa23a]"
                     title="Open Piano Roll"
                   >
                     <Music className="w-3.5 h-3.5" />
@@ -457,7 +477,7 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
                       e.stopPropagation();
                       onOpenSynth(ch.id);
                     }}
-                    className="p-1 rounded bg-[#252d3e] hover:bg-[#38bdf8] hover:text-black text-slate-300 transition"
+                    className="daw-btn p-1 rounded text-[#b8becb] hover:text-[#38bdf8]"
                     title="Open Instrument Rack"
                   >
                     <Sliders className="w-3.5 h-3.5" />
@@ -465,6 +485,7 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
                 </div>
               </div>
 
+              {/* Step Sequencer Buttons OR Recessed Mini Piano Roll */}
               <div className="flex-1 min-w-[320px] overflow-x-auto">
                 {showMiniPiano ? (
                   <div
@@ -472,12 +493,13 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
                       e.stopPropagation();
                       onOpenPianoRoll(ch.id);
                     }}
-                    className="h-11 bg-[#10141c] border border-[#2a3346] rounded-md relative overflow-hidden cursor-pointer hover:border-[#ff8c32]/70 transition shadow-inner"
+                    className="h-11 daw-well rounded-md relative overflow-hidden cursor-pointer hover:border-[#ff9830]/60 transition"
+                    title="Click to edit in Piano Roll"
                   >
                     {Array.from({ length: Math.ceil(activePattern.lengthBeats) }, (_, b) => (
                       <div
                         key={b}
-                        className={`absolute top-0 bottom-0 ${b % 4 === 0 ? 'border-l border-[#37435c]' : 'border-l border-[#1d2433]'}`}
+                        className={`absolute top-0 bottom-0 ${b % 4 === 0 ? 'border-l border-[#343946]' : 'border-l border-[#1c1f26]'}`}
                         style={{ left: `${(b / activePattern.lengthBeats) * 100}%` }}
                       />
                     ))}
@@ -488,13 +510,13 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
                       return notes.map((n) => (
                         <div
                           key={n.id}
-                          className="absolute h-[4px] rounded-[1px]"
+                          className="absolute h-[4px] rounded-[1.5px] shadow-xs"
                           style={{
                             left: `${(n.beat / activePattern.lengthBeats) * 100}%`,
-                            width: `${Math.max(0.9, (n.duration / activePattern.lengthBeats) * 100)}%`,
-                            top: `${((maxMidi - n.midi) / span) * 80 + 6}%`,
+                            width: `${Math.max(1.0, (n.duration / activePattern.lengthBeats) * 100)}%`,
+                            top: `${((maxMidi - n.midi) / span) * 78 + 7}%`,
                             backgroundColor: n.slide ? '#2ee6a6' : ch.color,
-                            opacity: 0.6 + n.velocity * 0.4,
+                            opacity: 0.65 + n.velocity * 0.35,
                           }}
                         />
                       ));
@@ -504,10 +526,10 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
                         if (el) playheadRefs.current.set(ch.id, el);
                         else playheadRefs.current.delete(ch.id);
                       }}
-                      className="absolute top-0 bottom-0 w-[2px] bg-[#ff8c32] shadow-[0_0_8px_#ff8c32] pointer-events-none"
+                      className="absolute top-0 bottom-0 w-[2px] bg-[#ff9830] shadow-[0_0_8px_#ff9830] pointer-events-none"
                       style={{ left: '0%', opacity: 0 }}
                     />
-                    <span className="absolute right-1.5 bottom-0.5 text-[9px] text-slate-500 lcd-font bg-[#10141c]/80 px-1 rounded">
+                    <span className="absolute right-1.5 bottom-0.5 text-[9px] text-[#7b8291] lcd-font bg-[#0a0b0e]/85 px-1.5 rounded">
                       {notes.length} notes
                     </span>
                   </div>
@@ -517,6 +539,7 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
                       const beat = stepIdx / stepsPerBeat;
                       const hasNote = notes.some((n) => Math.abs(n.beat - beat) < 0.04);
                       const isGroupB = Math.floor(stepIdx / 4) % 2 === 1;
+                      const isBarGap = stepIdx > 0 && stepIdx % 4 === 0;
                       return (
                         <button
                           key={stepIdx}
@@ -529,15 +552,23 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
                             e.stopPropagation();
                             toggleStep(ch, stepIdx, true);
                           }}
-                          className={`h-9 flex-1 min-w-[14px] rounded-[4px] border transition ${
+                          className={`relative h-9 flex-1 min-w-[14px] rounded-[4px] border transition ${
+                            isBarGap ? 'ml-[3px]' : ''
+                          } ${
                             hasNote
-                              ? 'border-white/40 shadow-[inset_0_1px_2px_rgba(255,255,255,0.45)]'
+                              ? 'border-white/45 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_0_8px_rgba(255,255,255,0.18)]'
                               : isGroupB
-                              ? 'bg-[#2c2430] border-[#403447] hover:bg-[#3a3040]'
-                              : 'bg-[#212836] border-[#313b4f] hover:bg-[#2c3649]'
+                              ? 'bg-gradient-to-b from-[#3b2933] to-[#2b1e25] border-[#4e3844] hover:brightness-120 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                              : 'bg-gradient-to-b from-[#2f333d] to-[#23262e] border-[#3d424f] hover:brightness-120 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
                           }`}
                           style={hasNote ? { backgroundColor: ch.color } : undefined}
-                        />
+                        >
+                          <span
+                            className={`absolute left-1 right-1 bottom-1 h-[2.5px] rounded-full ${
+                              hasNote ? 'bg-white/85' : 'bg-black/45'
+                            }`}
+                          />
+                        </button>
                       );
                     })}
                   </div>
@@ -554,7 +585,8 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
                       p.activeChannelId === ch.id ? p.channels.find((x) => x.id !== ch.id)?.id || '' : p.activeChannelId,
                   }));
                 }}
-                className="p-1.5 rounded text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition shrink-0"
+                className="p-1.5 rounded text-[#5f6675] hover:text-rose-400 hover:bg-rose-500/10 transition shrink-0"
+                title="Delete Channel"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>

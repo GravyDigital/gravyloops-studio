@@ -45,11 +45,23 @@ function createImpulseResponse(ctx: BaseAudioContext, decaySeconds: number): Aud
   const rate = ctx.sampleRate;
   const length = Math.floor(rate * dur);
   const buffer = ctx.createBuffer(2, length, rate);
+  const attackSamples = Math.min(length, Math.floor(rate * 0.015));
+
   for (let ch = 0; ch < 2; ch++) {
     const data = buffer.getChannelData(ch);
+    // Warm studio hall damping (cascaded low-pass that gets darker over time — zero white-noise fizz!)
+    let lp1 = 0;
+    let lp2 = 0;
     for (let i = 0; i < length; i++) {
-      const env = Math.pow(1 - i / length, 2.6);
-      data[i] = (Math.random() * 2 - 1) * env * 0.62;
+      const progress = i / length;
+      const attack = i < attackSamples ? i / attackSamples : 1;
+      const env = attack * Math.pow(1 - progress, 2.8);
+      const raw = (Math.random() * 2 - 1) * env;
+      // Progressive HF rolloff from ~3.8 kHz down to ~900 Hz across the tail
+      const alpha = 0.24 * (1 - progress * 0.72) + 0.04;
+      lp1 += alpha * (raw - lp1);
+      lp2 += alpha * (lp1 - lp2);
+      data[i] = lp2 * 0.75;
     }
   }
   return buffer;

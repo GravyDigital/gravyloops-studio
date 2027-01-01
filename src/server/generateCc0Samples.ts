@@ -228,16 +228,20 @@ export function ensureCc0SamplesPack(samplesDir: string): number {
     });
   });
 
-  // 13. Warm Rain Ambience Loop (4.0s)
+  // 13. Soft Warm Rain Ambience Loop (4.0s — deeply low-passed so it never sounds like harsh white noise)
   emit('rain_ambience_loop.wav', () => {
     const n = Math.floor(SR * 4.0);
     const rawL = new Float32Array(n);
     const rawR = new Float32Array(n);
     for (let i = 0; i < n; i++) {
-      rawL[i] = (Math.random() * 2 - 1) * 0.32;
-      rawR[i] = (Math.random() * 2 - 1) * 0.32;
+      const t = i / SR;
+      const swell = 0.75 + 0.25 * Math.sin(2 * Math.PI * 0.25 * t);
+      rawL[i] = (Math.random() * 2 - 1) * 0.16 * swell;
+      rawR[i] = (Math.random() * 2 - 1) * 0.16 * swell;
     }
-    return [lowpassFilter(rawL, () => 2200), lowpassFilter(rawR, () => 2400)];
+    const pass1L = lowpassFilter(rawL, () => 850);
+    const pass1R = lowpassFilter(rawR, () => 920);
+    return [lowpassFilter(pass1L, () => 780), lowpassFilter(pass1R, () => 840)];
   });
 
   // 14. Vocal "Ah" Formant Chop (C4 = 261.63Hz — plays chromatically in GravySampler!)

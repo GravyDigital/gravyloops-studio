@@ -20,9 +20,9 @@ import { ensureCc0SamplesPack } from './generateCc0Samples.js';
 const execFileAsync = promisify(execFile);
 
 export const ROOT_DIR = process.cwd();
-export const PROJECTS_DIR = path.join(ROOT_DIR, 'projects');
-export const SOUNDFONTS_DIR = path.join(ROOT_DIR, 'soundfonts');
-export const SAMPLES_DIR = path.join(ROOT_DIR, 'samples');
+export const PROJECTS_DIR = process.env.GRAVYLOOPS_PROJECTS_DIR || path.join(ROOT_DIR, 'projects');
+export const SOUNDFONTS_DIR = process.env.GRAVYLOOPS_SOUNDFONTS_DIR || path.join(ROOT_DIR, 'soundfonts');
+export const SAMPLES_DIR = process.env.GRAVYLOOPS_SAMPLES_DIR || path.join(ROOT_DIR, 'samples');
 const CURRENT_PROJECT_PATH = path.join(PROJECTS_DIR, 'current.gravy.json');
 const LEGACY_PROJECT_PATH = path.join(PROJECTS_DIR, 'current.flux.json');
 

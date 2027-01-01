@@ -54,41 +54,43 @@ export const SoundFontModal: React.FC<SoundFontModalProps> = ({ installed, progr
   const visibleCatalog = onlyCc0 ? CC0_SOUNDFONT_CATALOG.filter((c) => c.cc0Strict) : CC0_SOUNDFONT_CATALOG;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl bg-[#181d27] border border-[#343f56] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
-        <div className="px-5 py-3.5 bg-[#1e2432] border-b border-[#2f384c] flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Library className="w-5 h-5 text-[#38bdf8]" />
-            <div>
-              <h2 className="text-sm font-bold text-white">GravyLoops CC0 & Studio SoundFont Library</h2>
-              <p className="text-[11px] text-slate-400">
-                Multi-SF2 engine: install multiple CC0 acoustic banks + full 128 GM studio banks and use them together
+    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="w-full max-w-2xl daw-panel rounded-2xl shadow-[0_24px_64px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col max-h-[85vh]">
+        <div className="px-5 py-3.5 daw-toolbar flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-[#38bdf8]/15 border border-[#38bdf8]/35 flex items-center justify-center shrink-0">
+              <Library className="w-4 h-4 text-[#38bdf8]" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-sm font-extrabold text-white truncate">CC0 & Studio SoundFont Library</h2>
+              <p className="text-[11px] text-[#8c93a3] truncate">
+                Multi-SF2 engine • All banks bundled for plug-and-play orchestral, acoustic & GM instruments
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setOnlyCc0((v) => !v)}
-              className={`px-2.5 py-1 rounded-full text-[10px] font-bold border transition ${
+              className={`px-2.5 py-1 rounded-md text-[10px] font-bold border whitespace-nowrap transition ${
                 onlyCc0
-                  ? 'bg-[#2ee6a6]/20 border-[#2ee6a6] text-[#2ee6a6]'
-                  : 'bg-[#12161f] border-[#2f384d] text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#2ee6a6]/18 border-[#2ee6a6] text-[#34efb0]'
+                  : 'daw-btn text-[#9aa1b0]'
               }`}
             >
-              Strict CC0 Only
+              Strict CC0
             </button>
-            <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-[#2c3447] text-slate-400 hover:text-white">
+            <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/10 text-[#8c93a3] hover:text-white transition">
               <X className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        <div className="p-5 overflow-y-auto space-y-4">
+        <div className="p-5 overflow-y-auto space-y-3 bg-[#14161a]">
           {errorMsg && (
             <div className="p-3 rounded-lg bg-rose-500/15 border border-rose-500/40 text-xs text-rose-300">{errorMsg}</div>
           )}
 
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             {visibleCatalog.map((item) => {
               const isInstalled = installed.some((s) => s.filename.toLowerCase() === item.filename.toLowerCase());
               const prog = progress[item.id];
@@ -96,28 +98,28 @@ export const SoundFontModal: React.FC<SoundFontModalProps> = ({ installed, progr
               const pct = prog && prog.totalBytes > 0 ? Math.min(100, Math.round((prog.receivedBytes / prog.totalBytes) * 100)) : 0;
 
               return (
-                <div key={item.id} className="p-3.5 rounded-xl bg-[#131720] border border-[#2a3244] flex items-center justify-between gap-4">
+                <div key={item.id} className="p-3.5 rounded-xl daw-panel flex items-center justify-between gap-4">
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-xs font-bold text-slate-100">{item.name}</span>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-xs font-bold text-[#f1f3f7]">{item.name}</span>
                       {item.cc0Strict && (
-                        <span className="flex items-center gap-0.5 text-[10px] px-1.5 py-0.5 rounded bg-[#2ee6a6]/15 text-[#2ee6a6] font-bold">
-                          <ShieldCheck className="w-3 h-3" /> CC0 Public Domain
+                        <span className="inline-flex items-center gap-0.5 text-[9.5px] px-1.5 py-0.5 rounded bg-[#2ee6a6]/12 border border-[#2ee6a6]/30 text-[#34efb0] font-bold whitespace-nowrap">
+                          <ShieldCheck className="w-3 h-3" /> CC0
                         </span>
                       )}
                       {item.recommended && !item.cc0Strict && (
-                        <span className="flex items-center gap-0.5 text-[10px] px-1.5 py-0.5 rounded bg-[#ff9f2e]/15 text-[#ff9f2e] font-bold">
-                          <Star className="w-3 h-3" /> Studio Pick
+                        <span className="inline-flex items-center gap-0.5 text-[9.5px] px-1.5 py-0.5 rounded bg-[#ff9830]/12 border border-[#ff9830]/30 text-[#ffa23a] font-bold whitespace-nowrap">
+                          <Star className="w-3 h-3" /> Studio
                         </span>
                       )}
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#1f2636] text-[#38bdf8] font-medium">
+                      <span className="text-[9.5px] lcd-font px-1.5 py-0.5 rounded bg-[#0c0d10] border border-[#2b303a] text-[#9aa1b0] whitespace-nowrap">
                         ~{item.sizeApproxMB} MB
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400 mt-1">{item.description}</p>
-                    <div className="text-[10px] text-slate-500 mt-1">License: {item.license}</div>
+                    <p className="text-[11px] text-[#8c93a3] mt-1 leading-relaxed">{item.description}</p>
+                    <div className="text-[9.5px] text-[#636a78] mt-1">License: {item.license}</div>
                     {isDownloading && (
-                      <div className="mt-2 h-1.5 bg-[#202736] rounded-full overflow-hidden">
+                      <div className="mt-2 h-1.5 daw-well rounded-full overflow-hidden">
                         <div className="h-full bg-[#38bdf8] transition-all" style={{ width: `${pct || 15}%` }} />
                       </div>
                     )}
@@ -125,19 +127,19 @@ export const SoundFontModal: React.FC<SoundFontModalProps> = ({ installed, progr
 
                   <div className="shrink-0">
                     {isInstalled ? (
-                      <span className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#2ee6a6]/15 border border-[#2ee6a6]/40 text-xs font-semibold text-[#2ee6a6]">
-                        <CheckCircle2 className="w-3.5 h-3.5" /> Installed
+                      <span className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#2ee6a6]/12 border border-[#2ee6a6]/35 text-[11px] font-bold text-[#34efb0]">
+                        <CheckCircle2 className="w-3.5 h-3.5" /> Ready
                       </span>
                     ) : (
                       <button
                         disabled={isDownloading}
                         onClick={() => void startDownload(item.id)}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#38bdf8] hover:bg-[#5ecbfa] text-black font-semibold text-xs disabled:opacity-60 transition"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-b from-[#55cbfc] to-[#239cd4] hover:brightness-110 text-black font-extrabold text-xs disabled:opacity-60 transition"
                       >
                         {isDownloading ? (
                           <>
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                            <span>{pct ? `${pct}%` : 'Downloading...'}</span>
+                            <span>{pct ? `${pct}%` : '...'}</span>
                           </>
                         ) : (
                           <>
@@ -153,16 +155,16 @@ export const SoundFontModal: React.FC<SoundFontModalProps> = ({ installed, progr
             })}
           </div>
 
-          <div className="p-4 rounded-xl border border-dashed border-[#3b4761] bg-[#131720] flex items-center justify-between gap-4">
+          <div className="p-4 rounded-xl border border-dashed border-[#3b414f] bg-[#181a1f] flex items-center justify-between gap-4">
             <div>
-              <div className="text-xs font-bold text-slate-200">Drop In Custom SoundFonts (.sf2/.sf3) or CC0 Audio Samples (.wav/.mp3)</div>
-              <div className="text-[11px] text-slate-400">
-                Or copy directly into <code className="text-[#ff9f2e]">soundfonts/</code> or <code className="text-[#2ee6a6]">samples/</code>
+              <div className="text-xs font-bold text-[#e4e7ec]">Import Custom SoundFonts (.sf2/.sf3) or CC0 Samples (.wav/.mp3)</div>
+              <div className="text-[11px] text-[#8c93a3] mt-0.5">
+                Or drop files into <code className="text-[#ffa23a]">soundfonts/</code> or <code className="text-[#34efb0]">samples/</code>
               </div>
             </div>
-            <label className="cursor-pointer flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#242c3d] hover:bg-[#2f394f] text-xs font-semibold text-slate-100 shrink-0">
+            <label className="cursor-pointer daw-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-[#e4e7ec] shrink-0">
               <Upload className="w-3.5 h-3.5" />
-              <span>{uploading ? 'Uploading...' : 'Upload File'}</span>
+              <span>{uploading ? 'Uploading...' : 'Upload'}</span>
               <input
                 type="file"
                 accept=".sf2,.sf3,.dls,.wav,.mp3,.ogg,.flac"

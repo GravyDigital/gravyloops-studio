@@ -400,14 +400,14 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
 
   const channelColorMap = new Map(project.channels.map((c) => [c.id, c.color]));
 
-  // Pure GPU CSS 4-bar alternating phrase shading + crisp bar & beat lines (zero extra DOM nodes!)
+  // Pure GPU CSS 4-bar alternating phrase shading + crisp matte studio charcoal grid
   const makeLaneGridBg = (oddRow: boolean) => {
-    const a = oddRow ? '#1d2431' : '#212937';
-    const b = oddRow ? '#161c26' : '#19202b';
-    const beatLine = beatW >= 22 ? `repeating-linear-gradient(to right, rgba(46,58,80,0.45) 0, rgba(46,58,80,0.45) 1px, transparent 1px, transparent ${beatW}px),` : '';
+    const a = oddRow ? '#1a1c22' : '#1e2128';
+    const b = oddRow ? '#14151a' : '#17191f';
+    const beatLine = beatW >= 22 ? `repeating-linear-gradient(to right, rgba(50,55,66,0.4) 0, rgba(50,55,66,0.4) 1px, transparent 1px, transparent ${beatW}px),` : '';
     return `
-      repeating-linear-gradient(to right, rgba(78,96,128,0.75) 0, rgba(78,96,128,0.75) 1px, transparent 1px, transparent ${phrasePx}px),
-      repeating-linear-gradient(to right, rgba(50,63,86,0.7) 0, rgba(50,63,86,0.7) 1px, transparent 1px, transparent ${barPx}px),
+      repeating-linear-gradient(to right, rgba(112,120,138,0.45) 0, rgba(112,120,138,0.45) 1px, transparent 1px, transparent ${phrasePx}px),
+      repeating-linear-gradient(to right, rgba(66,72,86,0.5) 0, rgba(66,72,86,0.5) 1px, transparent 1px, transparent ${barPx}px),
       ${beatLine}
       repeating-linear-gradient(to right, ${a} 0, ${a} ${phrasePx}px, ${b} ${phrasePx}px, ${b} ${phrasePx * 2}px)
     `;
@@ -416,11 +416,11 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
   const totalTracksHeight = project.playlistTracks.length * trackH;
 
   return (
-    <div className="flex flex-col h-full bg-[#181e27] overflow-hidden">
-      {/* FL Studio Playlist Toolbar */}
-      <div className="h-10 px-3 bg-gradient-to-b from-[#232b3a] to-[#1c222e] border-b border-[#323c4e] flex items-center justify-between gap-2 shrink-0">
-        <div className="flex items-center gap-2">
-          <div className="flex items-center bg-[#141922] border border-[#2f384a] rounded-md p-0.5 gap-0.5">
+    <div className="flex flex-col h-full bg-[#131418] overflow-hidden">
+      {/* Studio Playlist Toolbar */}
+      <div className="min-h-10 py-1.5 px-3 daw-toolbar flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex items-center daw-well rounded-md p-0.5 gap-0.5">
             {(
               [
                 ['draw', <Pencil className="w-3.5 h-3.5" />, 'Draw (P)'],
@@ -432,8 +432,8 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
               <button
                 key={id}
                 onClick={() => setTool(id)}
-                className={`px-2 py-1 rounded flex items-center gap-1 text-[11px] font-semibold transition ${
-                  tool === id ? 'bg-[#ff8c32] text-black shadow-sm' : 'text-slate-400 hover:text-slate-100 hover:bg-[#1e2532]'
+                className={`px-2 py-1 rounded-[4px] flex items-center gap-1 text-[11px] font-semibold transition ${
+                  tool === id ? 'bg-[#ff9830] text-black shadow-xs' : 'text-[#8c93a3] hover:text-white hover:bg-white/5'
                 }`}
                 title={label}
               >
@@ -443,31 +443,31 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
             ))}
           </div>
 
-          <div className="flex items-center gap-1 bg-[#141922] border border-[#2f384a] rounded-md px-2 py-1">
+          <div className="flex items-center gap-1 daw-well rounded-md px-2 py-1">
             <Magnet className="w-3.5 h-3.5 text-[#38bdf8]" />
-            <select value={snapBeats} onChange={(e) => setSnapBeats(Number(e.target.value))} className="bg-transparent text-xs text-slate-200 focus:outline-none cursor-pointer">
-              <option value={4} className="bg-[#181e27]">Snap: Bar</option>
-              <option value={2} className="bg-[#181e27]">Snap: 1/2 Bar</option>
-              <option value={1} className="bg-[#181e27]">Snap: Beat</option>
-              <option value={0.5} className="bg-[#181e27]">Snap: 1/2 Beat</option>
-              <option value={0} className="bg-[#181e27]">Snap: None</option>
+            <select value={snapBeats} onChange={(e) => setSnapBeats(Number(e.target.value))} className="bg-transparent text-xs text-[#e4e7ec] focus:outline-none cursor-pointer">
+              <option value={4} className="bg-[#181a1f]">Snap: Bar</option>
+              <option value={2} className="bg-[#181a1f]">Snap: 1/2 Bar</option>
+              <option value={1} className="bg-[#181a1f]">Snap: Beat</option>
+              <option value={0.5} className="bg-[#181a1f]">Snap: 1/2 Beat</option>
+              <option value={0} className="bg-[#181a1f]">Snap: None</option>
             </select>
           </div>
 
-          <button onClick={addMarkerAtPlayhead} className="flex items-center gap-1 px-2 py-1 rounded-md bg-[#262f40] hover:bg-[#313d52] border border-[#38445c] text-[11px] font-medium text-slate-200 transition">
-            <Flag className="w-3 h-3 text-[#2ee6a6]" /> <span>+ Marker</span>
+          <button onClick={addMarkerAtPlayhead} className="daw-btn flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold text-[#e4e7ec]">
+            <Flag className="w-3 h-3 text-[#34efb0]" /> <span>+ Marker</span>
           </button>
 
-          <button onClick={addAutomationClip} className="flex items-center gap-1 px-2 py-1 rounded-md bg-[#c084fc]/15 hover:bg-[#c084fc]/25 border border-[#c084fc]/45 text-[11px] font-semibold text-[#dfb8ff] transition">
-            <Activity className="w-3 h-3" /> <span>+ Automation</span>
+          <button onClick={addAutomationClip} className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#c084fc]/14 hover:bg-[#c084fc]/24 border border-[#c084fc]/45 text-[11px] font-semibold text-[#dfb8ff] transition">
+            <Activity className="w-3 h-3" /> <span>+ Auto</span>
           </button>
 
           <button
             onClick={onToggleMicRecord}
-            className={`flex items-center gap-1 px-2 py-1 rounded-md border text-[11px] font-bold transition ${
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-md border text-[11px] font-bold transition ${
               micRecording
                 ? 'bg-rose-500 border-rose-400 text-white animate-pulse'
-                : 'bg-[#262f40] hover:bg-[#313d52] border-[#38445c] text-rose-300'
+                : 'daw-btn text-rose-400'
             }`}
             title="Record live Microphone / Line-In WAV directly onto Playlist"
           >
@@ -477,15 +477,15 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 text-xs text-slate-400">
-            <button onClick={() => setBeatW((w) => Math.max(14, w - 6))} className="p-1 rounded hover:bg-[#2a3345]"><ZoomOut className="w-3.5 h-3.5" /></button>
-            <input type="range" min={14} max={60} value={beatW} onChange={(e) => setBeatW(Number(e.target.value))} className="w-20 accent-[#ff8c32]" />
-            <button onClick={() => setBeatW((w) => Math.min(60, w + 6))} className="p-1 rounded hover:bg-[#2a3345]"><ZoomIn className="w-3.5 h-3.5" /></button>
+          <div className="flex items-center gap-1.5 text-xs text-[#8c93a3]">
+            <button onClick={() => setBeatW((w) => Math.max(14, w - 6))} className="p-1 rounded hover:bg-white/8"><ZoomOut className="w-3.5 h-3.5" /></button>
+            <input type="range" min={14} max={60} value={beatW} onChange={(e) => setBeatW(Number(e.target.value))} className="daw-slider w-20" />
+            <button onClick={() => setBeatW((w) => Math.min(60, w + 6))} className="p-1 rounded hover:bg-white/8"><ZoomIn className="w-3.5 h-3.5" /></button>
           </div>
 
-          <div className="hidden sm:flex items-center bg-[#141922] border border-[#2f384a] rounded-md p-0.5 text-[10px]">
+          <div className="hidden sm:flex items-center daw-well rounded-md p-0.5 text-[10px]">
             {([[46, 'S'], [62, 'M'], [80, 'L']] as const).map(([h, lbl]) => (
-              <button key={lbl} onClick={() => setTrackH(h)} className={`px-1.5 py-0.5 rounded font-bold ${trackH === h ? 'bg-[#333f55] text-white' : 'text-slate-400 hover:text-slate-200'}`}>
+              <button key={lbl} onClick={() => setTrackH(h)} className={`px-1.5 py-0.5 rounded font-extrabold ${trackH === h ? 'bg-[#343945] text-white' : 'text-[#7b8291] hover:text-white'}`}>
                 {lbl}
               </button>
             ))}
@@ -493,10 +493,10 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
         </div>
       </div>
 
-      {/* Main Split: FL Picker + GPU-Optimized Timeline */}
+      {/* Main Split: Studio Picker + GPU-Optimized Timeline */}
       <div className="flex-1 flex overflow-hidden">
-        <div className="w-52 bg-[#1c222d] border-r border-[#313b4d] flex flex-col shrink-0">
-          <div className="grid grid-cols-4 border-b border-[#2e384a] bg-[#161b24]">
+        <div className="w-52 bg-[#16181d] border-r border-[#0a0b0d] flex flex-col shrink-0">
+          <div className="grid grid-cols-4 border-b border-[#0a0b0d] bg-[#131418]">
             {(
               [
                 ['patterns', <Layers className="w-3.5 h-3.5" />, 'Pat'],
@@ -508,8 +508,8 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
               <button
                 key={id}
                 onClick={() => setPickerTab(id)}
-                className={`py-2 flex flex-col items-center gap-0.5 text-[9px] font-bold border-b-2 transition ${
-                  pickerTab === id ? 'border-[#ff8c32] text-white bg-[#202734]' : 'border-transparent text-slate-400 hover:text-slate-200'
+                className={`py-2 flex flex-col items-center gap-0.5 text-[9px] font-extrabold uppercase tracking-wider border-b-2 transition ${
+                  pickerTab === id ? 'border-[#ff9830] text-white bg-[#1e2128]' : 'border-transparent text-[#7b8291] hover:text-[#e4e7ec]'
                 }`}
               >
                 {icon}
@@ -668,14 +668,14 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
         </div>
 
         {/* Multi-Track Timeline Grid */}
-        <div className="flex-1 overflow-auto relative bg-[#1a202a]">
+        <div className="flex-1 overflow-auto relative bg-[#14151a]">
           <div style={{ width: HEADER_W + timelineW }} className="relative">
-            {/* Sticky 2-Row FL Header */}
-            <div className="sticky top-0 z-30 flex flex-col border-b-2 border-[#39465e] shadow-md">
-              <div className="flex h-5 bg-[#151a22] border-b border-[#273040]">
-                <div style={{ width: HEADER_W }} className="sticky left-0 z-40 bg-[#151a22] border-r border-[#354156] px-2.5 flex items-center justify-between text-[9px] font-bold uppercase tracking-wider text-slate-500">
+            {/* Sticky 2-Row Studio Header */}
+            <div className="sticky top-0 z-30 flex flex-col border-b border-[#0a0b0d] shadow-md">
+              <div className="flex h-5 bg-[#121317] border-b border-[#22252d]">
+                <div style={{ width: HEADER_W }} className="sticky left-0 z-40 bg-[#121317] border-r border-[#0a0b0d] px-2.5 flex items-center justify-between text-[9px] font-extrabold uppercase tracking-wider text-[#6f7685]">
                   <span>SECTIONS</span>
-                  <span className="text-[#ff9f2e]">{project.playlistClips.length} clips</span>
+                  <span className="text-[#ffa23a]">{project.playlistClips.length} clips</span>
                 </div>
                 <div className="relative" style={{ width: timelineW }}>
                   {(project.playlistMarkers || []).map((mk) => (
@@ -687,7 +687,7 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
                         onUpdateProject((p) => ({ ...p, playlistMarkers: (p.playlistMarkers || []).filter((x) => x.id !== mk.id) }));
                       }}
                       style={{ left: mk.beat * beatW, borderLeftColor: mk.color }}
-                      className="absolute top-0 bottom-0 pl-1.5 pr-2 border-l-[3px] bg-[#232b3a] hover:bg-[#2d384c] flex items-center text-[10px] font-bold text-slate-100 cursor-pointer select-none rounded-r-sm"
+                      className="absolute top-0 bottom-0 pl-1.5 pr-2 border-l-[3px] bg-[#22252d] hover:bg-[#2d313b] flex items-center text-[10px] font-bold text-[#f1f3f7] cursor-pointer select-none rounded-r-sm"
                     >
                       <span className="w-1.5 h-1.5 rounded-full mr-1" style={{ backgroundColor: mk.color }} />
                       {mk.name}
@@ -696,10 +696,10 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
                 </div>
               </div>
 
-              <div className="flex h-7 bg-[#1d2430]">
-                <div style={{ width: HEADER_W }} className="sticky left-0 z-40 bg-[#1d2430] border-r border-[#354156] px-2.5 flex items-center justify-between text-[10px] font-bold text-slate-300">
+              <div className="flex h-7 bg-[#1a1c22]">
+                <div style={{ width: HEADER_W }} className="sticky left-0 z-40 bg-[#1a1c22] border-r border-[#0a0b0d] px-2.5 flex items-center justify-between text-[9.5px] font-extrabold tracking-widest text-[#8c93a3]">
                   <span>TRACKS</span>
-                  <button onClick={() => onUpdateProject((p) => ({ ...p, playlistClips: [], automationClips: [] }))} className="text-slate-500 hover:text-rose-400" title="Clear Playlist">
+                  <button onClick={() => onUpdateProject((p) => ({ ...p, playlistClips: [], automationClips: [] }))} className="text-[#636a78] hover:text-rose-400" title="Clear Playlist">
                     <Trash2 className="w-3 h-3" />
                   </button>
                 </div>
@@ -719,10 +719,10 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
                         key={i}
                         style={{ width: barPx }}
                         className={`h-full relative border-r flex items-center px-1.5 ${
-                          isPhraseStart ? 'border-l border-l-[#495975]' : ''
-                        } ${isAltPhrase ? 'bg-[#19202b] border-r-[#2b3547]' : 'bg-[#212937] border-r-[#323d52]'}`}
+                          isPhraseStart ? 'border-l border-l-[#424857]' : ''
+                        } ${isAltPhrase ? 'bg-[#17191f] border-r-[#262a33]' : 'bg-[#1e2128] border-r-[#2d323c]'}`}
                       >
-                        <span className={`lcd-font text-[11px] leading-none ${isPhraseStart ? 'font-extrabold text-slate-100' : 'font-medium text-slate-400'}`}>
+                        <span className={`lcd-font text-[11px] leading-none ${isPhraseStart ? 'font-extrabold text-[#f1f3f7]' : 'font-medium text-[#7b8291]'}`}>
                           {barNum}
                         </span>
                       </div>
@@ -755,8 +755,8 @@ export const PlaylistView: React.FC<PlaylistViewProps> = ({
                 const trackAutos = (project.automationClips || []).filter((a) => a.trackIndex === track.index);
 
                 return (
-                  <div key={track.index} className="flex border-b border-[#2a3446]" style={{ height: trackH }}>
-                    <div className="sticky left-0 z-20 bg-[#202734] border-r-2 border-[#354156] px-2 flex items-center justify-between gap-1.5 shrink-0" style={{ width: HEADER_W }}>
+                  <div key={track.index} className="flex border-b border-[#252831]" style={{ height: trackH }}>
+                    <div className="sticky left-0 z-20 bg-[#1b1d23] border-r border-[#0a0b0d] px-2 flex items-center justify-between gap-1.5 shrink-0" style={{ width: HEADER_W }}>
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="w-1.5 h-8 rounded-full shrink-0" style={{ backgroundColor: track.color }} />
                         <div className="flex flex-col min-w-0">

@@ -40,6 +40,7 @@ export default function App() {
   } = useDawSync();
 
   const [activeView, setActiveView] = useState<SelectionContext['activeView']>('channel-rack');
+  const [showAiSidebar, setShowAiSidebar] = useState(false);
   const [showSoundFonts, setShowSoundFonts] = useState(false);
   const [showClaudeModal, setShowClaudeModal] = useState(false);
   const [exportingWav, setExportingWav] = useState(false);
@@ -127,7 +128,7 @@ export default function App() {
   };
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#12151b] text-slate-100 overflow-hidden">
+    <div className="h-screen w-screen flex flex-col bg-[#111215] text-[#e4e7ec] overflow-hidden">
       <TopBar
         project={project}
         transport={transport}
@@ -141,6 +142,9 @@ export default function App() {
         micRecording={micRecording}
         onToggleMicRecord={() => void toggleMicRecording()}
         midiDeviceCount={midiDevices.length}
+        showAiSidebar={showAiSidebar}
+        onToggleAiSidebar={() => setShowAiSidebar((v) => !v)}
+        aiActivityCount={activities.length}
         onTestAudio={testAudio}
         onSelectView={selectView}
         onUpdateProject={updateProject}
@@ -219,13 +223,16 @@ export default function App() {
           )}
         </main>
 
-        <AiSidebar
-          project={project}
-          selection={selection}
-          activities={activities}
-          onUpdateSelection={updateSelection}
-          onJumpToActivity={handleJumpToActivity}
-        />
+        {showAiSidebar && (
+          <AiSidebar
+            project={project}
+            selection={selection}
+            activities={activities}
+            onUpdateSelection={updateSelection}
+            onJumpToActivity={handleJumpToActivity}
+            onCollapse={() => setShowAiSidebar(false)}
+          />
+        )}
       </div>
 
       {showSoundFonts && (

@@ -417,17 +417,17 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
   const barPx = beatsPerBar * beatWidth;
   const stepPx = beatWidth / 4;
 
-  // Pure GPU CSS vertical grid lines (eliminates hundreds of DOM nodes!)
+  // Pure GPU CSS vertical grid lines (crisp matte charcoal grid)
   const gridLinesBg = `
-    repeating-linear-gradient(to right, rgba(92,112,148,0.55) 0, rgba(92,112,148,0.55) 1px, transparent 1px, transparent ${barPx}px),
-    repeating-linear-gradient(to right, rgba(56,70,96,0.55) 0, rgba(56,70,96,0.55) 1px, transparent 1px, transparent ${beatWidth}px),
-    repeating-linear-gradient(to right, rgba(35,44,62,0.45) 0, rgba(35,44,62,0.45) 1px, transparent 1px, transparent ${stepPx}px)
+    repeating-linear-gradient(to right, rgba(110,118,136,0.42) 0, rgba(110,118,136,0.42) 1px, transparent 1px, transparent ${barPx}px),
+    repeating-linear-gradient(to right, rgba(66,72,86,0.45) 0, rgba(66,72,86,0.45) 1px, transparent 1px, transparent ${beatWidth}px),
+    repeating-linear-gradient(to right, rgba(42,46,56,0.45) 0, rgba(42,46,56,0.45) 1px, transparent 1px, transparent ${stepPx}px)
   `;
 
   return (
-    <div className="flex flex-col h-full bg-[#13171f] overflow-hidden">
-      {/* Pro FL Studio Piano Roll Toolbar */}
-      <div className="px-3 py-2 bg-gradient-to-b from-[#202634] to-[#1a202b] border-b border-[#2e384b] flex flex-wrap items-center justify-between gap-2 shrink-0">
+    <div className="flex flex-col h-full bg-[#131418] overflow-hidden">
+      {/* Studio Piano Roll Toolbar */}
+      <div className="px-3 py-2 daw-toolbar flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-1.5 flex-wrap">
           <select
             value={activeChannel.id}
@@ -435,7 +435,7 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
               onUpdateProject((p) => ({ ...p, activeChannelId: e.target.value }));
               onUpdateSelection({ selectedChannelId: e.target.value });
             }}
-            className="bg-[#11151d] border border-[#343f56] rounded px-2 py-1 text-xs font-bold text-slate-100"
+            className="daw-select px-2 py-1 text-xs font-bold"
           >
             {project.channels.map((c) => (
               <option key={c.id} value={c.id}>{c.name} ({c.type})</option>
@@ -448,25 +448,25 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
               onUpdateProject((p) => ({ ...p, activePatternId: e.target.value }));
               onUpdateSelection({ selectedPatternId: e.target.value });
             }}
-            className="bg-[#11151d] border border-[#343f56] rounded px-2 py-1 text-xs text-slate-300"
+            className="daw-select px-2 py-1 text-xs text-[#cfd4de]"
           >
             {project.patterns.map((pat) => (
               <option key={pat.id} value={pat.id}>{pat.name}</option>
             ))}
           </select>
 
-          <div className="flex items-center bg-[#11151d] border border-[#2f384b] rounded p-0.5">
+          <div className="flex items-center daw-well rounded-md p-0.5 gap-0.5">
             {(
               [
                 ['draw', <Pencil className="w-3.5 h-3.5" />, 'Draw Notes (Right-click to erase)'],
-                ['select', <MousePointer2 className="w-3.5 h-3.5" />, 'Select Notes'],
+                ['select', <MousePointer2 className="w-3.5 h-3.5" />, 'Marquee Select Notes'],
                 ['erase', <Eraser className="w-3.5 h-3.5" />, 'Erase Notes'],
               ] as const
             ).map(([id, icon, title]) => (
               <button
                 key={id}
                 onClick={() => setTool(id)}
-                className={`p-1.5 rounded transition ${tool === id ? 'bg-[#ff8c32] text-black' : 'text-slate-400 hover:text-slate-200'}`}
+                className={`p-1.5 rounded-[4px] transition ${tool === id ? 'bg-[#ff9830] text-black shadow-xs' : 'text-[#8c93a3] hover:text-white hover:bg-white/5'}`}
                 title={title}
               >
                 {icon}
@@ -479,8 +479,8 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
               onClick={() => setSlideMode((s) => !s)}
               className={`flex items-center gap-1 px-2 py-1 rounded text-[11px] font-bold border transition ${
                 slideMode
-                  ? 'bg-[#2ee6a6]/20 border-[#2ee6a6] text-[#2ee6a6]'
-                  : 'bg-[#11151d] border-[#2f384b] text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#2ee6a6]/18 border-[#2ee6a6] text-[#34efb0]'
+                  : 'daw-btn text-[#9aa1b0]'
               }`}
               title="FL Studio Slide Note mode — overlap a sustained note to glide pitch!"
             >
@@ -492,7 +492,7 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
             <select
               value={chordStamp}
               onChange={(e) => setChordStamp(e.target.value)}
-              className="bg-[#11151d] border border-[#343f56] rounded px-2 py-1 text-xs text-slate-200"
+              className="daw-select px-2 py-1 text-xs"
             >
               <option value="none">Stamp: Single</option>
               {Object.keys(CHORD_STAMPS).filter((k) => k !== 'none').map((k) => (
@@ -504,7 +504,7 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
           <select
             value={snap}
             onChange={(e) => setSnap(Number(e.target.value))}
-            className="bg-[#11151d] border border-[#343f56] rounded px-2 py-1 text-xs text-slate-200"
+            className="daw-select px-2 py-1 text-xs"
           >
             <option value={1}>1/4</option>
             <option value={0.5}>1/8</option>
@@ -516,30 +516,30 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5 flex-wrap">
-          <button onClick={() => quickTransform('quantize')} className="px-2 py-1 rounded bg-[#252d3e] hover:bg-[#313c52] text-[11px] text-slate-200 flex items-center gap-1">
+          <button onClick={() => quickTransform('quantize')} className="daw-btn px-2 py-1 rounded text-[11px] text-[#e4e7ec] flex items-center gap-1">
             <Wand2 className="w-3 h-3 text-[#38bdf8]" /> Quantize
           </button>
-          <button onClick={() => quickTransform('strum')} className="px-2 py-1 rounded bg-[#252d3e] hover:bg-[#313c52] text-[11px] text-slate-200">Strum</button>
-          <button onClick={() => quickTransform('legato')} className="px-2 py-1 rounded bg-[#252d3e] hover:bg-[#313c52] text-[11px] text-slate-200">Legato</button>
-          <button onClick={() => quickTransform('humanize')} className="px-2 py-1 rounded bg-[#252d3e] hover:bg-[#313c52] text-[11px] text-slate-200 flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-[#2ee6a6]" /> Humanize
+          <button onClick={() => quickTransform('strum')} className="daw-btn px-2 py-1 rounded text-[11px] text-[#cfd4de]">Strum</button>
+          <button onClick={() => quickTransform('legato')} className="daw-btn px-2 py-1 rounded text-[11px] text-[#cfd4de]">Legato</button>
+          <button onClick={() => quickTransform('humanize')} className="daw-btn px-2 py-1 rounded text-[11px] text-[#e4e7ec] flex items-center gap-1">
+            <Sparkles className="w-3 h-3 text-[#34efb0]" /> Humanize
           </button>
-          <button onClick={duplicateNotes} className="px-2 py-1 rounded bg-[#252d3e] hover:bg-[#313c52] text-[11px] text-slate-200 flex items-center gap-1" title="Ctrl+B">
-            <CopyPlus className="w-3 h-3 text-[#ff9f2e]" /> Dup
+          <button onClick={duplicateNotes} className="daw-btn px-2 py-1 rounded text-[11px] text-[#e4e7ec] flex items-center gap-1" title="Ctrl+B">
+            <CopyPlus className="w-3 h-3 text-[#ffa23a]" /> Dup
           </button>
-          <button onClick={() => quickTransform('down')} className="px-1.5 py-1 rounded bg-[#252d3e] hover:bg-[#313c52] text-[11px] text-slate-300"><ArrowDown className="w-3 h-3 inline" /></button>
-          <button onClick={() => quickTransform('up')} className="px-1.5 py-1 rounded bg-[#252d3e] hover:bg-[#313c52] text-[11px] text-slate-300"><ArrowUp className="w-3 h-3 inline" /></button>
-          <input type="range" min={44} max={148} value={beatWidth} onChange={(e) => setBeatWidth(Number(e.target.value))} className="w-16 accent-[#ff8c32]" title="Zoom" />
-          <label className="flex items-center gap-1 text-[11px] text-slate-400 cursor-pointer">
-            <input type="checkbox" checked={highlightScale} onChange={(e) => setHighlightScale(e.target.checked)} className="accent-[#ff8c32]" /> Scale
+          <button onClick={() => quickTransform('down')} className="daw-btn px-1.5 py-1 rounded text-[11px] text-[#cfd4de]"><ArrowDown className="w-3 h-3 inline" /></button>
+          <button onClick={() => quickTransform('up')} className="daw-btn px-1.5 py-1 rounded text-[11px] text-[#cfd4de]"><ArrowUp className="w-3 h-3 inline" /></button>
+          <input type="range" min={44} max={148} value={beatWidth} onChange={(e) => setBeatWidth(Number(e.target.value))} className="daw-slider w-16" title="Horizontal Zoom" />
+          <label className="flex items-center gap-1 text-[11px] text-[#9aa1b0] cursor-pointer">
+            <input type="checkbox" checked={highlightScale} onChange={(e) => setHighlightScale(e.target.checked)} className="accent-[#ff9830]" /> Scale
           </label>
-          <label className="flex items-center gap-1 text-[11px] text-slate-400 cursor-pointer">
-            <input type="checkbox" checked={showGhost} onChange={(e) => setShowGhost(e.target.checked)} className="accent-[#ff8c32]" /> Ghost
+          <label className="flex items-center gap-1 text-[11px] text-[#9aa1b0] cursor-pointer">
+            <input type="checkbox" checked={showGhost} onChange={(e) => setShowGhost(e.target.checked)} className="accent-[#ff9830]" /> Ghost
           </label>
           {selection.selectedBarRange && (
             <button
               onClick={() => onSetLoopRange((selection.selectedBarRange![0] - 1) * beatsPerBar, selection.selectedBarRange![1] * beatsPerBar)}
-              className="px-2 py-1 rounded bg-[#2ee6a6]/15 border border-[#2ee6a6]/45 text-[11px] font-bold text-[#2ee6a6] flex items-center gap-1"
+              className="px-2 py-1 rounded bg-[#2ee6a6]/15 border border-[#2ee6a6]/45 text-[11px] font-bold text-[#34efb0] flex items-center gap-1"
             >
               <Pin className="w-3 h-3" /> Loop {selection.selectedBarRange[0]}–{selection.selectedBarRange[1]}
             </button>
@@ -551,8 +551,8 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
       <div className="flex-1 overflow-auto relative">
         <div style={{ width: KEY_W + gridWidth }} className="relative">
           {/* Sticky Bar Ruler */}
-          <div className="sticky top-0 z-30 flex bg-[#1c222e] border-b-2 border-[#36425a] h-7">
-            <div style={{ width: KEY_W }} className="sticky left-0 z-40 bg-[#1c222e] border-r-2 border-[#36425a] flex items-center justify-center text-[10px] text-slate-300 font-bold">
+          <div className="sticky top-0 z-30 flex bg-[#1b1d23] border-b border-[#0a0b0d] shadow-md h-7">
+            <div style={{ width: KEY_W }} className="sticky left-0 z-40 bg-[#1b1d23] border-r border-[#0a0b0d] flex items-center justify-center text-[9.5px] tracking-widest text-[#8c93a3] font-extrabold">
               {activeChannel.type === 'drums' ? 'PADS' : 'KEYS'}
             </div>
             <div className="flex relative" style={{ width: gridWidth }}>
@@ -566,8 +566,8 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
                     onMouseDown={() => handleRulerMouseDown(barNum)}
                     onMouseEnter={() => handleRulerMouseEnter(barNum)}
                     style={{ width: barPx }}
-                    className={`h-full border-r border-[#334059] px-2 flex items-center text-[11px] lcd-font cursor-pointer select-none transition ${
-                      isSelectedBar ? 'bg-[#2ee6a6]/25 text-[#2ee6a6] font-bold' : idx % 2 === 0 ? 'bg-[#202736] text-slate-200 font-bold' : 'bg-[#1a202c] text-slate-400'
+                    className={`h-full border-r border-[#2d323c] px-2 flex items-center text-[11px] lcd-font cursor-pointer select-none transition ${
+                      isSelectedBar ? 'bg-[#2ee6a6]/22 text-[#34efb0] font-bold' : idx % 2 === 0 ? 'bg-[#20232b] text-[#e4e7ec] font-bold' : 'bg-[#181a1f] text-[#7b8291]'
                     }`}
                   >
                     {barNum}
@@ -578,8 +578,8 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
           </div>
 
           <div className="flex relative">
-            {/* Authentic Realistic Piano Keys (White + Black 3D Keys) */}
-            <div style={{ width: KEY_W, height: gridHeight }} className="sticky left-0 z-20 bg-[#141820] border-r-2 border-[#36425a] shrink-0">
+            {/* Realistic 3D Piano Keys */}
+            <div style={{ width: KEY_W, height: gridHeight }} className="sticky left-0 z-20 bg-[#111215] border-r border-[#0a0b0d] shadow-[2px_0_8px_rgba(0,0,0,0.5)] shrink-0">
               {rows.map((r) => (
                 <div
                   key={r.midi}
@@ -587,12 +587,12 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
                   style={{ height: ROW_H }}
                   className={`flex items-center justify-end pr-2 text-[10px] border-b cursor-pointer active:brightness-125 select-none transition-colors ${
                     activeChannel.type === 'drums'
-                      ? 'bg-[#202736] hover:bg-[#2c354a] text-slate-200 border-[#2d364a] font-semibold'
+                      ? 'bg-gradient-to-b from-[#252831] to-[#1e2128] hover:brightness-115 text-[#e4e7ec] border-[#111215] font-semibold'
                       : r.isBlack
-                      ? 'bg-gradient-to-r from-[#161a24] to-[#0c0f15] text-slate-400 border-[#1d2330] w-[72%] rounded-r-sm shadow-md'
+                      ? 'bg-gradient-to-r from-[#23262e] via-[#14161b] to-[#0a0b0e] text-[#8c93a3] border-[#0a0b0e] w-[72%] rounded-r-sm shadow-[2px_1px_4px_rgba(0,0,0,0.7)]'
                       : r.isC
-                      ? 'bg-gradient-to-r from-[#dde3ee] to-[#f1f5f9] text-[#0f172a] border-[#94a3b8] font-extrabold'
-                      : 'bg-gradient-to-r from-[#cbd5e1] to-[#e2e8f0] text-[#334155] border-[#94a3b8]/60 hover:bg-white'
+                      ? 'bg-gradient-to-r from-[#dce2ec] to-[#f8fafc] text-[#0f172a] border-[#94a3b8] font-extrabold'
+                      : 'bg-gradient-to-r from-[#cbd2de] to-[#e8edf5] text-[#334155] border-[#94a3b8]/60 hover:bg-white'
                   }`}
                 >
                   <span className="truncate">{r.label}</span>
@@ -617,8 +617,8 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
                     key={r.midi}
                     style={{ top: idx * ROW_H, height: ROW_H }}
                     className={`absolute left-0 right-0 border-b pointer-events-none ${
-                      r.isC ? 'border-[#3d4a66]' : 'border-[#1f2634]'
-                    } ${r.isBlack ? 'bg-[#10141c]/80' : inScale ? 'bg-[#1d2433]/65' : 'bg-[#151a24]/75'}`}
+                      r.isC ? 'border-[#3d4352]' : 'border-[#1d2027]'
+                    } ${r.isBlack ? 'bg-[#111216]/85' : inScale ? 'bg-[#1d2028]/70' : 'bg-[#15171c]/80'}`}
                   />
                 );
               })}
@@ -718,12 +718,12 @@ export const PianoRoll: React.FC<PianoRollProps> = ({
       </div>
 
       {/* FL Studio Velocity / Pan Stalk Lane */}
-      <div className="h-20 bg-[#151a24] border-t border-[#2e384b] flex shrink-0 overflow-hidden">
-        <div style={{ width: KEY_W }} className="bg-[#1a202c] border-r-2 border-[#36425a] flex flex-col items-center justify-center gap-1 shrink-0 px-1.5">
-          <button onClick={() => setLaneMode('velocity')} className={`w-full py-0.5 rounded text-[9px] font-bold ${laneMode === 'velocity' ? 'bg-[#ff8c32] text-black' : 'text-slate-400 hover:text-slate-200'}`}>
+      <div className="h-20 bg-[#121317] border-t border-[#0a0b0d] flex shrink-0 overflow-hidden">
+        <div style={{ width: KEY_W }} className="bg-[#181a1f] border-r border-[#0a0b0d] flex flex-col items-center justify-center gap-1 shrink-0 px-1.5">
+          <button onClick={() => setLaneMode('velocity')} className={`w-full py-0.5 rounded text-[9px] font-extrabold tracking-wider ${laneMode === 'velocity' ? 'bg-[#ff9830] text-black' : 'text-[#7b8291] hover:text-white'}`}>
             VEL
           </button>
-          <button onClick={() => setLaneMode('pan')} className={`w-full py-0.5 rounded text-[9px] font-bold ${laneMode === 'pan' ? 'bg-[#38bdf8] text-black' : 'text-slate-400 hover:text-slate-200'}`}>
+          <button onClick={() => setLaneMode('pan')} className={`w-full py-0.5 rounded text-[9px] font-extrabold tracking-wider ${laneMode === 'pan' ? 'bg-[#38bdf8] text-black' : 'text-[#7b8291] hover:text-white'}`}>
             PAN
           </button>
         </div>

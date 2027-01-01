@@ -58,13 +58,14 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
   const [selectedPadMidi, setSelectedPadMidi] = useState<number>(36);
   const [uploadingSample, setUploadingSample] = useState(false);
   const [pressedMidi, setPressedMidi] = useState<number | null>(null);
+  const [activePadHit, setActivePadHit] = useState<number | null>(null);
 
   const channel: Channel | undefined =
     project.channels.find((c) => c.id === project.activeChannelId) || project.channels[0];
 
   if (!channel) {
     return (
-      <div className="h-full flex items-center justify-center text-slate-400 text-sm">
+      <div className="h-full flex items-center justify-center bg-[#141519] text-[#8c93a3] text-sm">
         Select or add a channel in the Channel Rack to customize its sound.
       </div>
     );
@@ -137,15 +138,18 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
   const activePadOv = channel.drums?.padOverrides?.[selectedPadMidi] || {};
 
   return (
-    <div className="flex flex-col h-full bg-[#13171f] overflow-hidden">
-      {/* Hardware Rack Header */}
-      <div className="px-4 py-2.5 bg-gradient-to-b from-[#212836] to-[#1a202c] border-b border-[#2e384b] flex flex-wrap items-center justify-between gap-2 shrink-0">
+    <div className="flex flex-col h-full bg-[#131418] overflow-hidden">
+      {/* Brushed Hardware Rack Selector Header */}
+      <div className="px-4 py-2 daw-toolbar flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2.5">
-          <span className="w-3 h-7 rounded-sm shadow" style={{ backgroundColor: channel.color }} />
+          <span
+            className="w-2.5 h-6 rounded-sm"
+            style={{ backgroundColor: channel.color, boxShadow: `0 0 10px ${channel.color}88` }}
+          />
           <select
             value={channel.id}
             onChange={(e) => onUpdateProject((p) => ({ ...p, activeChannelId: e.target.value }))}
-            className="bg-[#11151d] border border-[#354059] rounded px-2.5 py-1 text-xs font-bold text-slate-100"
+            className="daw-select px-2.5 py-1 text-xs font-bold"
           >
             {project.channels.map((c) => (
               <option key={c.id} value={c.id}>{c.name} [{c.type.toUpperCase()}]</option>
@@ -155,24 +159,29 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
           <input
             value={channel.name}
             onChange={(e) => patchChannel({ name: e.target.value })}
-            className="bg-[#11151d] border border-[#2c3548] rounded px-2 py-1 text-xs text-slate-200 w-44"
+            className="daw-well rounded px-2.5 py-1 text-xs text-[#e4e7ec] w-44 focus:outline-none focus:border-[#ff9830]"
             placeholder="Rename instrument"
           />
         </div>
 
-        <span className="text-[11px] text-slate-400">
-          Routed to <strong className="text-[#ff9f2e]">Mixer Insert {channel.mixerTrackId || 'Master'}</strong>
-        </span>
+        <div className="daw-well px-2.5 py-1 rounded-md text-[11px] text-[#8c93a3]">
+          Routed to <strong className="lcd-font lcd-amber ml-1">FX {channel.mixerTrackId || 'MASTER'}</strong>
+        </div>
       </div>
 
-      {/* Main Rack Panel */}
+      {/* Main Rack Faceplate */}
       <div className="flex-1 overflow-y-auto p-4">
         {channel.type === 'synth' && channel.synth && (
           <div className="max-w-5xl mx-auto space-y-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#1f2636] to-[#181e2b] border border-[#333f57] rounded-xl p-3.5 shadow-lg">
-              <div>
-                <div className="text-xs font-extrabold text-[#ff9f2e] uppercase tracking-wider">GravySynth — Polyphonic Analog / SuperSaw / 808 Engine</div>
-                <div className="text-[11px] text-slate-400">28 Genre Presets • Dual Oscillators • 7-Voice Stereo Unison • Resonant Filter • FL Pitch Slides</div>
+            <div className="daw-panel rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#ffb74d] to-[#ff7b1c]" />
+              <div className="pl-2">
+                <div className="text-xs font-extrabold text-[#ffa23a] uppercase tracking-[0.12em]">
+                  GravySynth — Analog / SuperSaw / 808 Engine
+                </div>
+                <div className="text-[11px] text-[#8c93a3] mt-0.5">
+                  28 Genre Presets • 7-Voice Stereo Unison • Resonant Filter • FL Pitch Slides
+                </div>
               </div>
               <select
                 value={channel.synth.presetName}
@@ -180,7 +189,7 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
                   const preset = SYNTH_PRESETS[e.target.value];
                   if (preset) patchChannel({ synth: { ...preset } });
                 }}
-                className="bg-[#0f131b] border border-[#445370] rounded-md px-3 py-1.5 text-xs font-bold text-slate-100"
+                className="daw-select px-3 py-1.5 text-xs font-bold"
               >
                 {Object.keys(SYNTH_PRESETS).map((name) => (
                   <option key={name} value={name}>Preset: {name}</option>
@@ -189,76 +198,76 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-              <SectionCard title="Oscillator 1 & SuperSaw Unison">
+              <HardwareModule title="Oscillator 1 & SuperSaw">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] text-slate-400">Waveform</span>
-                  <select value={channel.synth.osc1Wave} onChange={(e) => patchSynth({ osc1Wave: e.target.value as OscWaveform })} className="bg-[#10141c] border border-[#30384a] rounded px-2 py-1 text-xs text-slate-200">
+                  <span className="text-[10px] uppercase tracking-wider font-bold text-[#7b8291]">Wave</span>
+                  <select value={channel.synth.osc1Wave} onChange={(e) => patchSynth({ osc1Wave: e.target.value as OscWaveform })} className="daw-select px-2 py-1 text-xs">
                     {['supersaw', 'sawtooth', 'square', 'triangle', 'sine'].map((w) => <option key={w} value={w}>{w}</option>)}
                   </select>
                 </div>
-                <div className="flex justify-around">
+                <div className="flex justify-around pt-1">
                   <Knob label="Gain" value={channel.synth.osc1Gain} min={0} max={1} defaultValue={0.8} displayValue={`${Math.round(channel.synth.osc1Gain * 100)}%`} onChange={(osc1Gain) => patchSynth({ osc1Gain })} />
                   <Knob label="Voices" value={channel.synth.unisonVoices} min={1} max={7} defaultValue={3} displayValue={`${Math.round(channel.synth.unisonVoices)}`} onChange={(v) => patchSynth({ unisonVoices: Math.round(v) })} />
                   <Knob label="Spread" value={channel.synth.unisonSpread} min={0} max={60} defaultValue={16} displayValue={`${Math.round(channel.synth.unisonSpread)}ct`} onChange={(unisonSpread) => patchSynth({ unisonSpread })} />
                 </div>
-              </SectionCard>
+              </HardwareModule>
 
-              <SectionCard title="Oscillator 2 + Sub & Noise">
+              <HardwareModule title="Oscillator 2 + Sub & Noise">
                 <div className="flex items-center justify-between mb-3">
-                  <select value={channel.synth.osc2Wave} onChange={(e) => patchSynth({ osc2Wave: e.target.value as OscWaveform })} className="bg-[#10141c] border border-[#30384a] rounded px-2 py-1 text-xs text-slate-200">
+                  <select value={channel.synth.osc2Wave} onChange={(e) => patchSynth({ osc2Wave: e.target.value as OscWaveform })} className="daw-select px-2 py-1 text-xs">
                     {['sawtooth', 'square', 'triangle', 'sine', 'supersaw'].map((w) => <option key={w} value={w}>{w}</option>)}
                   </select>
-                  <select value={channel.synth.osc2Octave} onChange={(e) => patchSynth({ osc2Octave: Number(e.target.value) })} className="bg-[#10141c] border border-[#30384a] rounded px-2 py-1 text-xs text-slate-200">
+                  <select value={channel.synth.osc2Octave} onChange={(e) => patchSynth({ osc2Octave: Number(e.target.value) })} className="daw-select px-2 py-1 text-xs">
                     {[-2, -1, 0, 1, 2].map((o) => <option key={o} value={o}>Oct {o >= 0 ? `+${o}` : o}</option>)}
                   </select>
                 </div>
-                <div className="flex justify-around">
+                <div className="flex justify-around pt-1">
                   <Knob label="Osc2" value={channel.synth.osc2Gain} min={0} max={1} defaultValue={0.4} displayValue={`${Math.round(channel.synth.osc2Gain * 100)}%`} onChange={(osc2Gain) => patchSynth({ osc2Gain })} />
                   <Knob label="Sub" value={channel.synth.subOscGain} min={0} max={1} defaultValue={0.2} color="#38bdf8" displayValue={`${Math.round(channel.synth.subOscGain * 100)}%`} onChange={(subOscGain) => patchSynth({ subOscGain })} />
                   <Knob label="Noise" value={channel.synth.noiseGain} min={0} max={0.4} defaultValue={0.02} color="#94a3b8" displayValue={`${Math.round(channel.synth.noiseGain * 250)}%`} onChange={(noiseGain) => patchSynth({ noiseGain })} />
                 </div>
-              </SectionCard>
+              </HardwareModule>
 
-              <SectionCard title="Resonant Filter & Response">
+              <HardwareModule title="Resonant Filter">
                 <div className="flex items-center justify-between mb-2">
-                  <select value={channel.synth.filterType} onChange={(e) => patchSynth({ filterType: e.target.value as FilterType })} className="bg-[#10141c] border border-[#30384a] rounded px-2 py-0.5 text-xs text-slate-200">
+                  <select value={channel.synth.filterType} onChange={(e) => patchSynth({ filterType: e.target.value as FilterType })} className="daw-select px-2 py-0.5 text-xs">
                     {['lowpass', 'highpass', 'bandpass', 'notch'].map((t) => <option key={t} value={t}>{t}</option>)}
                   </select>
-                  <span className="text-[10px] lcd-font text-[#2ee6a6]">{Math.round(channel.synth.filterCutoff)} Hz</span>
+                  <span className="text-[10.5px] lcd-font lcd-mint font-bold">{Math.round(channel.synth.filterCutoff)} Hz</span>
                 </div>
                 <FilterCurveSvg cutoff={channel.synth.filterCutoff} resonance={channel.synth.filterResonance} type={channel.synth.filterType} />
-                <div className="flex justify-around mt-2">
+                <div className="flex justify-around mt-2.5">
                   <Knob label="Cutoff" value={channel.synth.filterCutoff} min={60} max={16000} defaultValue={1600} color="#2ee6a6" displayValue={`${Math.round(channel.synth.filterCutoff)}`} onChange={(filterCutoff) => patchSynth({ filterCutoff })} />
                   <Knob label="Res" value={channel.synth.filterResonance} min={0.5} max={18} defaultValue={1.8} color="#2ee6a6" displayValue={channel.synth.filterResonance.toFixed(1)} onChange={(filterResonance) => patchSynth({ filterResonance })} />
                   <Knob label="Env" value={channel.synth.filterEnvAmount} min={-4000} max={10000} defaultValue={2500} bipolar color="#38bdf8" displayValue={`${Math.round(channel.synth.filterEnvAmount)}`} onChange={(filterEnvAmount) => patchSynth({ filterEnvAmount })} />
                   <Knob label="Drive" value={channel.synth.drive} min={0} max={1} defaultValue={0.15} color="#fb7185" displayValue={`${Math.round(channel.synth.drive * 100)}%`} onChange={(drive) => patchSynth({ drive })} />
                 </div>
-              </SectionCard>
+              </HardwareModule>
 
-              <SectionCard title="Amp Envelope (ADSR)">
-                <AdsrCurveSvg env={channel.synth.ampEnv} color="#ff8c32" />
-                <div className="flex justify-around mt-2">
+              <HardwareModule title="Amp Envelope (ADSR)">
+                <AdsrCurveSvg env={channel.synth.ampEnv} color="#ff9830" />
+                <div className="flex justify-around mt-2.5">
                   <Knob label="Atk" value={channel.synth.ampEnv.attack} min={0.002} max={2.5} defaultValue={0.01} displayValue={`${channel.synth.ampEnv.attack.toFixed(2)}s`} onChange={(attack) => patchSynth({ ampEnv: { ...channel.synth!.ampEnv, attack } })} />
                   <Knob label="Dec" value={channel.synth.ampEnv.decay} min={0.01} max={3} defaultValue={0.4} displayValue={`${channel.synth.ampEnv.decay.toFixed(2)}s`} onChange={(decay) => patchSynth({ ampEnv: { ...channel.synth!.ampEnv, decay } })} />
                   <Knob label="Sus" value={channel.synth.ampEnv.sustain} min={0} max={1} defaultValue={0.7} displayValue={`${Math.round(channel.synth.ampEnv.sustain * 100)}%`} onChange={(sustain) => patchSynth({ ampEnv: { ...channel.synth!.ampEnv, sustain } })} />
                   <Knob label="Rel" value={channel.synth.ampEnv.release} min={0.02} max={3.5} defaultValue={0.35} displayValue={`${channel.synth.ampEnv.release.toFixed(2)}s`} onChange={(release) => patchSynth({ ampEnv: { ...channel.synth!.ampEnv, release } })} />
                 </div>
-              </SectionCard>
+              </HardwareModule>
 
-              <SectionCard title="Filter Envelope (ADSR)">
+              <HardwareModule title="Filter Envelope (ADSR)">
                 <AdsrCurveSvg env={channel.synth.filterEnv} color="#2ee6a6" />
-                <div className="flex justify-around mt-2">
+                <div className="flex justify-around mt-2.5">
                   <Knob label="Atk" value={channel.synth.filterEnv.attack} min={0.002} max={2.5} defaultValue={0.01} color="#2ee6a6" displayValue={`${channel.synth.filterEnv.attack.toFixed(2)}s`} onChange={(attack) => patchSynth({ filterEnv: { ...channel.synth!.filterEnv, attack } })} />
                   <Knob label="Dec" value={channel.synth.filterEnv.decay} min={0.01} max={3} defaultValue={0.4} color="#2ee6a6" displayValue={`${channel.synth.filterEnv.decay.toFixed(2)}s`} onChange={(decay) => patchSynth({ filterEnv: { ...channel.synth!.filterEnv, decay } })} />
                   <Knob label="Sus" value={channel.synth.filterEnv.sustain} min={0} max={1} defaultValue={0.3} color="#2ee6a6" displayValue={`${Math.round(channel.synth.filterEnv.sustain * 100)}%`} onChange={(sustain) => patchSynth({ filterEnv: { ...channel.synth!.filterEnv, sustain } })} />
                   <Knob label="Rel" value={channel.synth.filterEnv.release} min={0.02} max={3} defaultValue={0.3} color="#2ee6a6" displayValue={`${channel.synth.filterEnv.release.toFixed(2)}s`} onChange={(release) => patchSynth({ filterEnv: { ...channel.synth!.filterEnv, release } })} />
                 </div>
-              </SectionCard>
+              </HardwareModule>
 
-              <SectionCard title="Modulation LFO">
+              <HardwareModule title="Modulation LFO">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] text-slate-400">Target</span>
-                  <select value={channel.synth.lfoTarget} onChange={(e) => patchSynth({ lfoTarget: e.target.value as LfoTarget })} className="bg-[#10141c] border border-[#30384a] rounded px-2 py-1 text-xs text-slate-200">
+                  <span className="text-[10px] uppercase tracking-wider font-bold text-[#7b8291]">Target</span>
+                  <select value={channel.synth.lfoTarget} onChange={(e) => patchSynth({ lfoTarget: e.target.value as LfoTarget })} className="daw-select px-2 py-1 text-xs">
                     {['none', 'filter', 'pitch', 'amp'].map((t) => <option key={t} value={t}>{t}</option>)}
                   </select>
                 </div>
@@ -266,17 +275,18 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
                   <Knob label="Rate" value={channel.synth.lfoRate} min={0.1} max={16} defaultValue={2} color="#c084fc" displayValue={`${channel.synth.lfoRate.toFixed(1)}Hz`} onChange={(lfoRate) => patchSynth({ lfoRate })} />
                   <Knob label="Depth" value={channel.synth.lfoDepth} min={0} max={1} defaultValue={0.1} color="#c084fc" displayValue={`${Math.round(channel.synth.lfoDepth * 100)}%`} onChange={(lfoDepth) => patchSynth({ lfoDepth })} />
                 </div>
-              </SectionCard>
+              </HardwareModule>
             </div>
           </div>
         )}
 
         {channel.type === 'fm' && channel.fm && (
           <div className="max-w-4xl mx-auto space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#1f2536] to-[#181e2b] border border-[#333f57] rounded-xl p-3.5 shadow-lg">
-              <div>
-                <div className="text-xs font-extrabold text-[#c084fc] uppercase tracking-wider">GravyFM (Sytrus-Style FM Engine)</div>
-                <div className="text-[11px] text-slate-400">14 Studio Presets • DX7 E-Pianos, Rhodes, House Bass, Vibraphone, Tubular Bells & FM Guitar</div>
+            <div className="daw-panel rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#c084fc]" />
+              <div className="pl-2">
+                <div className="text-xs font-extrabold text-[#c084fc] uppercase tracking-[0.12em]">GravyFM — Sytrus-Style FM Synthesizer</div>
+                <div className="text-[11px] text-[#8c93a3] mt-0.5">14 Studio Presets • DX7 E-Pianos, Rhodes, House Bass, Vibraphone, Tubular Bells & FM Guitar</div>
               </div>
               <select
                 value={channel.fm.presetName}
@@ -284,54 +294,57 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
                   const preset = FM_PRESETS[e.target.value];
                   if (preset) patchChannel({ fm: { ...preset } });
                 }}
-                className="bg-[#0f131b] border border-[#445370] rounded-md px-3 py-1.5 text-xs font-bold text-slate-100"
+                className="daw-select px-3 py-1.5 text-xs font-bold"
               >
                 {Object.keys(FM_PRESETS).map((name) => <option key={name} value={name}>Preset: {name}</option>)}
               </select>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <SectionCard title="Operator 1 (Primary Mod)">
+              <HardwareModule title="Operator 1 (Primary Mod)">
                 <div className="flex justify-around mt-4">
                   <Knob label="Ratio" value={channel.fm.mod1Ratio} min={0.5} max={16} defaultValue={2} color="#38bdf8" displayValue={channel.fm.mod1Ratio.toFixed(1)} onChange={(mod1Ratio) => patchFm({ mod1Ratio })} />
                   <Knob label="Index" value={channel.fm.mod1Index} min={0} max={900} defaultValue={200} color="#38bdf8" displayValue={`${Math.round(channel.fm.mod1Index)}`} onChange={(mod1Index) => patchFm({ mod1Index })} />
                   <Knob label="Decay" value={channel.fm.mod1Decay} min={0.02} max={3} defaultValue={0.5} color="#38bdf8" displayValue={`${channel.fm.mod1Decay.toFixed(2)}s`} onChange={(mod1Decay) => patchFm({ mod1Decay })} />
                 </div>
-              </SectionCard>
-              <SectionCard title="Operator 2 (Harmonic Tine)">
+              </HardwareModule>
+              <HardwareModule title="Operator 2 (Harmonic Tine)">
                 <div className="flex justify-around mt-4">
                   <Knob label="Ratio" value={channel.fm.mod2Ratio} min={0.5} max={16} defaultValue={7} color="#c084fc" displayValue={channel.fm.mod2Ratio.toFixed(1)} onChange={(mod2Ratio) => patchFm({ mod2Ratio })} />
                   <Knob label="Index" value={channel.fm.mod2Index} min={0} max={700} defaultValue={100} color="#c084fc" displayValue={`${Math.round(channel.fm.mod2Index)}`} onChange={(mod2Index) => patchFm({ mod2Index })} />
                   <Knob label="Cutoff" value={channel.fm.filterCutoff} min={500} max={18000} defaultValue={8000} color="#2ee6a6" displayValue={`${Math.round(channel.fm.filterCutoff)}Hz`} onChange={(filterCutoff) => patchFm({ filterCutoff })} />
                 </div>
-              </SectionCard>
-              <SectionCard title="Amp Envelope">
+              </HardwareModule>
+              <HardwareModule title="Amp Envelope">
                 <AdsrCurveSvg env={channel.fm.ampEnv} color="#c084fc" />
-                <div className="flex justify-around mt-2">
+                <div className="flex justify-around mt-2.5">
                   <Knob label="Atk" value={channel.fm.ampEnv.attack} min={0.002} max={1.5} defaultValue={0.005} displayValue={`${channel.fm.ampEnv.attack.toFixed(2)}s`} onChange={(attack) => patchFm({ ampEnv: { ...channel.fm!.ampEnv, attack } })} />
                   <Knob label="Dec" value={channel.fm.ampEnv.decay} min={0.05} max={3} defaultValue={1.2} displayValue={`${channel.fm.ampEnv.decay.toFixed(2)}s`} onChange={(decay) => patchFm({ ampEnv: { ...channel.fm!.ampEnv, decay } })} />
                   <Knob label="Sus" value={channel.fm.ampEnv.sustain} min={0} max={1} defaultValue={0.3} displayValue={`${Math.round(channel.fm.ampEnv.sustain * 100)}%`} onChange={(sustain) => patchFm({ ampEnv: { ...channel.fm!.ampEnv, sustain } })} />
                   <Knob label="Rel" value={channel.fm.ampEnv.release} min={0.05} max={2.5} defaultValue={0.5} displayValue={`${channel.fm.ampEnv.release.toFixed(2)}s`} onChange={(release) => patchFm({ ampEnv: { ...channel.fm!.ampEnv, release } })} />
                 </div>
-              </SectionCard>
+              </HardwareModule>
             </div>
           </div>
         )}
 
         {channel.type === 'drums' && channel.drums && (
           <div className="max-w-4xl mx-auto space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#241f2a] to-[#1a1f2c] border border-[#3a3548] rounded-xl p-3.5 shadow-lg">
-              <div>
-                <div className="text-xs font-extrabold text-[#ff6b4a] uppercase tracking-wider">GravyDrums (FPC 8-Kit Drum Machine)</div>
-                <div className="text-[11px] text-slate-400">Click any pad to audition & tune individually</div>
+            <div className="daw-panel rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#ff6b4a]" />
+              <div className="pl-2">
+                <div className="text-xs font-extrabold text-[#ff6b4a] uppercase tracking-[0.12em]">GravyDrums — FPC 8-Kit Drum Machine</div>
+                <div className="text-[11px] text-[#8c93a3] mt-0.5">Click any MPC pad to audition and tune individually</div>
               </div>
-              <div className="flex flex-wrap gap-1">
+              <div className="flex flex-wrap gap-1 daw-well p-1 rounded-lg">
                 {(['trap', 'tr808', 'tr909', 'house', 'boomBap', 'acoustic', 'lofi', 'dnb'] as DrumKitId[]).map((kit) => (
                   <button
                     key={kit}
                     onClick={() => patchChannel({ drums: { ...DRUM_KIT_PRESETS[kit], padOverrides: channel.drums?.padOverrides } })}
-                    className={`px-2 py-1 rounded text-[11px] font-bold uppercase transition ${
-                      channel.drums!.kit === kit ? 'bg-[#ff6b4a] text-black' : 'bg-[#12161e] text-slate-300 hover:bg-[#252d3f]'
+                    className={`px-2 py-1 rounded text-[10.5px] font-extrabold uppercase transition ${
+                      channel.drums!.kit === kit
+                        ? 'bg-[#ff6b4a] text-black shadow-[0_0_10px_rgba(255,107,74,0.45)]'
+                        : 'text-[#8c93a3] hover:text-white hover:bg-white/5'
                     }`}
                   >
                     {kit}
@@ -341,7 +354,7 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <SectionCard title="Global Kit Tone & Dynamics">
+              <HardwareModule title="Global Kit Tone & Dynamics">
                 <div className="flex justify-around py-1">
                   <Knob label="Tune" value={channel.drums.tune} min={-12} max={12} defaultValue={0} bipolar displayValue={`${Math.round(channel.drums.tune)}st`} onChange={(tune) => patchDrums({ tune })} />
                   <Knob label="Punch" value={channel.drums.punch} min={0} max={1} defaultValue={0.8} displayValue={`${Math.round(channel.drums.punch * 100)}%`} onChange={(punch) => patchDrums({ punch })} />
@@ -349,34 +362,47 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
                   <Knob label="Tone" value={channel.drums.tone} min={0} max={1} defaultValue={0.65} color="#38bdf8" displayValue={`${Math.round(channel.drums.tone * 100)}%`} onChange={(tone) => patchDrums({ tone })} />
                   <Knob label="Drive" value={channel.drums.drive} min={0} max={1} defaultValue={0.2} color="#fb7185" displayValue={`${Math.round(channel.drums.drive * 100)}%`} onChange={(drive) => patchDrums({ drive })} />
                 </div>
-              </SectionCard>
+              </HardwareModule>
 
-              <SectionCard title={`Selected Pad: ${activePadMeta.name} (MIDI ${activePadMeta.midi})`}>
+              <HardwareModule title={`Selected Pad — ${activePadMeta.name} (MIDI ${activePadMeta.midi})`}>
                 <div className="flex justify-around py-1">
-                  <Knob label="Pad Tune" value={activePadOv.tune ?? 0} min={-12} max={12} defaultValue={0} bipolar color="#2ee6a6" displayValue={`${Math.round(activePadOv.tune ?? 0)}st`} onChange={(tune) => patchDrumPad(selectedPadMidi, { tune })} />
+                  <Knob label="Tune" value={activePadOv.tune ?? 0} min={-12} max={12} defaultValue={0} bipolar color="#2ee6a6" displayValue={`${Math.round(activePadOv.tune ?? 0)}st`} onChange={(tune) => patchDrumPad(selectedPadMidi, { tune })} />
                   <Knob label="Gain" value={activePadOv.gain ?? 1} min={0} max={1.5} defaultValue={1} color="#2ee6a6" displayValue={`${Math.round((activePadOv.gain ?? 1) * 100)}%`} onChange={(gain) => patchDrumPad(selectedPadMidi, { gain })} />
                   <Knob label="Pan" value={activePadOv.pan ?? 0} min={-1} max={1} defaultValue={0} bipolar color="#38bdf8" displayValue={`${Math.round((activePadOv.pan ?? 0) * 100)}`} onChange={(pan) => patchDrumPad(selectedPadMidi, { pan })} />
-                  <Knob label="Decay" value={activePadOv.decay ?? 1} min={0.3} max={2} defaultValue={1} color="#ff9f2e" displayValue={`${(activePadOv.decay ?? 1).toFixed(2)}x`} onChange={(decay) => patchDrumPad(selectedPadMidi, { decay })} />
+                  <Knob label="Decay" value={activePadOv.decay ?? 1} min={0.3} max={2} defaultValue={1} color="#ff9830" displayValue={`${(activePadOv.decay ?? 1).toFixed(2)}x`} onChange={(decay) => patchDrumPad(selectedPadMidi, { decay })} />
                 </div>
-              </SectionCard>
+              </HardwareModule>
             </div>
 
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
+            {/* Tactile MPC-Style Illuminated Drum Pad Bank */}
+            <div className="daw-well p-3 rounded-xl grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5">
               {DRUM_MAP.map((d) => {
                 const isSel = selectedPadMidi === d.midi;
+                const isHit = activePadHit === d.midi;
                 return (
                   <button
                     key={d.midi}
                     onMouseDown={() => {
                       setSelectedPadMidi(d.midi);
+                      setActivePadHit(d.midi);
                       audioEngine.triggerPreviewNote(channel, d.midi, 0.9, 0.5);
+                      setTimeout(() => setActivePadHit((cur) => (cur === d.midi ? null : cur)), 160);
                     }}
-                    className={`h-20 rounded-xl active:bg-[#ff6b4a] active:text-black border flex flex-col items-center justify-center gap-1 transition shadow-md ${
-                      isSel ? 'bg-gradient-to-b from-[#2f384d] to-[#232b3c] border-[#ff6b4a] text-white' : 'bg-gradient-to-b from-[#212838] to-[#191f2c] hover:border-[#4c5b78] border-[#323c52]'
+                    className={`relative h-20 rounded-lg border flex flex-col items-center justify-center gap-1 transition-all select-none overflow-hidden ${
+                      isHit
+                        ? 'bg-gradient-to-b from-[#ff8a6b] to-[#ff5b36] border-[#ffcab8] text-black scale-[0.98] shadow-[0_0_20px_rgba(255,107,74,0.65)]'
+                        : isSel
+                        ? 'bg-gradient-to-b from-[#343945] to-[#262a33] border-[#ff6b4a] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_12px_rgba(255,107,74,0.22)]'
+                        : 'bg-gradient-to-b from-[#292d37] to-[#1e2129] hover:brightness-110 border-[#393e4c] text-[#d6dbe5] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_3px_6px_rgba(0,0,0,0.45)]'
                     }`}
                   >
-                    <span className="text-xs font-bold">{d.name}</span>
-                    <span className="text-[10px] lcd-font opacity-60">MIDI {d.midi}</span>
+                    <span
+                      className={`absolute top-1.5 left-1.5 right-1.5 h-[2px] rounded-full ${
+                        isHit ? 'bg-white' : isSel ? 'bg-[#ff6b4a] shadow-[0_0_6px_#ff6b4a]' : 'bg-white/10'
+                      }`}
+                    />
+                    <span className="text-xs font-extrabold tracking-tight">{d.name}</span>
+                    <span className="text-[9.5px] lcd-font opacity-60">MIDI {d.midi}</span>
                   </button>
                 );
               })}
@@ -386,19 +412,20 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
 
         {channel.type === 'sampler' && channel.sampler && (
           <div className="max-w-4xl mx-auto space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#1a282c] to-[#181f2c] border border-[#2d454c] rounded-xl p-3.5 shadow-lg">
-              <div>
-                <div className="text-xs font-extrabold text-[#2ee6a6] uppercase tracking-wider">GravySampler (DirectWave Chromatic WAV Player)</div>
-                <div className="text-[11px] text-slate-400">Load any CC0 .wav / .mp3 / .ogg sample and play it chromatically with trim, loop, reverse & ADSR</div>
+            <div className="daw-panel rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#2ee6a6]" />
+              <div className="pl-2">
+                <div className="text-xs font-extrabold text-[#34efb0] uppercase tracking-[0.12em]">GravySampler — Chromatic WAV Player</div>
+                <div className="text-[11px] text-[#8c93a3] mt-0.5">Play any CC0 .wav / .mp3 / .ogg sample chromatically with trim, loop, reverse & ADSR</div>
               </div>
               <div className="flex items-center gap-2">
                 {installedSamples.length > 0 && (
-                  <select value={channel.sampler.sampleFile} onChange={(e) => patchSampler({ sampleFile: e.target.value, sampleName: e.target.value })} className="bg-[#0f131b] border border-[#38435a] rounded-md px-2.5 py-1.5 text-xs text-slate-100">
+                  <select value={channel.sampler.sampleFile} onChange={(e) => patchSampler({ sampleFile: e.target.value, sampleName: e.target.value })} className="daw-select px-2.5 py-1.5 text-xs">
                     <option value="">Select Sample...</option>
                     {installedSamples.map((s) => <option key={s.filename} value={s.filename}>{s.filename}</option>)}
                   </select>
                 )}
-                <label className="cursor-pointer flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#2ee6a6] hover:bg-[#52f0ba] text-black font-bold text-xs">
+                <label className="cursor-pointer flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-gradient-to-b from-[#45f5b9] to-[#1ec48b] hover:brightness-110 text-black font-extrabold text-xs">
                   <Upload className="w-3.5 h-3.5" />
                   <span>{uploadingSample ? 'Uploading...' : 'Load WAV / MP3'}</span>
                   <input type="file" accept=".wav,.mp3,.ogg,.flac,.webm" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleSampleUpload(f); }} />
@@ -407,7 +434,7 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <SectionCard title="Sample Playback & Trim">
+              <HardwareModule title="Sample Playback & Trim">
                 <div className="flex justify-around mb-3">
                   <Knob label="Root" value={channel.sampler.rootMidi} min={24} max={84} defaultValue={60} displayValue={midiToNoteName(channel.sampler.rootMidi)} onChange={(v) => patchSampler({ rootMidi: Math.round(v) })} />
                   <Knob label="Tune" value={channel.sampler.tune} min={-24} max={24} defaultValue={0} bipolar displayValue={`${Math.round(channel.sampler.tune)}st`} onChange={(tune) => patchSampler({ tune })} />
@@ -415,38 +442,39 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
                   <Knob label="End" value={channel.sampler.trimEnd} min={0.1} max={1} defaultValue={1} color="#38bdf8" displayValue={`${Math.round(channel.sampler.trimEnd * 100)}%`} onChange={(trimEnd) => patchSampler({ trimEnd })} />
                 </div>
                 <div className="flex items-center justify-center gap-4 pt-1">
-                  <label className="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
+                  <label className="flex items-center gap-1.5 text-xs text-[#cfd4de] cursor-pointer">
                     <input type="checkbox" checked={channel.sampler.loop} onChange={(e) => patchSampler({ loop: e.target.checked })} className="accent-[#2ee6a6]" /> Loop Region
                   </label>
-                  <label className="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
-                    <input type="checkbox" checked={channel.sampler.reverse} onChange={(e) => patchSampler({ reverse: e.target.checked })} className="accent-[#ff8c32]" /> Reverse Audio
+                  <label className="flex items-center gap-1.5 text-xs text-[#cfd4de] cursor-pointer">
+                    <input type="checkbox" checked={channel.sampler.reverse} onChange={(e) => patchSampler({ reverse: e.target.checked })} className="accent-[#ff9830]" /> Reverse Audio
                   </label>
                 </div>
-              </SectionCard>
+              </HardwareModule>
 
-              <SectionCard title="Filter & Amp Envelope">
+              <HardwareModule title="Filter & Amp Envelope">
                 <AdsrCurveSvg env={channel.sampler.ampEnv} color="#2ee6a6" />
-                <div className="flex justify-around mt-2">
+                <div className="flex justify-around mt-2.5">
                   <Knob label="Cutoff" value={channel.sampler.filterCutoff} min={100} max={18000} defaultValue={16000} color="#2ee6a6" displayValue={`${Math.round(channel.sampler.filterCutoff)}Hz`} onChange={(filterCutoff) => patchSampler({ filterCutoff })} />
                   <Knob label="Atk" value={channel.sampler.ampEnv.attack} min={0.002} max={1.5} defaultValue={0.004} displayValue={`${channel.sampler.ampEnv.attack.toFixed(2)}s`} onChange={(attack) => patchSampler({ ampEnv: { ...channel.sampler!.ampEnv, attack } })} />
                   <Knob label="Sus" value={channel.sampler.ampEnv.sustain} min={0} max={1} defaultValue={1} displayValue={`${Math.round(channel.sampler.ampEnv.sustain * 100)}%`} onChange={(sustain) => patchSampler({ ampEnv: { ...channel.sampler!.ampEnv, sustain } })} />
                   <Knob label="Rel" value={channel.sampler.ampEnv.release} min={0.02} max={2.5} defaultValue={0.2} displayValue={`${channel.sampler.ampEnv.release.toFixed(2)}s`} onChange={(release) => patchSampler({ ampEnv: { ...channel.sampler!.ampEnv, release } })} />
                 </div>
-              </SectionCard>
+              </HardwareModule>
             </div>
           </div>
         )}
 
         {channel.type === 'soundfont' && channel.soundfont && (
           <div className="max-w-5xl mx-auto space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#192536] to-[#1a1f2d] border border-[#2f4561] rounded-xl p-3.5 shadow-lg">
-              <div>
-                <div className="text-xs font-extrabold text-[#38bdf8] uppercase tracking-wider">
-                  Multi-SoundFont2/3 Engine (CC0 + 128 GM) — Routed Through Live Mixer FX
+            <div className="daw-panel rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#38bdf8]" />
+              <div className="pl-2">
+                <div className="text-xs font-extrabold text-[#38bdf8] uppercase tracking-[0.12em]">
+                  Multi-SoundFont2/3 Engine (CC0 + 128 GM)
                 </div>
-                <div className="text-[11px] text-slate-400 mt-0.5">
+                <div className="text-[11px] text-[#8c93a3] mt-0.5">
                   Installed Banks:{' '}
-                  <span className="text-[#2ee6a6] font-semibold">
+                  <span className="text-[#34efb0] font-semibold">
                     {installedSoundFonts.length} ready ({sfStatus.loadedFiles.length} mounted live)
                   </span>
                 </div>
@@ -457,7 +485,7 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
                   <select
                     value={channel.soundfont.soundfontFile}
                     onChange={(e) => patchChannel({ soundfont: { ...channel.soundfont!, soundfontFile: e.target.value } })}
-                    className="bg-[#0f131b] border border-[#3a4a63] rounded-md px-2.5 py-1.5 text-xs text-slate-100"
+                    className="daw-select px-2.5 py-1.5 text-xs"
                   >
                     <option value="auto">Auto Best Studio Bank</option>
                     {installedSoundFonts.map((sf) => (
@@ -467,26 +495,32 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
                     ))}
                   </select>
                 )}
-                <button onClick={onOpenSoundFontModal} className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#38bdf8] hover:bg-[#5ccbfa] text-black font-bold text-xs">
-                  <Library className="w-3.5 h-3.5" /> <span>CC0 Sound Library</span>
+                <button onClick={onOpenSoundFontModal} className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-gradient-to-b from-[#55cbfc] to-[#239cd4] hover:brightness-110 text-black font-extrabold text-xs">
+                  <Library className="w-3.5 h-3.5" /> <span>CC0 Library</span>
                 </button>
               </div>
             </div>
 
-            <div className="bg-[#181d27] border border-[#2d364a] rounded-xl p-3 space-y-3">
+            <div className="daw-panel rounded-xl p-3 space-y-3">
               <div className="flex flex-wrap items-center gap-2">
                 <div className="relative flex-1 min-w-[200px]">
-                  <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-2" />
+                  <Search className="w-3.5 h-3.5 text-[#6f7685] absolute left-2.5 top-2" />
                   <input
                     value={gmSearch}
                     onChange={(e) => setGmSearch(e.target.value)}
-                    placeholder="Search all 128 General MIDI instruments (piano, guitar, violin, sax, choir...)"
-                    className="w-full bg-[#10141c] border border-[#2f384b] rounded-md pl-8 pr-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-[#38bdf8]"
+                    placeholder="Search all 128 General MIDI instruments..."
+                    className="w-full daw-well rounded-md pl-8 pr-3 py-1.5 text-xs text-[#e4e7ec] focus:outline-none focus:border-[#38bdf8]"
                   />
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {['All', ...GM_FAMILIES.map((f) => f.name)].map((fam) => (
-                    <button key={fam} onClick={() => setGmFamily(fam)} className={`px-2 py-1 rounded text-[10px] font-bold transition ${gmFamily === fam ? 'bg-[#38bdf8] text-black' : 'bg-[#11151d] text-slate-400 hover:text-slate-200'}`}>
+                    <button
+                      key={fam}
+                      onClick={() => setGmFamily(fam)}
+                      className={`px-2 py-1 rounded text-[10px] font-bold transition ${
+                        gmFamily === fam ? 'bg-[#38bdf8] text-black' : 'daw-well text-[#8c93a3] hover:text-white'
+                      }`}
+                    >
                       {fam}
                     </button>
                   ))}
@@ -506,11 +540,13 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
                         patchChannel({ name, soundfont: { ...channel.soundfont!, program, presetName: name } });
                         audioEngine.triggerPreviewNote({ ...channel, soundfont: { ...channel.soundfont!, program, presetName: name } }, 60, 0.85, 0.65);
                       }}
-                      className={`text-left px-2.5 py-2 rounded-lg border text-xs transition ${
-                        selected ? 'bg-[#38bdf8]/20 border-[#38bdf8] text-white font-bold' : 'bg-[#131720] border-[#252c3b] text-slate-300 hover:border-[#3c4861]'
+                      className={`text-left px-2.5 py-2 rounded-md border text-xs transition ${
+                        selected
+                          ? 'bg-[#38bdf8]/18 border-[#38bdf8] text-white font-bold shadow-[0_0_10px_rgba(56,189,248,0.2)]'
+                          : 'bg-[#15171c] border-[#262a33] text-[#c6cbd6] hover:border-[#434a58] hover:text-white'
                       }`}
                     >
-                      <span className="text-[10px] lcd-font text-slate-500 mr-1.5">{String(program).padStart(3, '0')}</span>
+                      <span className="text-[10px] lcd-font text-[#636a78] mr-1.5">{String(program).padStart(3, '0')}</span>
                       <span className="truncate">{name}</span>
                     </button>
                   );
@@ -521,10 +557,10 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
         )}
       </div>
 
-      {/* Real 2-Octave Playable Hardware Piano Keyboard */}
+      {/* Weighted 2-Octave Hardware MIDI Controller Keyboard */}
       {channel.type !== 'drums' && (
-        <div className="h-24 bg-[#10141c] border-t-2 border-[#2d3648] px-4 py-2 shrink-0 flex items-center justify-center">
-          <div className="relative h-full w-full max-w-4xl flex select-none">
+        <div className="h-24 bg-gradient-to-b from-[#17191e] to-[#0f1014] border-t border-[#090a0d] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] px-4 py-2 shrink-0 flex items-center justify-center">
+          <div className="relative h-full w-full max-w-4xl flex select-none rounded-b-md overflow-hidden shadow-[0_6px_18px_rgba(0,0,0,0.65)] border border-[#2c313b]">
             {WHITE_KEYS.map((midi) => {
               const isC = midi % 12 === 0;
               const active = pressedMidi === midi;
@@ -533,8 +569,10 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
                   key={midi}
                   onMouseDown={() => playKey(midi)}
                   onMouseEnter={(e) => { if (e.buttons === 1) playKey(midi); }}
-                  className={`flex-1 h-full border border-[#334155] rounded-b-md flex items-end justify-center pb-1 text-[9px] font-bold transition ${
-                    active ? 'bg-[#ff9f2e] text-black' : 'bg-gradient-to-b from-[#e2e8f0] to-[#f8fafc] hover:bg-white text-slate-500'
+                  className={`flex-1 h-full border-r border-[#94a3b8]/70 last:border-r-0 flex items-end justify-center pb-1 text-[9px] font-extrabold transition ${
+                    active
+                      ? 'bg-gradient-to-b from-[#ffb454] to-[#ff8c24] text-black shadow-[inset_0_3px_6px_rgba(0,0,0,0.3)]'
+                      : 'bg-gradient-to-b from-[#dde2ea] via-[#f4f6f9] to-[#ffffff] hover:brightness-105 text-[#475569] shadow-[inset_0_-3px_4px_rgba(0,0,0,0.12)]'
                   }`}
                 >
                   {isC ? midiToNoteName(midi) : ''}
@@ -549,8 +587,10 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
                   onMouseDown={(e) => { e.stopPropagation(); playKey(midi); }}
                   onMouseEnter={(e) => { if (e.buttons === 1) { e.stopPropagation(); playKey(midi); } }}
                   style={{ left: `${(leftPct / WHITE_KEYS.length) * 100}%`, width: `${(0.68 / WHITE_KEYS.length) * 100}%` }}
-                  className={`absolute top-0 h-[62%] rounded-b-md border border-black z-10 shadow-md transition ${
-                    active ? 'bg-[#ff8c32]' : 'bg-gradient-to-b from-[#1e2430] to-[#090c12] hover:from-[#2c3447]'
+                  className={`absolute top-0 h-[62%] rounded-b-[4px] border border-black z-10 shadow-[0_4px_8px_rgba(0,0,0,0.75)] transition ${
+                    active
+                      ? 'bg-gradient-to-b from-[#ffa944] to-[#e67617]'
+                      : 'bg-gradient-to-b from-[#2f343f] via-[#17191f] to-[#0a0b0e] hover:from-[#3d4350]'
                   }`}
                   title={midiToNoteName(midi)}
                 />
@@ -565,7 +605,7 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
 
 const AdsrCurveSvg: React.FC<{ env: AdsrEnvelope; color: string }> = ({ env, color }) => {
   const w = 220;
-  const h = 44;
+  const h = 46;
   const aX = Math.min(w * 0.35, Math.max(8, (env.attack / 2.5) * w * 0.4));
   const dX = aX + Math.min(w * 0.3, Math.max(10, (env.decay / 3) * w * 0.35));
   const sY = h - 4 - Math.max(0, Math.min(1, env.sustain)) * (h - 10);
@@ -573,37 +613,46 @@ const AdsrCurveSvg: React.FC<{ env: AdsrEnvelope; color: string }> = ({ env, col
   const rEnd = Math.min(w - 4, rStart + Math.max(10, (env.release / 3.5) * (w - rStart)));
   const path = `M 4 ${h - 4} L ${aX.toFixed(1)} 6 L ${dX.toFixed(1)} ${sY.toFixed(1)} L ${rStart.toFixed(1)} ${sY.toFixed(1)} L ${rEnd.toFixed(1)} ${h - 4}`;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-11 bg-[#0e121a] rounded-md border border-[#273145]">
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-11 daw-well rounded-md">
+      <line x1={0} y1={h / 2} x2={w} y2={h / 2} stroke="rgba(255,255,255,0.05)" strokeDasharray="3 3" />
       <path d={`${path} Z`} fill={color} fillOpacity={0.18} />
       <path d={path} fill="none" stroke={color} strokeWidth={2} strokeLinejoin="round" />
+      <circle cx={aX} cy={6} r={2.3} fill={color} />
+      <circle cx={dX} cy={sY} r={2.3} fill={color} />
+      <circle cx={rStart} cy={sY} r={2.3} fill={color} />
     </svg>
   );
 };
 
 const FilterCurveSvg: React.FC<{ cutoff: number; resonance: number; type: FilterType }> = ({ cutoff, resonance, type }) => {
   const w = 220;
-  const h = 44;
+  const h = 46;
   const normX = Math.max(0.08, Math.min(0.92, Math.log10(Math.max(40, cutoff) / 40) / Math.log10(18000 / 40)));
   const cx = normX * w;
-  const peakY = Math.max(4, 22 - Math.min(16, resonance * 1.1));
+  const peakY = Math.max(4, 23 - Math.min(16, resonance * 1.1));
   let path = '';
   if (type === 'lowpass') {
-    path = `M 0 22 L ${Math.max(0, cx - 18)} 22 Q ${cx - 4} ${peakY} ${cx + 4} 22 L ${Math.min(w, cx + 28)} ${h - 2} L ${w} ${h - 2}`;
+    path = `M 0 23 L ${Math.max(0, cx - 18)} 23 Q ${cx - 4} ${peakY} ${cx + 4} 23 L ${Math.min(w, cx + 28)} ${h - 2} L ${w} ${h - 2}`;
   } else if (type === 'highpass') {
-    path = `M 0 ${h - 2} L ${Math.max(0, cx - 28)} ${h - 2} L ${cx - 4} 22 Q ${cx + 4} ${peakY} ${Math.min(w, cx + 18)} 22 L ${w} 22`;
+    path = `M 0 ${h - 2} L ${Math.max(0, cx - 28)} ${h - 2} L ${cx - 4} 23 Q ${cx + 4} ${peakY} ${Math.min(w, cx + 18)} 23 L ${w} 23`;
   } else {
     path = `M 0 ${h - 4} L ${Math.max(0, cx - 26)} ${h - 4} Q ${cx} ${peakY} ${Math.min(w, cx + 26)} ${h - 4} L ${w} ${h - 4}`;
   }
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-11 bg-[#0e121a] rounded-md border border-[#273145]">
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-11 daw-well rounded-md">
+      <line x1={0} y1={23} x2={w} y2={23} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
+      <path d={`${path} L ${w} ${h} L 0 ${h} Z`} fill="#2ee6a6" fillOpacity={0.14} />
       <path d={path} fill="none" stroke="#2ee6a6" strokeWidth={2} />
     </svg>
   );
 };
 
-const SectionCard: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-  <div className="bg-gradient-to-b from-[#1d2331] to-[#171c27] border border-[#2d374b] rounded-xl p-3 shadow-sm">
-    <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">{title}</div>
+const HardwareModule: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
+  <div className="daw-panel rounded-xl p-3 relative">
+    <div className="flex items-center justify-between mb-2.5 pb-1.5 border-b border-[#2b303a]">
+      <span className="text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-[#9aa1b0]">{title}</span>
+      <span className="w-1.5 h-1.5 rounded-full bg-[#363c48] shadow-[inset_0_1px_1px_rgba(0,0,0,0.9)]" />
+    </div>
     {children}
   </div>
 );

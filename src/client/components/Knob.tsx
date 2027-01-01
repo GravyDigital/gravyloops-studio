@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useId, useRef } from 'react';
 
 interface KnobProps {
   value: number;
@@ -18,13 +18,14 @@ export const Knob: React.FC<KnobProps> = ({
   min,
   max,
   defaultValue,
-  size = 32,
-  color = '#ff8c32',
+  size = 34,
+  color = '#ff9830',
   label,
   displayValue,
   bipolar = false,
   onChange,
 }) => {
+  const uid = useId().replace(/:/g, '');
   const startY = useRef(0);
   const startVal = useRef(value);
 
@@ -33,13 +34,13 @@ export const Knob: React.FC<KnobProps> = ({
 
   // Arc from -135 deg to +135 deg
   const angleDeg = -135 + norm * 270;
-  const r = size * 0.39;
+  const r = size * 0.41;
   const cx = size / 2;
   const cy = size / 2;
 
-  const polar = (deg: number) => {
+  const polar = (deg: number, radius = r) => {
     const rad = ((deg - 90) * Math.PI) / 180;
-    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    return { x: cx + radius * Math.cos(rad), y: cy + radius * Math.sin(rad) };
   };
 
   const arcPath = (startDeg: number, endDeg: number) => {
@@ -73,10 +74,11 @@ export const Knob: React.FC<KnobProps> = ({
   };
 
   const activeStart = bipolar ? 0 : -135;
-  const pointerEnd = polar(angleDeg);
+  const notchInner = polar(angleDeg, size * 0.1);
+  const notchOuter = polar(angleDeg, size * 0.25);
 
   return (
-    <div className="flex flex-col items-center gap-0.5 select-none">
+    <div className="flex flex-col items-center gap-0.5 select-none group">
       <div
         className="relative cursor-ns-resize flex items-center justify-center rounded-full"
         style={{ width: size, height: size }}
@@ -85,37 +87,83 @@ export const Knob: React.FC<KnobProps> = ({
         onDoubleClick={handleDoubleClick}
         title={`${label ? `${label}: ` : ''}${displayValue ?? value.toFixed(2)} (drag vertically, Shift for fine, double-click to reset)`}
       >
-        <svg width={size} height={size}>
+        <svg width={size} height={size} className="overflow-visible">
+          <defs>
+            <radialGradient id={`cap_${uid}`} cx="38%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#484e5c" />
+              <stop offset="58%" stopColor="#262a33" />
+              <stop offset="100%" stopColor="#16181e" />
+            </radialGradient>
+            <filter id={`glow_${uid}`} x="-35%" y="-35%" width="170%" height="170%">
+              <feDropShadow dx="0" dy="0" stdDeviation="1.4" floodColor={color} floodOpacity="0.65" />
+            </filter>
+          </defs>
+
+          {/* Recessed track background */}
           <path
             d={arcPath(-135, 135)}
             fill="none"
-            stroke="#2a303e"
-            strokeWidth={3}
+            stroke="#0d0f13"
+            strokeWidth={3.4}
             strokeLinecap="round"
           />
+          <path
+            d={arcPath(-135, 135)}
+            fill="none"
+            stroke="#2a2f3a"
+            strokeWidth={2.2}
+            strokeLinecap="round"
+          />
+
+          {/* Illuminated value LED arc */}
           {Math.abs(angleDeg - activeStart) > 1 && (
             <path
               d={arcPath(activeStart, angleDeg)}
               fill="none"
               stroke={color}
-              strokeWidth={3}
+              strokeWidth={2.5}
               strokeLinecap="round"
+              filter={`url(#glow_${uid})`}
             />
           )}
-          <circle cx={cx} cy={cy} r={size * 0.27} fill="#1d222c" stroke="#363e50" strokeWidth={1.2} />
+
+          {/* Drop shadow & outer knurled collar */}
+          <circle cx={cx} cy={cy + 1} r={size * 0.29} fill="rgba(0,0,0,0.65)" />
+          <circle cx={cx} cy={cy} r={size * 0.29} fill="#0c0d10" stroke="#3c424f" strokeWidth={0.9} />
+
+          {/* Machined 3D metallic knob cap */}
+          <circle
+            cx={cx}
+            cy={cy}
+            r={size * 0.255}
+            fill={`url(#cap_${uid})`}
+            stroke="rgba(255,255,255,0.12)"
+            strokeWidth={0.7}
+            className="transition-all group-hover:brightness-110"
+          />
+
+          {/* Indicator notch */}
           <line
-            x1={cx}
-            y1={cy}
-            x2={cx + (pointerEnd.x - cx) * 0.65}
-            y2={cy + (pointerEnd.y - cy) * 0.65}
-            stroke="#f1f5f9"
-            strokeWidth={1.8}
+            x1={notchInner.x}
+            y1={notchInner.y}
+            x2={notchOuter.x}
+            y2={notchOuter.y}
+            stroke={color}
+            strokeWidth={2}
             strokeLinecap="round"
           />
         </svg>
       </div>
-      {label && <span className="text-[10px] text-slate-400 leading-none tracking-tight">{label}</span>}
-      {displayValue && <span className="text-[9px] lcd-font text-slate-500 leading-none">{displayValue}</span>}
+      {label && (
+        <span className="text-[9.5px] font-semibold uppercase tracking-wide text-[#9aa1b0] leading-none">
+          {label}
+        </span>
+      )}
+      {displayValue && (
+        <span className="text-[9px] lcd-font text-[#717886] group-hover:text-[#cfd5e2] transition-colors leading-none">
+          {displayValue}
+        </span>
+      )}
     </div>
   );
 };

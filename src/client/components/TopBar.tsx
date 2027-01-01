@@ -24,6 +24,7 @@ import {
   Circle,
   Mic,
   Keyboard,
+  PanelRight,
 } from 'lucide-react';
 import type { PlaybackMode, Project, ScaleName, SelectionContext, TransportState } from '../../shared/types.js';
 import { audioEngine } from '../audio/AudioEngine.js';
@@ -42,6 +43,9 @@ interface TopBarProps {
   micRecording: boolean;
   onToggleMicRecord: () => void;
   midiDeviceCount: number;
+  showAiSidebar: boolean;
+  onToggleAiSidebar: () => void;
+  aiActivityCount: number;
   onTestAudio: () => void;
   onSelectView: (view: SelectionContext['activeView']) => void;
   onUpdateProject: (updater: (p: Project) => Project) => void;
@@ -74,6 +78,9 @@ export const TopBar: React.FC<TopBarProps> = ({
   micRecording,
   onToggleMicRecord,
   midiDeviceCount,
+  showAiSidebar,
+  onToggleAiSidebar,
+  aiActivityCount,
   onTestAudio,
   onSelectView,
   onUpdateProject,
@@ -96,7 +103,6 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   const beatsPerBar = project.timeSignature[0] || 4;
 
-  // Zero-re-render 60fps LCD position readout
   useEffect(() => {
     return playheadStore.subscribeBeat((beat) => {
       const el = posLcdRef.current;
@@ -108,7 +114,6 @@ export const TopBar: React.FC<TopBarProps> = ({
     });
   }, [beatsPerBar]);
 
-  // Zero-re-render CPU & Voice telemetry meter
   useEffect(() => {
     return playheadStore.subscribeStats((stats) => {
       if (cpuBarRef.current) {
@@ -122,7 +127,7 @@ export const TopBar: React.FC<TopBarProps> = ({
     });
   }, []);
 
-  // Live Master Spectrum & Oscilloscope Canvas (60fps GPU-friendly, zero React state)
+  // Studio Glass Master Spectrum & Oscilloscope
   useEffect(() => {
     let raf = 0;
     const draw = () => {
@@ -132,23 +137,35 @@ export const TopBar: React.FC<TopBarProps> = ({
         if (ctx) {
           const w = canvas.width;
           const h = canvas.height;
-          ctx.fillStyle = '#0c0f15';
+          ctx.fillStyle = '#08090c';
           ctx.fillRect(0, 0, w, h);
 
+          // Subtle oscilloscope grid
+          ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(0, h / 2);
+          ctx.lineTo(w, h / 2);
+          ctx.stroke();
+
           const spec = audioEngine.getMasterSpectrum();
-          const barCount = 26;
+          const barCount = 28;
           const step = Math.max(1, Math.floor(spec.length / barCount));
           const barW = w / barCount - 1;
           for (let i = 0; i < barCount; i++) {
             const val = spec[i * step] / 255;
             const barH = Math.max(1, val * (h - 3));
-            ctx.fillStyle = val > 0.8 ? '#ff5555' : val > 0.45 ? '#ff9f2e' : '#2ee6a6';
+            const grad = ctx.createLinearGradient(0, h, 0, 0);
+            grad.addColorStop(0, 'rgba(46, 230, 166, 0.85)');
+            grad.addColorStop(0.65, 'rgba(255, 152, 48, 0.9)');
+            grad.addColorStop(1, 'rgba(239, 68, 68, 0.95)');
+            ctx.fillStyle = grad;
             ctx.fillRect(i * (barW + 1), h - barH, barW, barH);
           }
 
           const wave = audioEngine.getMasterWaveform();
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.58)';
-          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = 'rgba(232, 240, 255, 0.72)';
+          ctx.lineWidth = 1.15;
           ctx.beginPath();
           for (let i = 0; i < wave.length; i += 2) {
             const x = (i / wave.length) * w;
@@ -185,7 +202,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: project.name }),
       });
-      setSaveToast('Saved!');
+      setSaveToast('Saved');
       setTimeout(() => setSaveToast(null), 1600);
       setShowFileMenu(false);
     } catch {
@@ -227,141 +244,185 @@ export const TopBar: React.FC<TopBarProps> = ({
     { id: 'synth', label: 'Instrument', icon: <Waves className="w-3.5 h-3.5" /> },
   ];
 
+  const isElectron =
+    typeof window !== 'undefined' &&
+    Boolean((window as unknown as { gravyDesktop?: { isElectron?: boolean } }).gravyDesktop?.isElectron);
+
   return (
-    <header className="bg-gradient-to-b from-[#212734] to-[#181d27] border-b border-[#2f384b] shrink-0 shadow-lg z-40">
-      {/* Row 1: Brand + File Menu + Workspace View Tabs + Actions */}
-      <div className="h-11 px-3 flex items-center justify-between gap-2 border-b border-[#283042]">
-        <div className="flex items-center gap-2 min-w-0 shrink-0 relative">
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#ffb347] via-[#ff8c32] to-[#d93d1a] flex items-center justify-center shadow-md shadow-orange-500/25 shrink-0">
-            <Flame className="w-4 h-4 text-white fill-white/25" />
+    <header className="shrink-0 z-40 border-b border-[#0a0b0d] shadow-[0_6px_20px_rgba(0,0,0,0.45)]">
+      {/* Row 1: Modern Antigravity-Style Studio Header & Draggable Electron Titlebar */}
+      <div
+        className={`min-h-11 py-1 px-2.5 daw-toolbar flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 ${
+          isElectron ? 'app-drag pr-[142px]' : ''
+        }`}
+      >
+        {/* Brand + File + Editable Project Name */}
+        <div className="flex items-center gap-1.5 min-w-0 shrink relative">
+          <div className="w-6 h-6 rounded-md bg-gradient-to-br from-[#ffb74d] via-[#ff8826] to-[#c93514] flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_2px_8px_rgba(255,136,38,0.35)] border border-[#ffad5c]/40 shrink-0">
+            <Flame className="w-3.5 h-3.5 text-white fill-white/30" />
           </div>
           <div className="flex items-center gap-1.5 min-w-0">
-            <span className="text-xs font-extrabold tracking-wide text-[#ff9f2e] whitespace-nowrap">
+            <span className="hidden xl:inline text-[11px] font-extrabold tracking-[0.14em] text-[#ffa23a] whitespace-nowrap">
               GRAVYLOOPS
             </span>
             <button
               onClick={() => void openFileMenu()}
-              className="px-1.5 py-0.5 rounded bg-[#141922] hover:bg-[#242c3e] border border-[#2f384b] text-[10px] font-semibold text-slate-300 flex items-center gap-1"
+              className="daw-btn px-2 py-1 rounded text-[10px] font-semibold text-[#d4d8e2] flex items-center gap-1 shrink-0"
               title="Project File Menu (New / Save / Load)"
             >
-              <FolderOpen className="w-3 h-3 text-[#ff9f2e]" />
-              <span>File</span>
+              <FolderOpen className="w-3 h-3 text-[#ffa23a]" />
+              <span className="hidden sm:inline">File</span>
             </button>
             <input
               value={project.name}
               onChange={(e) => onUpdateProject((p) => ({ ...p, name: e.target.value }))}
-              className="bg-transparent text-xs font-semibold text-slate-100 focus:outline-none focus:bg-[#11141a] rounded px-1 py-0.5 w-28 truncate"
-              title="Song Title"
+              className="bg-transparent text-xs font-semibold text-[#f1f3f7] hover:bg-white/5 focus:outline-none focus:bg-[#0c0d10] focus:ring-1 focus:ring-[#ff9830]/60 rounded px-1.5 py-0.5 w-20 sm:w-28 xl:w-36 truncate transition"
+              title="Rename Song"
             />
-            <span className={`text-[10px] font-semibold whitespace-nowrap ${connected ? 'text-[#2ee6a6]' : 'text-rose-400'}`}>
-              • {saveToast || (connected ? 'Live' : 'Sync')}
+            <span
+              className={`hidden md:flex items-center gap-1 text-[10px] font-semibold whitespace-nowrap px-1.5 py-0.5 rounded-full shrink-0 ${
+                connected ? 'bg-[#2ee6a6]/10 text-[#34efb0]' : 'bg-rose-500/10 text-rose-400'
+              }`}
+            >
+              <span className={`w-1.5 h-1.5 rounded-full ${connected ? 'bg-[#2ee6a6] shadow-[0_0_6px_#2ee6a6]' : 'bg-rose-500'}`} />
+              {saveToast || (connected ? 'Live' : 'Offline')}
             </span>
           </div>
 
           {showFileMenu && (
-            <div className="absolute left-0 top-9 w-64 bg-[#1c222e] border border-[#3a465e] rounded-xl shadow-2xl p-2 z-50 space-y-1.5 text-xs">
-              <button onClick={() => void handleNewBlank()} className="w-full px-2.5 py-1.5 rounded-lg hover:bg-[#283245] flex items-center gap-2 text-slate-200">
+            <div className="absolute left-0 top-9 w-64 daw-panel rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.75)] p-2 z-50 space-y-1.5 text-xs">
+              <button onClick={() => void handleNewBlank()} className="w-full px-2.5 py-1.5 rounded-lg hover:bg-white/8 flex items-center gap-2 text-[#e4e7ec]">
                 <FilePlus2 className="w-3.5 h-3.5 text-[#38bdf8]" /> New Blank Song
               </button>
-              <button onClick={() => void handleSaveProject()} className="w-full px-2.5 py-1.5 rounded-lg hover:bg-[#283245] flex items-center gap-2 text-slate-200">
+              <button onClick={() => void handleSaveProject()} className="w-full px-2.5 py-1.5 rounded-lg hover:bg-white/8 flex items-center gap-2 text-[#e4e7ec]">
                 <Save className="w-3.5 h-3.5 text-[#2ee6a6]" /> Save "{project.name}"
               </button>
-              <div className="border-t border-[#2c3649] pt-1.5">
-                <div className="px-2 py-0.5 text-[10px] font-bold uppercase text-slate-500">Saved Projects</div>
+              <div className="border-t border-[#2e333d] pt-1.5">
+                <div className="px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[#6f7685]">Saved Projects</div>
                 <div className="max-h-36 overflow-y-auto space-y-0.5">
-                  {savedProjects.map((sp) => (
-                    <button
-                      key={sp.filename}
-                      onClick={() => void handleLoadProject(sp.name)}
-                      className="w-full text-left px-2.5 py-1 rounded hover:bg-[#283245] text-slate-300 truncate"
-                    >
-                      {sp.name}
-                    </button>
-                  ))}
+                  {savedProjects.length === 0 ? (
+                    <div className="px-2.5 py-1.5 text-[11px] text-[#6f7685]">No saved projects yet</div>
+                  ) : (
+                    savedProjects.map((sp) => (
+                      <button
+                        key={sp.filename}
+                        onClick={() => void handleLoadProject(sp.name)}
+                        className="w-full text-left px-2.5 py-1 rounded hover:bg-white/8 text-[#cfd4de] truncate"
+                      >
+                        {sp.name}
+                      </button>
+                    ))
+                  )}
                 </div>
               </div>
             </div>
           )}
         </div>
 
-        {/* Workspace View Tabs */}
-        <nav className="flex items-center gap-1 bg-[#12161e] border border-[#2a3346] rounded-lg p-0.5 shrink-0">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => onSelectView(tab.id)}
-              className={`flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition whitespace-nowrap ${
-                activeView === tab.id
-                  ? 'bg-gradient-to-b from-[#323d54] to-[#262f42] text-white shadow-inner border border-[#495775]'
-                  : 'text-slate-400 hover:text-slate-100 hover:bg-[#1b212e]'
-              }`}
-            >
-              {tab.icon}
-              <span>{tab.label}</span>
-            </button>
-          ))}
+        {/* Workspace View Switcher (Recessed Hardware Pill Bay) */}
+        <nav className="flex items-center gap-0.5 daw-well rounded-lg p-0.5 shrink-0">
+          {tabs.map((tab) => {
+            const active = activeView === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => onSelectView(tab.id)}
+                title={tab.label}
+                className={`relative flex items-center gap-1.5 px-2 lg:px-2.5 py-1 rounded-[5px] text-[11px] font-semibold transition whitespace-nowrap ${
+                  active
+                    ? 'bg-gradient-to-b from-[#343945] to-[#262a33] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_3px_rgba(0,0,0,0.6)] border border-[#495060]'
+                    : 'text-[#8c93a3] hover:text-[#e4e7ec] hover:bg-white/5 border border-transparent'
+                }`}
+              >
+                <span className={active ? 'text-[#ffa23a]' : 'opacity-75'}>{tab.icon}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
+              </button>
+            );
+          })}
         </nav>
 
-        {/* Right Action Buttons */}
+        {/* Right Studio Tools */}
         <div className="flex items-center gap-1.5 shrink-0">
-          <button onClick={onUndo} className="p-1.5 rounded bg-[#222836] hover:bg-[#2f374a] text-slate-300" title="Undo (Ctrl+Z)">
-            <Undo2 className="w-3.5 h-3.5" />
-          </button>
-          <button onClick={onRedo} className="p-1.5 rounded bg-[#222836] hover:bg-[#2f374a] text-slate-300" title="Redo (Ctrl+Y)">
-            <Redo2 className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex items-center gap-0.5">
+            <button onClick={onUndo} className="daw-btn p-1.5 rounded-l text-[#c6cbd6]" title="Undo (Ctrl+Z)">
+              <Undo2 className="w-3.5 h-3.5" />
+            </button>
+            <button onClick={onRedo} className="daw-btn p-1.5 rounded-r text-[#c6cbd6]" title="Redo (Ctrl+Y)">
+              <Redo2 className="w-3.5 h-3.5" />
+            </button>
+          </div>
 
           <button
             onClick={onOpenSoundFonts}
-            className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#222836] hover:bg-[#2d3547] border border-[#343d52] text-[11px] font-semibold text-slate-200 transition whitespace-nowrap"
+            className="daw-btn flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold text-[#e4e7ec] whitespace-nowrap"
+            title="CC0 & Studio SoundFont Library"
           >
             <Library className="w-3.5 h-3.5 text-[#38bdf8]" />
-            <span>CC0 Sounds</span>
-            <span className="px-1.5 rounded-full text-[10px] bg-[#12151c] text-[#38bdf8] font-bold">{installedSfCount}</span>
+            <span className="hidden lg:inline">Sounds</span>
+            <span className="px-1 rounded bg-[#0c0d10] text-[#38bdf8] lcd-font text-[10px] font-bold border border-[#2d323d]">
+              {installedSfCount}
+            </span>
           </button>
 
           <button
             onClick={() => onExportWav(true)}
             disabled={exportingWav}
-            className="flex items-center gap-1 px-2 py-1 rounded-md bg-[#222836] hover:bg-[#2d3547] text-[11px] font-medium text-slate-200 transition disabled:opacity-50 whitespace-nowrap"
+            className="daw-btn flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold text-[#e4e7ec] disabled:opacity-50 whitespace-nowrap"
             title="Live HQ WAV Bounce (100% exact SoundFont2 + Full Mixer FX + AudioClips)"
           >
-            <FileAudio className="w-3.5 h-3.5 text-[#ff9f2e]" />
-            <span>{exportingWav ? 'Bouncing...' : 'WAV'}</span>
+            <FileAudio className="w-3.5 h-3.5 text-[#ffa23a]" />
+            <span className="hidden md:inline">{exportingWav ? 'Bouncing...' : 'WAV'}</span>
           </button>
 
           <button
             onClick={onExportMidi}
-            className="flex items-center gap-1 px-2 py-1 rounded-md bg-[#222836] hover:bg-[#2d3547] text-[11px] font-medium text-slate-200 transition whitespace-nowrap"
+            className="daw-btn hidden sm:flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold text-[#c6cbd6] whitespace-nowrap"
+            title="Export Standard MIDI (.mid)"
           >
-            <Download className="w-3.5 h-3.5 text-slate-300" />
-            <span>MIDI</span>
+            <Download className="w-3.5 h-3.5" />
+            <span className="hidden lg:inline">MIDI</span>
           </button>
 
           <button
             onClick={onOpenClaudeModal}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#2ee6a6]/15 hover:bg-[#2ee6a6]/25 border border-[#2ee6a6]/45 text-[11px] font-bold text-[#2ee6a6] transition whitespace-nowrap"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gradient-to-b from-[#17362e] to-[#102620] hover:brightness-115 border border-[#2ee6a6]/45 text-[11px] font-bold text-[#34efb0] shadow-[inset_0_1px_0_rgba(46,230,166,0.2)] transition whitespace-nowrap"
           >
-            <span className="w-2 h-2 rounded-full bg-[#2ee6a6] animate-pulse" />
-            <span>Claude MCP</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2ee6a6] shadow-[0_0_8px_#2ee6a6]" />
+            <span>MCP</span>
+          </button>
+
+          <button
+            onClick={onToggleAiSidebar}
+            className={`daw-btn p-1.5 rounded-md relative ${
+              showAiSidebar ? 'text-[#34efb0] border-[#2ee6a6]/45' : 'text-[#9aa1b0]'
+            }`}
+            title={showAiSidebar ? 'Hide AI Context Panel' : 'Show AI Context Panel'}
+          >
+            <PanelRight className="w-3.5 h-3.5" />
+            {!showAiSidebar && aiActivityCount > 0 && (
+              <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#2ee6a6] text-black text-[9px] font-extrabold flex items-center justify-center">
+                {Math.min(9, aiActivityCount)}
+              </span>
+            )}
           </button>
         </div>
       </div>
 
-      {/* Row 2: FL Studio Transport + Tempo + Key/Scale + CPU Meter + Live Master Oscilloscope */}
-      <div className="h-10 px-3 bg-[#131720] flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <div className="flex items-center bg-[#0d1016] border border-[#272e3d] rounded p-0.5 gap-0.5">
+      {/* Row 2: Tactile Hardware Transport Deck + Unified Glass Workstation LCD */}
+      <div className="min-h-10 py-1.5 px-2.5 bg-gradient-to-b from-[#181a1f] to-[#131519] flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {/* PAT / SONG Hardware Rocker */}
+          <div className="flex items-center daw-well rounded-md p-0.5 gap-0.5">
             {(['pattern', 'song'] as PlaybackMode[]).map((m) => (
               <button
                 key={m}
                 onClick={() => onUpdateTransport({ mode: m })}
-                className={`px-2 py-0.5 text-[10px] font-bold uppercase rounded tracking-wider transition ${
+                className={`px-2 py-0.5 text-[9.5px] font-extrabold uppercase rounded-[4px] tracking-wider transition ${
                   transport.mode === m
                     ? m === 'pattern'
-                      ? 'bg-[#ff8c32] text-black'
-                      : 'bg-[#2ee6a6] text-black'
-                    : 'text-slate-400 hover:text-slate-200'
+                      ? 'bg-gradient-to-b from-[#ffa944] to-[#e67617] text-black shadow-[0_0_10px_rgba(255,152,48,0.4)]'
+                      : 'bg-gradient-to-b from-[#45f5b9] to-[#1ec48b] text-black shadow-[0_0_10px_rgba(46,230,166,0.4)]'
+                    : 'text-[#7b8291] hover:text-[#d5dae4]'
                 }`}
               >
                 {m === 'pattern' ? 'PAT' : 'SONG'}
@@ -369,7 +430,8 @@ export const TopBar: React.FC<TopBarProps> = ({
             ))}
           </div>
 
-          <div className="flex items-center gap-1">
+          {/* Transport Hardware Cluster */}
+          <div className="flex items-center gap-1 daw-well rounded-md p-0.5">
             <button
               onClick={() =>
                 onUpdateTransport(
@@ -377,10 +439,10 @@ export const TopBar: React.FC<TopBarProps> = ({
                   transport.isPlaying ? 'pause' : 'play'
                 )
               }
-              className={`h-7 px-3 rounded flex items-center gap-1.5 text-xs font-bold transition ${
+              className={`h-7 px-3 rounded-[4px] flex items-center gap-1.5 text-[11px] font-extrabold transition ${
                 transport.isPlaying
-                  ? 'bg-[#ff8c32] text-black shadow-md shadow-orange-500/30'
-                  : 'bg-[#232a39] text-slate-100 hover:bg-[#2e384c]'
+                  ? 'bg-gradient-to-b from-[#ffa944] to-[#e67617] text-black shadow-[0_0_14px_rgba(255,152,48,0.45)]'
+                  : 'daw-btn text-[#edf0f5]'
               }`}
               title="Play / Pause (Space)"
             >
@@ -390,7 +452,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
             <button
               onClick={() => onUpdateTransport({ isPlaying: false }, 'stop')}
-              className="w-7 h-7 rounded bg-[#232a39] text-slate-200 hover:bg-[#2e384c] flex items-center justify-center transition"
+              className="daw-btn w-7 h-7 rounded-[4px] text-[#cfd4de] flex items-center justify-center"
               title="Stop & Reset"
             >
               <Square className="w-3 h-3 fill-current" />
@@ -398,10 +460,10 @@ export const TopBar: React.FC<TopBarProps> = ({
 
             <button
               onClick={onToggleMidiRecord}
-              className={`h-7 px-2 rounded flex items-center gap-1 text-[10px] font-extrabold transition ${
+              className={`h-7 px-2 rounded-[4px] flex items-center gap-1 text-[10px] font-extrabold transition ${
                 midiRecording
-                  ? 'bg-rose-500 text-white shadow-md shadow-rose-500/40 animate-pulse'
-                  : 'bg-[#232a39] text-rose-400 hover:bg-[#2e384c]'
+                  ? 'bg-gradient-to-b from-[#ff5c72] to-[#d92644] text-white shadow-[0_0_14px_rgba(244,63,94,0.55)] animate-pulse'
+                  : 'daw-btn text-rose-400'
               }`}
               title="Arm Live MIDI / Keyboard Recording into Active Pattern"
             >
@@ -411,22 +473,24 @@ export const TopBar: React.FC<TopBarProps> = ({
 
             <button
               onClick={onToggleMicRecord}
-              className={`w-7 h-7 rounded flex items-center justify-center transition ${
+              className={`w-7 h-7 rounded-[4px] flex items-center justify-center transition ${
                 micRecording
-                  ? 'bg-rose-500 text-white animate-pulse shadow-md shadow-rose-500/40'
-                  : 'bg-[#232a39] text-slate-300 hover:bg-[#2e384c]'
+                  ? 'bg-gradient-to-b from-[#ff5c72] to-[#d92644] text-white animate-pulse shadow-[0_0_14px_rgba(244,63,94,0.55)]'
+                  : 'daw-btn text-[#b8becb]'
               }`}
               title={micRecording ? 'Stop Mic Recording & Drop Audio Clip on Playlist' : 'Record Microphone / Line-In Audio onto Playlist'}
             >
               <Mic className="w-3.5 h-3.5" />
             </button>
 
+            <div className="w-px h-5 bg-[#262a33] mx-0.5" />
+
             <button
               onClick={() => onUpdateTransport({ loopEnabled: !transport.loopEnabled })}
-              className={`w-7 h-7 rounded flex items-center justify-center transition ${
+              className={`w-7 h-7 rounded-[4px] flex items-center justify-center transition ${
                 transport.loopEnabled
-                  ? 'bg-[#2ee6a6]/20 text-[#2ee6a6] border border-[#2ee6a6]/40'
-                  : 'bg-[#1c212c] text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#2ee6a6]/18 text-[#34efb0] border border-[#2ee6a6]/45 shadow-[0_0_10px_rgba(46,230,166,0.25)]'
+                  : 'text-[#7b8291] hover:text-[#e4e7ec] hover:bg-white/5'
               }`}
               title="Toggle Loop Region"
             >
@@ -435,10 +499,10 @@ export const TopBar: React.FC<TopBarProps> = ({
 
             <button
               onClick={() => onUpdateTransport({ metronome: !transport.metronome })}
-              className={`w-7 h-7 rounded flex items-center justify-center transition ${
+              className={`w-7 h-7 rounded-[4px] flex items-center justify-center transition ${
                 transport.metronome
-                  ? 'bg-[#ff8c32]/20 text-[#ff9f2e] border border-[#ff8c32]/40'
-                  : 'bg-[#1c212c] text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#ff9830]/18 text-[#ffa23a] border border-[#ff9830]/45 shadow-[0_0_10px_rgba(255,152,48,0.25)]'
+                  : 'text-[#7b8291] hover:text-[#e4e7ec] hover:bg-white/5'
               }`}
               title="Metronome"
             >
@@ -446,65 +510,75 @@ export const TopBar: React.FC<TopBarProps> = ({
             </button>
           </div>
 
-          {/* Zero-Re-Render LCD Position */}
-          <div className="bg-[#0a0d12] border border-[#283142] rounded px-2.5 py-0.5 flex items-center gap-1.5 shadow-inner">
-            <span className="text-[9px] uppercase text-slate-500">POS</span>
-            <span ref={posLcdRef} className="lcd-font text-xs font-bold text-[#ff9f2e] min-w-[54px]">
-              01:1:00
-            </span>
-          </div>
+          {/* Unified Recessed Workstation Glass LCD Module (POS • BPM • KEY/SCALE) */}
+          <div className="daw-well rounded-md px-2.5 h-7 flex items-center gap-3 relative overflow-hidden">
+            {/* Subtle top glass reflection sheen */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-white/[0.04] to-transparent" />
 
-          {/* BPM */}
-          <div className="bg-[#0a0d12] border border-[#283142] rounded px-2 py-0.5 flex items-center gap-1 shadow-inner">
-            <span className="text-[9px] uppercase text-slate-500">BPM</span>
-            <input
-              type="number"
-              min={40}
-              max={240}
-              value={project.bpm}
-              onChange={(e) => {
-                const v = Math.max(40, Math.min(240, Number(e.target.value) || 120));
-                onUpdateProject((p) => ({ ...p, bpm: v }));
-              }}
-              className="w-11 bg-transparent lcd-font text-xs font-bold text-slate-100 text-center focus:outline-none"
-            />
-          </div>
+            <div className="flex items-center gap-1.5 relative">
+              <span className="text-[8.5px] font-bold uppercase tracking-widest text-[#636a78]">POS</span>
+              <span ref={posLcdRef} className="lcd-font lcd-amber text-xs font-bold min-w-[54px]">
+                01:1:00
+              </span>
+            </div>
 
-          {/* Key & Scale */}
-          <div className="flex items-center gap-1 bg-[#0a0d12] border border-[#283142] rounded px-2 py-0.5 shadow-inner">
-            <span className="text-[9px] uppercase text-slate-500">KEY</span>
-            <select
-              value={project.key}
-              onChange={(e) => onUpdateProject((p) => ({ ...p, key: e.target.value }))}
-              className="bg-transparent text-xs font-bold text-slate-200 focus:outline-none cursor-pointer"
-            >
-              {KEYS.map((k) => <option key={k} value={k} className="bg-[#181c24]">{k}</option>)}
-            </select>
-            <select
-              value={project.scale}
-              onChange={(e) => onUpdateProject((p) => ({ ...p, scale: e.target.value as ScaleName }))}
-              className="bg-transparent text-[11px] text-slate-400 focus:outline-none cursor-pointer"
-            >
-              {SCALES.map((s) => <option key={s} value={s} className="bg-[#181c24]">{s}</option>)}
-            </select>
+            <div className="w-px h-4 bg-[#242832]" />
+
+            <div className="flex items-center gap-1 relative">
+              <span className="text-[8.5px] font-bold uppercase tracking-widest text-[#636a78]">BPM</span>
+              <input
+                type="number"
+                min={40}
+                max={240}
+                value={project.bpm}
+                onChange={(e) => {
+                  const v = Math.max(40, Math.min(240, Number(e.target.value) || 120));
+                  onUpdateProject((p) => ({ ...p, bpm: v }));
+                }}
+                className="w-10 bg-transparent lcd-font text-xs font-bold text-[#f3f5f8] text-center focus:outline-none focus:text-[#ffa23a]"
+              />
+            </div>
+
+            <div className="w-px h-4 bg-[#242832]" />
+
+            <div className="flex items-center gap-1 relative">
+              <span className="text-[8.5px] font-bold uppercase tracking-widest text-[#636a78]">KEY</span>
+              <select
+                value={project.key}
+                onChange={(e) => onUpdateProject((p) => ({ ...p, key: e.target.value }))}
+                className="bg-transparent text-xs font-bold text-[#34efb0] focus:outline-none cursor-pointer"
+              >
+                {KEYS.map((k) => <option key={k} value={k} className="bg-[#181a1f] text-[#e4e7ec]">{k}</option>)}
+              </select>
+              <select
+                value={project.scale}
+                onChange={(e) => onUpdateProject((p) => ({ ...p, scale: e.target.value as ScaleName }))}
+                className="bg-transparent text-[11px] text-[#9aa1b0] focus:outline-none cursor-pointer"
+              >
+                {SCALES.map((s) => <option key={s} value={s} className="bg-[#181a1f] text-[#e4e7ec]">{s}</option>)}
+              </select>
+            </div>
           </div>
         </div>
 
-        {/* Right: FL Studio CPU/Voices Meter + Audio Status + Scope */}
+        {/* Right Hardware Telemetry & Master Scope */}
         <div className="flex items-center gap-2">
-          <div className="hidden xl:flex items-center gap-1.5 bg-[#0a0d12] border border-[#262d3c] rounded px-2 py-0.5" title="Audio Engine CPU Load & Active Voices">
-            <Cpu className="w-3 h-3 text-slate-400" />
-            <div className="w-12 h-2 bg-[#1a202c] rounded-full overflow-hidden">
+          <div
+            className="hidden xl:flex items-center gap-1.5 daw-well rounded-md px-2 h-7"
+            title="Audio Engine CPU Load & Active Voices"
+          >
+            <Cpu className="w-3 h-3 text-[#7b8291]" />
+            <div className="w-12 h-1.5 bg-[#1b1e25] rounded-full overflow-hidden">
               <div ref={cpuBarRef} className="h-full bg-[#2ee6a6] transition-all duration-150" style={{ width: '4%' }} />
             </div>
-            <span ref={cpuTextRef} className="text-[10px] lcd-font text-slate-400 min-w-[50px]">
+            <span ref={cpuTextRef} className="text-[9.5px] lcd-font text-[#9aa1b0] min-w-[48px]">
               0% • 0v
             </span>
           </div>
 
           {midiDeviceCount > 0 && (
             <span
-              className="hidden xl:flex items-center gap-1 px-2 py-0.5 rounded bg-[#2ee6a6]/15 border border-[#2ee6a6]/40 text-[10px] font-bold text-[#2ee6a6]"
+              className="hidden xl:flex items-center gap-1 px-2 h-7 rounded-md bg-[#2ee6a6]/12 border border-[#2ee6a6]/40 text-[10px] font-bold text-[#34efb0]"
               title="Hardware Web MIDI Controller Connected"
             >
               <Keyboard className="w-3 h-3" /> MIDI ({midiDeviceCount})
@@ -513,22 +587,24 @@ export const TopBar: React.FC<TopBarProps> = ({
 
           <button
             onClick={onTestAudio}
-            className={`flex items-center gap-1 px-2 py-0.5 rounded border text-[10px] font-bold transition ${
+            className={`flex items-center gap-1 px-2 h-7 rounded-md border text-[10px] font-bold whitespace-nowrap shrink-0 transition ${
               audioState === 'running'
-                ? 'bg-[#2ee6a6]/10 border-[#2ee6a6]/40 text-[#2ee6a6] hover:bg-[#2ee6a6]/20'
-                : 'bg-[#ff9f2e]/15 border-[#ff9f2e]/50 text-[#ff9f2e] hover:bg-[#ff9f2e]/25'
+                ? 'bg-[#2ee6a6]/10 border-[#2ee6a6]/35 text-[#34efb0] hover:bg-[#2ee6a6]/18'
+                : 'bg-[#ff9830]/15 border-[#ff9830]/50 text-[#ffa23a] hover:bg-[#ff9830]/25'
             }`}
             title="Play a test chord & verify speaker audio"
           >
-            <Volume2 className="w-3 h-3" />
+            <Volume2 className="w-3 h-3 shrink-0" />
             <span>{audioState === 'running' ? 'Audio ON' : 'Test Audio'}</span>
           </button>
 
-          <span className="hidden 2xl:inline-block px-2 py-0.5 rounded bg-[#0e1117] border border-[#262d3c] text-[10px] lcd-font text-slate-400">
-            Keys: C{typingOctave} ([/])
+          <span className="hidden 2xl:flex items-center px-2 h-7 daw-well rounded-md text-[10px] lcd-font text-[#8c93a3]">
+            Keys: C{typingOctave}
           </span>
 
-          <canvas ref={scopeRef} width={116} height={26} className="rounded border border-[#262d3c]" />
+          <div className="daw-well rounded-md p-[2px] h-7 flex items-center overflow-hidden">
+            <canvas ref={scopeRef} width={124} height={22} className="rounded-[3px] block" />
+          </div>
         </div>
       </div>
     </header>
