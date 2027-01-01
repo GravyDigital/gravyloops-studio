@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "gravyloops": {
+      "command": "npx",
+      "args": ["tsx", "src/mcp/index.ts"],
+      "env": {
+        "GRAVYLOOPS_URL": "http://127.0.0.1:4321"
+      }
+    }
+  }
+}

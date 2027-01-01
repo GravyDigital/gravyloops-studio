@@ -1,0 +1,14 @@
+node_modules/
+dist/
+projects/*.flux.json
+projects/*.gravy.json
+!projects/demo.flux.json
+soundfonts/*.sf2
+soundfonts/*.sf3
+soundfonts/*.dls
+soundfonts/*.wav
+samples/*.wav
+samples/*.mp3
+samples/*.ogg
+samples/*.flac
+*.log

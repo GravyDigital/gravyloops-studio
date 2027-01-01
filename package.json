@@ -1,0 +1,42 @@
+{
+  "name": "gravyloops-studio",
+  "version": "2.0.0",
+  "description": "GravyLoops Studio — AI-controllable FL Studio DAW with realistic synths, CC0 SoundFonts, sampler, automation clips, and native MCP server for Claude",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n SERVER,CLIENT -c cyan,yellow \"tsx watch src/server/index.ts\" \"vite\"",
+    "dev:server": "tsx watch src/server/index.ts",
+    "dev:client": "vite",
+    "mcp": "tsx src/mcp/index.ts",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "download-soundfont": "tsx src/server/downloadDefaultSoundFont.ts",
+    "verify": "tsx src/server/verify.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "spessasynth_lib": "^4.0.0",
+    "ws": "^8.18.2",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.18",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "tailwindcss": "^4.1.6",
+    "@tailwindcss/vite": "^4.1.6",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
