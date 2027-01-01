@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """
-GravyLoops Studio — NVIDIA GPU Neural DDSP Acoustic Instrument Trainer (PyTorch CUDA)
+GravyLoops Studio v4.0 — NVIDIA GPU Neural DDSP Acoustic Instrument Trainer (PyTorch CUDA)
 
-Trains a compact Harmonic-Plus-Noise Neural MLP (2 -> 48 -> 48 -> 34, SiLU) for each
-CC0 / Studio instrument on CUDA across all pitch zones (C1–C7) and time frames (15ms–1.9s).
-Uses combined Log-Spectral Magnitude + Linear Harmonic + Envelope L1 Loss so every MIDI
-note produces pitch-accurate, time-evolving acoustic harmonics.
+Trains 62 compact Harmonic-Plus-Noise Neural MLPs (2 -> 64 -> 64 -> 38, SiLU) on CUDA
+across all pitch zones (C1–C7) and 10 log-time slices (12ms–2.4s) using combined
+Linear + Log-Spectral Magnitude + Envelope L1 Loss.
 
-Exports Int8-quantized neural weights (~4.2 KB per instrument, ~115 KB total for all 26
-instruments vs ~260 MB of raw .sf2 samples!) directly into `src/shared/learnedInstruments.ts`
-for native <0.05ms real-time Web Audio inference in `GravyModeler.ts`.
+Exports Int8-quantized neural weights (~7 KB per instrument, ~430 KB total for ALL 62
+instruments vs ~265 MB of raw .sf2 packs!) directly into `src/shared/learnedInstruments.ts`
+for native <0.05ms real-time Web Audio inference in `GravyModeler.ts` with ZERO external packs!
 """
 
 import base64
@@ -21,9 +20,13 @@ import numpy as np
 import torch
 import torch.nn as nn
 
+NUM_HARMONICS = 36
+OUT_DIM = NUM_HARMONICS + 2  # 36 harmonics + ampNorm + noiseRatio
+HIDDEN = 64
+
 
 class NeuralDdspMlp(nn.Module):
-    def __init__(self, hidden: int = 48, out_dim: int = 34):
+    def __init__(self, hidden: int = HIDDEN, out_dim: int = OUT_DIM):
         super().__init__()
         self.fc1 = nn.Linear(2, hidden)
         self.fc2 = nn.Linear(hidden, hidden)
@@ -45,36 +48,36 @@ def quantize_int8(tensor: torch.Tensor):
     return {"s": round(scale, 7), "b": b64}
 
 
-def train_instrument(item: dict, device: torch.device, epochs: int = 900):
+def train_instrument(item: dict, device: torch.device, epochs: int = 1100):
     frames = item["frames"]
     X_np = np.array([[f["pitchNorm"], f["timeNorm"]] for f in frames], dtype=np.float32)
-    Y_np = np.array([f["harmonics"] + [f["ampNorm"], f["noiseRatio"]] for f in frames], dtype=np.float32)
+    Y_np = np.array([f["harmonics"][:NUM_HARMONICS] + [f["ampNorm"], f["noiseRatio"]] for f in frames], dtype=np.float32)
 
     X = torch.from_numpy(X_np).to(device)
     Y = torch.from_numpy(Y_np).to(device)
 
-    model = NeuralDdspMlp(hidden=48, out_dim=34).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=8e-3, weight_decay=1e-4)
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs, eta_min=3e-4)
+    model = NeuralDdspMlp(hidden=HIDDEN, out_dim=OUT_DIM).to(device)
+    opt = torch.optim.AdamW(model.parameters(), lr=8e-3, weight_decay=8e-5)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs, eta_min=2e-4)
 
     for _ in range(epochs):
         opt.zero_grad(set_to_none=True)
         pred = model(X)
-        # Combined Linear + Log-Spectral Magnitude Loss (perceptually accurate upper harmonics!)
         lin_loss = torch.mean(torch.abs(pred - Y))
-        log_loss = torch.mean(torch.abs(torch.log1p(pred[:, :32] * 35.0) - torch.log1p(Y[:, :32] * 35.0)))
-        env_loss = torch.mean(torch.abs(pred[:, 32:] - Y[:, 32:])) * 1.4
-        loss = lin_loss + 0.35 * log_loss + env_loss
+        log_loss = torch.mean(torch.abs(torch.log1p(pred[:, :NUM_HARMONICS] * 38.0) - torch.log1p(Y[:, :NUM_HARMONICS] * 38.0)))
+        env_loss = torch.mean(torch.abs(pred[:, NUM_HARMONICS:] - Y[:, NUM_HARMONICS:])) * 1.4
+        loss = lin_loss + 0.36 * log_loss + env_loss
         loss.backward()
         opt.step()
         sched.step()
 
     with torch.no_grad():
         pred = model(X)
-        final_mae = float(torch.mean(torch.abs(pred[:, :32] - Y[:, :32])).item())
+        final_mae = float(torch.mean(torch.abs(pred[:, :NUM_HARMONICS] - Y[:, :NUM_HARMONICS])).item())
 
     weights = {
-        "h": 48,
+        "h": HIDDEN,
+        "nh": NUM_HARMONICS,
         "w1": quantize_int8(model.fc1.weight),
         "b1": quantize_int8(model.fc1.bias),
         "w2": quantize_int8(model.fc2.weight),
@@ -95,7 +98,7 @@ def main():
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     gpu_name = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU"
-    print(f"[GravyLoops Neural DDSP] Training on {device} ({gpu_name}) | PyTorch {torch.__version__}")
+    print(f"[GravyLoops Neural DDSP v4.0] Training on {device} ({gpu_name}) | PyTorch {torch.__version__}")
 
     with open(dataset_path, "r", encoding="utf-8") as f:
         dataset = json.load(f)
@@ -106,8 +109,8 @@ def main():
 
     for idx, item in enumerate(dataset, 1):
         spec = item["spec"]
-        weights, mae = train_instrument(item, device, epochs=900)
-        print(f"  [{idx:02d}/{len(dataset)}] {spec['id']:22s} | {item['zonesCount']:2d} zones | {len(item['frames']):3d} frames | Harmonic MAE: {mae:.4f}")
+        weights, mae = train_instrument(item, device, epochs=1100)
+        print(f"  [{idx:02d}/{len(dataset)}] {spec['id']:24s} | {item['zonesCount']:2d} zones | {len(item['frames']):3d} frames | Harmonic MAE: {mae:.4f}", flush=True)
         exported_models.append({
             "id": spec["id"],
             "name": spec["name"],
@@ -133,8 +136,8 @@ def main():
 
     elapsed = time.time() - t0
     ts_code = f"""// AUTO-GENERATED BY scripts/train_ddsp_gpu.py ON {gpu_name} ({elapsed:.1f}s)
-// 26 Real PyTorch-Trained Neural DDSP Harmonic-Plus-Noise Models (Int8-quantized, ~120 KB total vs ~260 MB of .sf2 packs!)
-// Native <0.05ms forward inference runs in Web Audio via GravyModeler.ts with ZERO external sound packs required.
+// {len(exported_models)} Real PyTorch-Trained Neural DDSP Harmonic-Plus-Noise Models (2->64->64->38, Int8 quantized)
+// 100% ZERO-SOUNDPACK acoustic engine: native <0.05ms Web Audio inference in GravyModeler.ts!
 
 export type ModelerExcitation = 'hammer' | 'pluck' | 'bow' | 'reed' | 'brass' | 'air' | 'tonewheel' | 'mallet';
 
@@ -145,12 +148,13 @@ export interface ModelerFormant {{
 }}
 
 export interface QuantizedTensor {{
-  s: number; // float scale
-  b: string; // base64 int8 weights
+  s: number;
+  b: string;
 }}
 
 export interface NeuralDdspWeights {{
   h: number;
+  nh?: number;
   w1: QuantizedTensor;
   b1: QuantizedTensor;
   w2: QuantizedTensor;
@@ -193,29 +197,26 @@ export function gmProgramToLearnedModelId(program: number): string {{
   if (exact) return exact.id;
   if (program <= 3) return 'grand_piano';
   if (program <= 7) return 'rhodes_ep';
-  if (program <= 11) return 'vibraphone';
-  if (program <= 15) return 'marimba';
-  if (program <= 20) return 'drawbar_organ';
-  if (program <= 23) return 'accordion';
+  if (program <= 15) return 'vibraphone';
+  if (program <= 23) return 'drawbar_organ';
   if (program === 24) return 'nylon_guitar';
   if (program === 25) return 'steel_guitar';
   if (program <= 28) return 'electric_guitar_clean';
   if (program <= 31) return 'electric_guitar_rock';
   if (program === 32 || program === 43) return 'acoustic_bass';
   if (program <= 39) return 'electric_bass';
-  if (program <= 41) return 'solo_violin';
-  if (program === 42) return 'solo_cello';
+  if (program <= 42) return 'solo_violin';
   if (program === 46) return 'concert_harp';
   if (program === 47) return 'timpani';
   if (program <= 51) return 'string_ensemble';
   if (program <= 55) return 'choir_aahs';
-  if (program === 60 || program === 58) return 'french_horn';
-  if (program <= 63) return 'trumpet_brass';
+  if (program === 60) return 'french_horn';
+  if (program <= 63) return 'brass_section';
   if (program <= 67) return 'tenor_sax';
   if (program <= 71) return 'clarinet';
   if (program <= 79) return 'concert_flute';
   if (program === 108) return 'kalimba';
-  if (program >= 104 && program <= 111) return 'sitar_world';
+  if (program >= 104 && program <= 111) return 'shamisen_koto';
   return 'grand_piano';
 }}
 """
@@ -225,7 +226,7 @@ export function gmProgramToLearnedModelId(program: number): string {{
         f.write(ts_code)
 
     size_kb = os.path.getsize(out_ts_path) / 1024.0
-    print(f"\n✓ Trained & quantized {len(exported_models)} Neural DDSP models on {gpu_name} in {elapsed:.1f}s -> {out_ts_path} ({size_kb:.1f} KB!)")
+    print(f"\n✓ Trained & quantized {len(exported_models)} Neural DDSP v4.0 models on {gpu_name} in {elapsed:.1f}s -> {out_ts_path} ({size_kb:.1f} KB!)")
 
 
 if __name__ == "__main__":

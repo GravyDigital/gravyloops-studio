@@ -27,7 +27,7 @@ export function createDefaultMixer(): MixerTrack[] {
     },
   ];
   const defaultNames = [
-    'Drums', 'Bass', 'Keys', 'Pad', 'Lead', 'Piano SF2', 'Strings', 'Guitar',
+    'Drums', 'Bass', 'Keys', 'Pad', 'Lead', 'Neural Piano', 'Strings', 'Guitar',
     'Brass', 'Perc', 'Vox / FX', 'Bus 12', 'Bus 13', 'Bus 14', 'Bus 15', 'Bus 16',
   ];
   for (let i = 1; i <= 16; i++) {
@@ -231,19 +231,25 @@ export function createDemoProject(): Project {
       },
       {
         id: chPiano,
-        name: 'Grand Piano (SF2)',
+        name: 'Yamaha Grand Piano (Neural)',
         color: '#f5d03b',
-        type: 'soundfont',
+        type: 'modeler',
         mixerTrackId: 6,
         volume: 0.72,
         pan: -0.06,
         mute: false,
         solo: false,
-        soundfont: {
-          soundfontFile: 'auto',
-          bank: 0,
-          program: 0,
-          presetName: 'Acoustic Grand Piano',
+        modeler: {
+          modelId: 'grand_piano',
+          presetName: 'Yamaha Grand Piano',
+          morphModelId: '',
+          morphAmount: 0,
+          brightness: 0.64,
+          bodyResonance: 0.75,
+          attackTransient: 0.65,
+          vibratoScale: 1.0,
+          releaseScale: 1.0,
+          detuneSpread: 1.0,
         },
       },
     ],

@@ -27,6 +27,7 @@ import {
   PanelRight,
 } from 'lucide-react';
 import type { PlaybackMode, Project, ScaleName, SelectionContext, TransportState } from '../../shared/types.js';
+import { LEARNED_INSTRUMENT_MODELS } from '../../shared/learnedInstruments.js';
 import { audioEngine } from '../audio/AudioEngine.js';
 import { playheadStore } from '../audio/playheadStore.js';
 
@@ -367,12 +368,12 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             onClick={onOpenSoundFonts}
             className="daw-btn flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold text-[#e4e7ec] whitespace-nowrap"
-            title="CC0 & Studio SoundFont Library"
+            title="Built-in Neural Acoustic Instruments + Optional Custom SoundFont2/3 Drop-In"
           >
-            <Library className="w-3.5 h-3.5 text-[#38bdf8]" />
+            <Library className="w-3.5 h-3.5 text-[#34efb0]" />
             <span className="hidden lg:inline">Sounds</span>
-            <span className="px-1 rounded bg-[#0c0d10] text-[#38bdf8] lcd-font text-[10px] font-bold border border-[#2d323d]">
-              {installedSfCount}
+            <span className="px-1 rounded bg-[#0c0d10] text-[#34efb0] lcd-font text-[10px] font-bold border border-[#2d323d]">
+              {installedSfCount > 0 ? `${LEARNED_INSTRUMENT_MODELS.length}+${installedSfCount}` : `${LEARNED_INSTRUMENT_MODELS.length} NN`}
             </span>
           </button>
 

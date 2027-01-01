@@ -317,29 +317,40 @@ export const ChannelRack: React.FC<ChannelRackProps> = ({
                 </div>
                 <div className="border-t border-[#2d323c] pt-2">
                   <div className="text-[9.5px] font-extrabold uppercase tracking-widest text-[#34efb0] px-1.5 pb-1">
-                    GravyModeler — RTX 5080 Neural DDSP Acoustic (Zero Sound Packs!)
+                    GravyModeler — {LEARNED_INSTRUMENT_MODELS.length} RTX 5080 Neural Acoustic Instruments (Zero Sound Packs!)
                   </div>
                   <div className="grid grid-cols-2 gap-1">
                     {[
                       ['grand_piano', 'Yamaha Grand Piano'],
+                      ['rhodes_ep', 'Fender Rhodes Mk1'],
                       ['concert_harp', 'Concert Harp'],
                       ['steel_guitar', 'Steel Acoustic Guitar'],
                       ['nylon_guitar', 'Spanish Nylon Guitar'],
+                      ['electric_guitar_clean', 'Clean Strat Guitar'],
+                      ['metal_distortion_guitar', 'Metal Distortion Guitar'],
+                      ['electric_bass', 'Electric P-Bass'],
+                      ['slap_bass', 'Funk Slap Bass'],
                       ['solo_violin', 'Solo Violin'],
                       ['solo_cello', 'Solo Cello'],
                       ['string_ensemble', 'Orchestral Strings'],
+                      ['pizzicato_strings', 'Pizzicato Strings'],
                       ['french_horn', 'Heroic French Horn'],
+                      ['brass_section', 'Symphonic Brass'],
                       ['tenor_sax', 'Tenor Saxophone'],
                       ['clarinet', 'Orchestral Clarinet'],
                       ['concert_flute', 'Concert Flute'],
                       ['choir_aahs', 'Cathedral Choir'],
-                      ['electric_bass', 'Electric Bass'],
-                      ['electric_guitar_rock', 'Rock Electric Guitar'],
+                      ['pipe_organ', 'Cathedral Pipe Organ'],
+                      ['marimba', 'Concert Marimba'],
+                      ['sitar_world', 'Indian Sitar'],
                     ].map(([id, label]) => (
                       <button key={id} onClick={() => addNewChannel('modeler', id)} className="text-left px-2 py-1.5 rounded text-xs text-[#d6dbe5] hover:bg-white/8 hover:text-white truncate transition">
                         {label}
                       </button>
                     ))}
+                  </div>
+                  <div className="text-[10px] text-[#7b8291] px-1.5 pt-1">
+                    All {LEARNED_INSTRUMENT_MODELS.length} models (piano, guitar, bass, strings, brass, reeds, choir, organ, mallets & world) selectable in Instrument tab!
                   </div>
                 </div>
                 <div className="border-t border-[#2d323c] pt-2">

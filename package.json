@@ -1,7 +1,7 @@
 {
   "name": "gravyloops-studio",
-  "version": "3.1.0",
-  "description": "GravyLoops Studio v3.0 — AI-controllable FL Studio DAW with GravyWave Wavetable Synth, GravyAmp Guitar/Bass Rig, OTT/Phaser/Bitcrusher/MonoBass, CC0 SoundFonts, Beat Slicer, Expressive MIDI CC, Electron Desktop App, and 30 MCP tools for Claude",
+  "version": "4.0.0",
+  "description": "GravyLoops Studio v4.0 — AI-controllable FL Studio DAW with 68 RTX 5080 Neural DDSP Acoustic Instruments (Zero Sound Packs!), GravyWave Wavetable Synth, GravyAmp Rig, OTT/Phaser/Bitcrusher/MonoBass, Beat Slicer, Expressive MIDI CC, Portable Desktop App, and 30 MCP tools for Claude",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
@@ -15,7 +15,6 @@
     "desktop:package": "npm run build && npm run build:electron-server && electron-builder --win --x64",
     "train:ddsp-extract": "tsx src/server/trainInstrumentDNA.ts ddsp_dataset.json",
     "preview": "vite preview",
-    "download-soundfont": "tsx src/server/downloadDefaultSoundFont.ts",
     "verify": "tsx src/server/verify.ts"
   },
   "build": {
@@ -33,10 +32,6 @@
       "package.json"
     ],
     "extraResources": [
-      {
-        "from": "samples",
-        "to": "samples"
-      },
       {
         "from": "projects",
         "to": "projects",

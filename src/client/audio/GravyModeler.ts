@@ -11,12 +11,13 @@ import type { PitchSlideSpec } from './FluxSynth.js';
 
 interface DecodedMlp {
   h: number;
+  nh: number;
   w1: Float32Array; // [h * 2]
   b1: Float32Array; // [h]
   w2: Float32Array; // [h * h]
   b2: Float32Array; // [h]
-  w3: Float32Array; // [34 * h]
-  b3: Float32Array; // [34]
+  w3: Float32Array; // [(nh + 2) * h]
+  b3: Float32Array; // [nh + 2]
 }
 
 const decodedCache = new Map<string, DecodedMlp>();
@@ -44,6 +45,7 @@ function getDecodedMlp(modelId: string, weights: NeuralDdspWeights): DecodedMlp 
   if (existing) return existing;
   const decoded: DecodedMlp = {
     h: weights.h,
+    nh: weights.nh || 32,
     w1: decodeTensor(weights.w1),
     b1: decodeTensor(weights.b1),
     w2: decodeTensor(weights.w2),
@@ -64,8 +66,8 @@ function sigmoid(x: number): number {
 }
 
 /**
- * Native <0.04ms Neural DDSP Forward Inference (2 -> 48 -> 48 -> 34 SiLU MLP).
- * Predicts 32 pitch-dependent, time-evolving harmonic magnitudes + amplitude + noise ratio!
+ * Native <0.05ms Neural DDSP Forward Inference (2 -> 64 -> 64 -> 38 SiLU MLP).
+ * Predicts 36 pitch-dependent, time-evolving harmonic magnitudes + amplitude + noise ratio!
  */
 export function inferNeuralDdsp(
   model: LearnedInstrumentDNA,
@@ -74,6 +76,7 @@ export function inferNeuralDdsp(
 ): { harmonics: Float32Array; ampNorm: number; noiseRatio: number } {
   const mlp = getDecodedMlp(model.id, model.mlp);
   const h = mlp.h;
+  const nh = mlp.nh;
   const pitchNorm = Math.max(0, Math.min(1, (midi - 24) / 72));
   const timeNorm = Math.max(0, Math.min(1, Math.log(1 + Math.max(0.01, timeSec) * 5) / Math.log(1 + 2.5 * 5)));
 
@@ -91,9 +94,9 @@ export function inferNeuralDdsp(
     h2[i] = silu(sum);
   }
 
-  const harmonics = new Float32Array(32);
+  const harmonics = new Float32Array(nh);
   let maxH = 0.0001;
-  for (let k = 0; k < 32; k++) {
+  for (let k = 0; k < nh; k++) {
     let sum = mlp.b3[k];
     const row = k * h;
     for (let j = 0; j < h; j++) sum += mlp.w3[row + j] * h2[j];
@@ -101,12 +104,12 @@ export function inferNeuralDdsp(
     harmonics[k] = v;
     if (v > maxH) maxH = v;
   }
-  for (let k = 0; k < 32; k++) harmonics[k] /= maxH;
+  for (let k = 0; k < nh; k++) harmonics[k] /= maxH;
 
-  let ampSum = mlp.b3[32];
-  let noiseSum = mlp.b3[33];
-  const rowA = 32 * h;
-  const rowN = 33 * h;
+  let ampSum = mlp.b3[nh];
+  let noiseSum = mlp.b3[nh + 1];
+  const rowA = nh * h;
+  const rowN = (nh + 1) * h;
   for (let j = 0; j < h; j++) {
     ampSum += mlp.w3[rowA + j] * h2[j];
     noiseSum += mlp.w3[rowN + j] * h2[j];
@@ -120,7 +123,7 @@ export function inferNeuralDdsp(
 }
 
 /**
- * Preview 32 neural harmonics (with optional morphing) for the InstrumentRack UI spectrum display.
+ * Preview neural harmonics (with optional morphing) for the InstrumentRack UI spectrum display.
  */
 export function inferNeuralHarmonicsPreview(
   modelId: string,
@@ -130,13 +133,14 @@ export function inferNeuralHarmonicsPreview(
   timeSec = 0.08
 ): number[] {
   const mA = LEARNED_MODEL_BY_ID[modelId] || LEARNED_INSTRUMENT_MODELS[0];
-  if (!mA) return Array.from({ length: 32 }, (_, i) => 1 / (i + 1));
+  if (!mA) return Array.from({ length: 36 }, (_, i) => 1 / (i + 1));
   const fA = inferNeuralDdsp(mA, midi, timeSec).harmonics;
+  const nh = fA.length;
   const mB = morphModelId && morphAmount > 0.01 ? LEARNED_MODEL_BY_ID[morphModelId] : undefined;
   if (!mB) return Array.from(fA);
   const fB = inferNeuralDdsp(mB, midi, timeSec).harmonics;
   const t = Math.max(0, Math.min(1, morphAmount));
-  return Array.from({ length: 32 }, (_, k) => fA[k] * (1 - t) + fB[k] * t);
+  return Array.from({ length: nh }, (_, k) => fA[k] * (1 - t) + (fB[k] ?? 0) * t);
 }
 
 function getOrBuildPeriodicWave(
@@ -154,13 +158,14 @@ function getOrBuildPeriodicWave(
   const existing = map.get(cacheKey);
   if (existing) return existing;
 
-  const real = new Float32Array(33);
-  const imag = new Float32Array(33);
+  const nh = harmonics.length;
+  const real = new Float32Array(nh + 1);
+  const imag = new Float32Array(nh + 1);
   const f0 = midiToFreq(midi);
   const nyquistSafe = ctx.sampleRate * 0.44;
   // Gentle harmonic rolloff shaped by brightness & Nyquist anti-aliasing
   const brightExp = 0.7 - brightness * 0.55;
-  for (let k = 1; k <= 32; k++) {
+  for (let k = 1; k <= nh; k++) {
     if (f0 * k >= nyquistSafe) break;
     const tilt = Math.pow(k, -Math.max(0, brightExp));
     imag[k] = harmonics[k - 1] * tilt;
@@ -262,8 +267,9 @@ export function playModelerNote(
     const hA = inferNeuralDdsp(mA, midi, tSec).harmonics;
     if (!mB) return hA;
     const hB = inferNeuralDdsp(mB, midi, tSec).harmonics;
-    const out = new Float32Array(32);
-    for (let k = 0; k < 32; k++) out[k] = hA[k] * (1 - morphAmt) + hB[k] * morphAmt;
+    const nh = hA.length;
+    const out = new Float32Array(nh);
+    for (let k = 0; k < nh; k++) out[k] = hA[k] * (1 - morphAmt) + (hB[k] ?? 0) * morphAmt;
     return out;
   };
 

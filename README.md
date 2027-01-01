@@ -1,23 +1,22 @@
-# GravyLoops Studio — AI-Controllable FL Studio Desktop & Web DAW
+# GravyLoops Studio v4.0 — AI-Controllable FL Studio Desktop & Web DAW
 
-A modern, zero-lag **FL Studio-inspired Digital Audio Workstation** available as a **standalone Windows Desktop App (Electron with frameless Antigravity-style shell)** and local web app — built with **TypeScript, React, Web Audio API, SpessaSynth Multi-SoundFont2/3 (`.sf2`/`.sf3`), Chromatic WAV Sampler, Real-Time Audio Recording, Web MIDI, Fruity Parametric EQ 2, Automation Clips, and 27 native MCP tools** so AI agents like **Claude** can compose full, studio-grade songs and live-edit them in real time.
+A modern, zero-lag **FL Studio-inspired Digital Audio Workstation** available as a **zero-install Portable Windows Desktop App (Electron with frameless Antigravity-style shell)** and local web app — built with **TypeScript, React, Web Audio API, 68 RTX 5080 Neural DDSP Acoustic Instruments (Zero Sound Packs Required!), Serum-Style Wavetable Synth, GravyAmp Tube/Cab Rig, Chromatic WAV Sampler + Beat Slicer, Real-Time Audio Recording, Web MIDI, Fruity Parametric EQ 2, Automation Clips, and 30 native MCP tools** so AI agents like **Claude** can compose full, studio-grade songs in *any* genre and live-edit them in real time.
 
-> **100% Plug-and-Play CC0 Sound Library Included in Repo (Git LFS)**: All **11 CC0 & Studio SoundFonts** (including Yamaha Grand Piano, Concert Harp, Tenor Sax, Clarinet, Drawbar Organ, Kalimba, Steel Guitar, GM Percussion, MuseScore General HQ, GeneralUser GS, and TimGM6mb) plus **28 CC0 WAV Samples** (including Amen/Funk breakbeats, Taiko/Timpani, Guitar power chords, Vocal chops, Risers & Booms) and the **Aethelgard Fantasy Game Soundtrack** demo are bundled directly in this repository!
+> **100% Self-Contained — Zero Sound Packs & No Git LFS Required!**: All **68 acoustic, orchestral, rock, jazz, choir, mallet & world instruments** are neural-trained on an **NVIDIA RTX 5080** from studio recordings (`MuseScore_General`, FreePats CC0 solo instruments & `GeneralUser-GS`) and Int8-quantized directly into the app (**662 KB total** vs **~480 MB** of raw SoundFonts — ~720× smaller!). All **28 procedural WAV samples** (Amen/Funk breakbeats, Taiko/Timpani, Guitar power chords, Vocal chops, Risers & Booms) auto-generate locally on first launch!
 
-## Key Features (v3.0 — Any Genre, Full AI Control)
+## Key Features (v4.0 — 68 Neural Instruments, Any Genre, Full AI Control)
 
 - **Modern Hardware Studio UI & Frameless Desktop Shell**:
   - Tactile matte-gunmetal studio chassis, recessed glowing workstation LCD (`POS / BPM / KEY`), machined 3D rotary knobs, custom 3D Mixer console faders with segmented LED VU meters + peak-hold + **Live Master LUFS / True Peak readout**, authentic FL-style step buttons, collapsible **AI Studio Dock**, and responsive scaling for split-screen and high-DPI windows.
-  - **Standalone Desktop App (`Electron`)**: Antigravity-style frameless dark window with integrated native controls (`— □ ×`), embedded server + MCP endpoint, auto-granted Mic/MIDI permissions, and zero terminal windows.
-- **7 Studio Instrument Engines (Zero-SoundPack Neural DDSP + Complete CC0 Library)**:
-  - **GravyModeler (GPU-Trained Neural DDSP + Physical Modeling — Zero Sound Packs!)**: **26 real PyTorch CUDA Neural DDSP acoustic models** trained on an NVIDIA RTX 5080 from CC0/Studio SoundFonts (Yamaha Grand Piano, Concert Harp, Steel & Nylon Guitars, Tenor Sax, Clarinet, Flute, Solo Violin, Cello, Orchestral Strings, French Horn, Trumpet, Choir, Drawbar Organ, Rhodes, Harpsichord, Electric & Upright Bass, Rock/Clean Guitars, Kalimba, Vibraphone, Marimba, Accordion, Koto/Sitar, Timpani) — Int8-quantized to just **`165 KB` total** (~1,570× smaller than raw `.sf2` packs!) with native `<0.04ms` Web Audio inference, acoustic body formants, hammer/pluck/bow/breath transients, and **real-time Neural Instrument Morphing**!
+  - **Portable Desktop App (`Electron`)**: Antigravity-style frameless dark window with integrated native controls (`— □ ×`), embedded server + MCP endpoint, auto-granted Mic/MIDI permissions, and zero installer or terminal windows.
+- **7 Studio Instrument Engines (100% Zero Sound Packs Required!)**:
+  - **GravyModeler v4.0 (GPU-Trained Neural DDSP + Physical Modeling)**: **68 real PyTorch CUDA Neural DDSP acoustic models** (`2→64→64→38` SiLU MLPs, 36 harmonics, 7,410 pitch×time studio frames) trained on an NVIDIA RTX 5080 across **Pianos & Keys** (Yamaha Grand, Bright Concert Piano, CP-80, Fender Rhodes, Harpsichord, Clavinet, Celesta, Dulcimer), **Organs** (Hammond Drawbar, Jazz B3, Rotary Rock, Cathedral Pipe, Accordion), **Guitars & Plucked** (Spanish Nylon, Steel Acoustic, Hollowbody Jazz, Clean Strat, Palm-Muted Funk, Overdriven Rock, High-Gain Metal, Harmonics, Concert Harp, Banjo, Indian Sitar, Shamisen/Koto), **Basses** (Upright Jazz, Finger P-Bass, Pick Bass, Fretless, Slap Bass, Analog Synth Bass), **Orchestral Strings** (Solo Violin, Viola, Cello, Pizzicato, Symphonic Ensemble, Synth Strings), **Choir & Vocals** (Cathedral Choir Aahs, Ethereal Oohs, Solo Vocalist), **Brass** (Trumpet, Trombone, Tuba, Muted Trumpet, French Horn, Symphonic Brass), **Woodwinds** (Soprano/Alto/Tenor/Baritone Sax, Oboe, English Horn, Bassoon, Clarinet, Piccolo, Flute, Recorder, Pan Flute/Ocarina, Harmonica, Bagpipe/Shenai), and **Mallets & World** (Glockenspiel, Vibraphone, Marimba, Xylophone, Tubular Bells, Kalimba, Steel Pan Drums, Timpani) — with native `<0.05ms` Web Audio inference and **real-time Neural Instrument Morphing**!
   - **GravyWave (Serum/Vital-Style Wavetable Synth)**: 8 morphable harmonic wavetable banks (`digital`, `growl`, `vocalFormant`, `acid`, `glass`, `reese`, `organHarmonic`, `cyberBrass`), LFO wavetable morphing, FM crunch, 7-voice stereo unison, resonant filter, FL slides, and **13 modern EDM/Dubstep/Hyperpop/Neuro presets**.
   - **GravySynth (3xOsc / SuperSaw / 808)**: 7-voice stereo unison SuperSaw, dual oscillators + sub + noise, resonant filter + Filter/Amp ADSR, LFO, analog drive, FL Pitch Slide Notes, and **28 presets**.
   - **GravyFM (Sytrus-Style FM)**: 4-op FM engine with **14 presets**.
   - **GravyDrums (FPC 12-Kit Drum Machine + Hi-Hat Choke)**: **12 kits** (`trap`, `tr808`, `tr909`, `house`, `boomBap`, `acoustic`, `lofi`, `dnb`, `rockMetal`, `jazzBrush`, `afrobeat`, `cinematicTaiko`), 13 MPC pads with individual tuning/gain/pan/decay and authentic open/closed hi-hat choking.
-  - **GravySampler + FL Slicex Beat Slicer**: Chromatic playback of any `.wav`/`.mp3`/`.ogg` sample OR 1-click **16-slice Beat Slicer** across MIDI keys!
-  - **Multi-SoundFont2/3 Engine (`spessasynth_lib`)**: All **11 bundled CC0 & 128-GM SoundFonts** routed directly through the live Mixer FX Rack with full **MIDI CC64 Sustain, CC11 Expression, CC1 ModWheel & Pitch Bend** support.
-  - **28 Built-in CC0 WAV Samples**: Amen & Funk breakbeat loops (tempo-syncable!), Taiko, Timpani, Cymbal Swell, Guitar Power Chords & Palm Mutes, Vocal Ah/Ooh chops, Risers, Sub Drops, Cinematic Booms, Kicks/Snares/Claps/Hats, Vinyl Crackle, Rain Ambience, Tape Stop, Laser Zap, and Reese/Bass Growls.
+  - **GravySampler + FL Slicex Beat Slicer**: Chromatic playback of any `.wav`/`.mp3`/`.ogg` sample OR 1-click **16-slice Beat Slicer** across MIDI keys — auto-generates **28 procedural WAV samples** locally on startup!
+  - **Optional Custom SoundFont2/3 Engine (`spessasynth_lib`)**: Automatically routes all 128 GM programs to the 68 built-in `GravyModeler` neural models with zero setup, while still allowing users to drop in custom `.sf2`/`.sf3` banks anytime.
 - **Full FL Studio Workflow & Pro Mastering Rack**:
   - **Pro Piano Roll**: Marquee multi-select, multi-note drag/resize, Slide Notes, Chord Stamp, Strum/Legato/Quantize/Humanize, plus interactive **Velocity, Pan, Sustain Pedal (CC64), Expression (CC11), Mod Wheel (CC1), and Pitch Bend** lanes.
   - **Playlist**: Pattern clips + real-waveform **Tempo-Synced WAV AudioClips** + Live Mic Recording + Time Markers + draggable Automation Clips (including **Mid-Song BPM Tempo Ramps**!).
@@ -25,9 +24,7 @@ A modern, zero-lag **FL Studio-inspired Digital Audio Workstation** available as
 - **Native Claude / AI Control (30 MCP Tools + Genre Blueprints + `analyze_mix`)**:
   - Includes **`get_genre_blueprint`** (14 studio genre blueprints), **`set_expression_cc`**, **`slice_audio_sample`**, and **`analyze_mix`** so AI agents can nail *any* genre on the first try.
 
-## Quick Start (Plug & Play)
-
-> Make sure [Git LFS](https://git-lfs.com/) is installed (`git lfs install`) when cloning so all 11 SoundFonts and 18 WAV samples pull automatically.
+## Quick Start (Plug & Play — No Git LFS Needed!)
 
 ### Option 1: Launch as Native Desktop App (Electron)
 
@@ -43,7 +40,7 @@ npm install
 npm run desktop:package
 ```
 
-Outputs a single self-contained, zero-install portable executable (`release/GravyLoops-Studio-3.1.0-Portable.exe`) powered by the 165 KB RTX 5080 Neural DDSP `GravyModeler` engine + 28 built-in CC0 WAV samples + starter projects (no 260 MB `.sf2` packs required — though you can still drop in custom `.sf2`/`.sf3` banks anytime).
+Outputs a single self-contained, zero-install portable executable (`release/GravyLoops-Studio-4.0.0-Portable.exe`) powered by all **68 RTX 5080 Neural DDSP acoustic instruments** + auto-generated procedural WAV samples + starter songs (`Citadel of Shadows — Neural Fantasy Trap` & `Aethelgard Fantasy OST`) — **0 MB of external sound packs required**!
 
 ### Retraining Neural DDSP Models on Your Own NVIDIA GPU
 

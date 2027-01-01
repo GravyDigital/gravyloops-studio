@@ -62,6 +62,7 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
 }) => {
   const [gmSearch, setGmSearch] = useState('');
   const [gmFamily, setGmFamily] = useState<string>('All');
+  const [modelerCategory, setModelerCategory] = useState<string>('all');
   const [selectedPadMidi, setSelectedPadMidi] = useState<number>(36);
   const [uploadingSample, setUploadingSample] = useState(false);
   const [pressedMidi, setPressedMidi] = useState<number | null>(null);
@@ -395,32 +396,49 @@ export const InstrumentRack: React.FC<InstrumentRackProps> = ({
 
         {channel.type === 'modeler' && channel.modeler && (
           <div className="max-w-5xl mx-auto space-y-3.5">
-            <div className="daw-panel rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 relative overflow-hidden">
+            <div className="daw-panel rounded-xl p-3.5 space-y-2.5 relative overflow-hidden">
               <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#34efb0] to-[#38bdf8]" />
-              <div className="pl-2">
-                <div className="text-xs font-extrabold text-[#34efb0] uppercase tracking-[0.12em]">
-                  GravyModeler — Neural DDSP + Physical Acoustic Synthesizer (Zero Sound Packs!)
+              <div className="pl-2 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div className="text-xs font-extrabold text-[#34efb0] uppercase tracking-[0.12em]">
+                    GravyModeler v4.0 — Neural DDSP + Physical Acoustic Synthesizer (Zero Sound Packs!)
+                  </div>
+                  <div className="text-[11px] text-[#8c93a3] mt-0.5">
+                    Trained on NVIDIA RTX 5080 • {LEARNED_INSTRUMENT_MODELS.length} Studio Acoustic Instruments • 36 Harmonics • Live Neural Morphing
+                  </div>
                 </div>
-                <div className="text-[11px] text-[#8c93a3] mt-0.5">
-                  Trained on NVIDIA RTX 5080 from CC0 SoundFonts • 26 Acoustic Models (~120 KB total!) • Live Neural Morphing
-                </div>
+                <select
+                  value={channel.modeler.modelId}
+                  onChange={(e) => {
+                    const m = LEARNED_MODEL_BY_ID[e.target.value];
+                    if (m) patchModeler({ modelId: m.id, presetName: m.name });
+                  }}
+                  className="daw-select px-3 py-1.5 text-xs font-bold"
+                >
+                  {LEARNED_INSTRUMENT_MODELS.filter((m) => modelerCategory === 'all' || m.category === modelerCategory).map((m) => (
+                    <option key={m.id} value={m.id}>{m.name} [{m.category.toUpperCase()}]</option>
+                  ))}
+                </select>
               </div>
-              <select
-                value={channel.modeler.modelId}
-                onChange={(e) => {
-                  const m = LEARNED_MODEL_BY_ID[e.target.value];
-                  if (m) patchModeler({ modelId: m.id, presetName: m.name });
-                }}
-                className="daw-select px-3 py-1.5 text-xs font-bold"
-              >
-                {LEARNED_INSTRUMENT_MODELS.map((m) => (
-                  <option key={m.id} value={m.id}>{m.name} [{m.category.toUpperCase()}]</option>
+              <div className="pl-2 flex flex-wrap items-center gap-1">
+                {(['all', 'piano', 'plucked', 'bass', 'strings', 'brass', 'woodwind', 'choir', 'organ', 'mallet'] as const).map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setModelerCategory(cat)}
+                    className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider transition ${
+                      modelerCategory === cat
+                        ? 'bg-[#34efb0] text-black shadow-[0_0_8px_rgba(52,239,176,0.4)]'
+                        : 'daw-well text-[#8c93a3] hover:text-white'
+                    }`}
+                  >
+                    {cat === 'all' ? `All (${LEARNED_INSTRUMENT_MODELS.length})` : cat}
+                  </button>
                 ))}
-              </select>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-              <HardwareModule title="Neural 32-Harmonic DNA Spectrum">
+              <HardwareModule title="Neural 36-Harmonic DNA Spectrum">
                 <NeuralSpectrumSvg
                   modelId={channel.modeler.modelId}
                   morphModelId={channel.modeler.morphModelId}

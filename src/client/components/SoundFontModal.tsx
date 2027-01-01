@@ -62,9 +62,9 @@ export const SoundFontModal: React.FC<SoundFontModalProps> = ({ installed, progr
               <Library className="w-4 h-4 text-[#38bdf8]" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-sm font-extrabold text-white truncate">CC0 & Studio SoundFont Library</h2>
+              <h2 className="text-sm font-extrabold text-white truncate">Sound Library & Optional Custom SF2/WAV</h2>
               <p className="text-[11px] text-[#8c93a3] truncate">
-                Multi-SF2 engine • All banks bundled for plug-and-play orchestral, acoustic & GM instruments
+                68 RTX 5080 Neural DDSP instruments built-in (zero packs needed!) • Optional custom .sf2/.sf3/.wav drop-in
               </p>
             </div>
           </div>

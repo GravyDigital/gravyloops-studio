@@ -3,6 +3,8 @@ dist/
 dist-electron/
 release/
 release-lite/
+soundfonts/
+samples/
 ddsp_dataset.json
 projects/current.flux.json
 projects/current.gravy.json

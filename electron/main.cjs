@@ -41,13 +41,15 @@ async function startEmbeddedServer() {
     ? path.join(app.getPath('userData'), 'projects')
     : path.join(appRoot, 'projects');
   const userSamplesDir = isPackaged
-    ? path.join(process.resourcesPath, 'samples')
+    ? path.join(app.getPath('userData'), 'samples')
     : path.join(appRoot, 'samples');
   const soundfontsDir = isPackaged
-    ? path.join(process.resourcesPath, 'soundfonts')
+    ? path.join(app.getPath('userData'), 'soundfonts')
     : path.join(appRoot, 'soundfonts');
 
   fs.mkdirSync(userProjectsDir, { recursive: true });
+  fs.mkdirSync(userSamplesDir, { recursive: true });
+  fs.mkdirSync(soundfontsDir, { recursive: true });
 
   // Copy bundled starter projects into userData on first run
   if (isPackaged) {

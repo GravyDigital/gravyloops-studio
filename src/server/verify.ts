@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import WebSocket from 'ws';
+import { LEARNED_INSTRUMENT_MODELS } from '../shared/learnedInstruments.js';
 
 const PORT = 4399;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
@@ -63,9 +64,12 @@ async function main() {
 
     const samplesRes = await fetch(`${BASE_URL}/api/samples`);
     const samplesData = (await samplesRes.json()) as { installed: Array<{ filename: string }> };
-    console.log(`3b. Built-in CC0 WAV samples detected: ${samplesData.installed.length}`);
+    console.log(`3b. Built-in procedural WAV samples: ${samplesData.installed.length} | Built-in RTX 5080 Neural DDSP models: ${LEARNED_INSTRUMENT_MODELS.length}`);
     if (samplesData.installed.length < 28) {
-      throw new Error(`Expected at least 28 built-in CC0 WAV samples, got ${samplesData.installed.length}`);
+      throw new Error(`Expected at least 28 built-in WAV samples, got ${samplesData.installed.length}`);
+    }
+    if (LEARNED_INSTRUMENT_MODELS.length < 60) {
+      throw new Error(`Expected at least 60 built-in Neural DDSP models, got ${LEARNED_INSTRUMENT_MODELS.length}`);
     }
 
     const overviewRes = (await client.callTool({ name: 'get_project_overview', arguments: {} })) as {
